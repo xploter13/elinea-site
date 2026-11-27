@@ -4,14 +4,13 @@ import type { Plan } from '~/data/plans'
 import { MarketingButton } from '@elinea/ui/marketing'
 import { ArrowRight, X } from '@lucide/vue'
 
-type CheckoutResponse = { data: { public_id: string }, checkout_url: string }
 type DataKey = 'owner_name' | 'owner_email' | 'phone' | 'segment' | 'store_name'
 
 type FormKey = DataKey | 'terms_accepted'
 
 const props = defineProps<{ open: boolean, plan: Plan | null }>()
 const emit = defineEmits<{ 'update:open': [open: boolean] }>()
-const config = useRuntimeConfig()
+const api = usePublicCommerceApi()
 const route = useRoute()
 const { document: serviceTerms, refresh: refreshTerms, error: termsLoadingError } = useServiceTerms()
 const checkoutDialog = ref<HTMLDialogElement | null>(null)
@@ -67,16 +66,13 @@ const submitCheckout = async () => {
     }
     const origin = window.location.origin
     const cancelPath = route.path === '/' ? '/#planos' : `${route.path}#planos`
-    const response = await $fetch<CheckoutResponse>(`${config.public.apiBase}/implementation-checkouts`, {
-      method: 'POST',
-      body: {
-        ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
-        plan_id: props.plan.id,
-        ...form,
-        phone: form.phone || null,
-        success_url: `${origin}/compra-concluida`,
-        cancel_url: `${origin}${cancelPath}`,
-      },
+    const response = await api.implementationCheckouts.create({
+      ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
+      plan_id: props.plan.id,
+      ...form,
+      phone: form.phone || null,
+      success_url: `${origin}/compra-concluida`,
+      cancel_url: `${origin}${cancelPath}`,
     })
     window.location.assign(response.checkout_url)
   } catch (error) {

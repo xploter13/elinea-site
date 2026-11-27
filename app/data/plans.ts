@@ -1,21 +1,7 @@
-export type BillingInterval = 'monthly' | 'yearly'
+import type { PublicPlan } from '@elinea/sdk/ecommerce/contracts/public-commerce'
+export type { BillingInterval } from '@elinea/sdk/ecommerce/contracts/platform-billing'
 
-export type Plan = {
-  id: number
-  name: string
-  slug: string
-  description: string | null
-  monthly_amount: number | null
-  yearly_amount: number | null
-  implementation_amount: number | null
-  product_limit?: number | null
-  specialist_implementation?: { amount: number, services: string[] } | null
-  currency: string
-  features: string[]
-  modules: string[]
-  is_active: boolean
-  can_checkout_monthly: boolean
-  can_checkout_yearly: boolean
+export type Plan = PublicPlan & {
   tone: 'neutral' | 'mint' | 'blue' | 'dark' | 'violet'
   featured: boolean
   feature_label?: 'Inclui' | 'Pode incluir'
@@ -23,7 +9,7 @@ export type Plan = {
   comparison_features?: string[]
 }
 
-export type ApiPlan = Omit<Plan, 'tone' | 'featured' | 'feature_label' | 'commercial_note' | 'comparison_features'>
+export type ApiPlan = PublicPlan
 
 const tones: Record<string, Plan['tone']> = {
   catalogo: 'neutral',

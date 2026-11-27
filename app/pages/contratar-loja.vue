@@ -6,10 +6,9 @@ import { formatPlanMoney, type BillingInterval, type Plan } from '~/data/plans'
 
 type DataField = 'owner_cpf' | 'owner_name' | 'owner_email' | 'phone' | 'store_name' | 'segment'
 type Field = DataField | 'terms_accepted'
-type CheckoutResponse = { checkout_url: string }
 
 const route = useRoute()
-const config = useRuntimeConfig()
+const api = usePublicCommerceApi()
 const { data: plans, pending: plansPending, error: plansError, refresh: refreshPlans } = usePublicPlans()
 const { document: serviceTerms, refresh: refreshTerms, error: termsLoadingError } = useServiceTerms()
 const selectedSlug = ref('')
@@ -82,21 +81,18 @@ async function submitCheckout() {
       return
     }
     const origin = window.location.origin
-    const checkout = await $fetch<CheckoutResponse>(`${config.public.apiBase}/implementation-checkouts`, {
-      method: 'POST',
-      body: {
-        ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
-        plan_id: currentPlan.id,
-        interval: selectedInterval.value,
-        owner_name: form.owner_name.trim(),
-        owner_email: form.owner_email.trim(),
-        owner_cpf: normalizeCpf(form.owner_cpf),
-        phone: form.phone.trim() || null,
-        store_name: form.store_name.trim(),
-        segment: form.segment.trim(),
-        success_url: `${origin}/compra-concluida`,
-        cancel_url: `${origin}/contratar-loja?plano=${encodeURIComponent(plan.slug)}&periodo=${selectedInterval.value}`,
-      },
+    const checkout = await api.implementationCheckouts.create({
+      ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
+      plan_id: currentPlan.id,
+      interval: selectedInterval.value,
+      owner_name: form.owner_name.trim(),
+      owner_email: form.owner_email.trim(),
+      owner_cpf: normalizeCpf(form.owner_cpf),
+      phone: form.phone.trim() || null,
+      store_name: form.store_name.trim(),
+      segment: form.segment.trim(),
+      success_url: `${origin}/compra-concluida`,
+      cancel_url: `${origin}/contratar-loja?plano=${encodeURIComponent(plan.slug)}&periodo=${selectedInterval.value}`,
     })
     window.location.assign(checkout.checkout_url)
   } catch (error) {

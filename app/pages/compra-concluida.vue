@@ -2,11 +2,11 @@
 import { ArrowRight, CircleCheckBig } from '@lucide/vue'
 import { MarketingButton } from '@elinea/ui/marketing'
 
-type ApplicationStatus = 'pending_payment' | 'paid' | 'provisioned' | 'canceled'
-type ApplicationResponse = { data: { status: ApplicationStatus, store_name: string } }
+import type { PublicMerchantApplication } from '@elinea/sdk/ecommerce/contracts/public-commerce'
+type ApplicationStatus = PublicMerchantApplication['status']
 
 const route = useRoute()
-const config = useRuntimeConfig()
+const api = usePublicCommerceApi()
 const status = ref<ApplicationStatus | 'checking' | 'unknown'>('checking')
 const storeName = ref('')
 let pollTimer: ReturnType<typeof setTimeout> | undefined
@@ -20,7 +20,7 @@ async function checkStatus() {
   }
 
   try {
-    const response = await $fetch<ApplicationResponse>(`${config.public.apiBase}/implementation-checkouts/${encodeURIComponent(publicId)}`)
+    const response = await api.implementationCheckouts.get(publicId)
     status.value = response.data.status
     storeName.value = response.data.store_name
   } catch {

@@ -9,6 +9,8 @@ const { resolve } = createResolver(import.meta.url)
 const localPackages = {
   '@elinea/ui/marketing': resolve('../elinea-ui/src/marketing.ts'),
   '@elinea/ui': resolve('../elinea-ui/src/index.ts'),
+  '@elinea/sdk/ecommerce/contracts': resolve('../elinea-sdk/src/ecommerce/contracts'),
+  '@elinea/sdk/ecommerce': resolve('../elinea-sdk/src/ecommerce.ts'),
   '@elinea/sdk': resolve('../elinea-sdk/src/index.ts'),
 }
 
@@ -57,7 +59,10 @@ export default defineNuxtConfig({
     typeCheck: true,
     tsConfig: {
       compilerOptions: {
-        paths: Object.fromEntries(Object.entries(localPackages).map(([name, path]) => [name, [path]])),
+        paths: Object.fromEntries(Object.entries(localPackages).flatMap(([name, path]) => [
+          [name, [path]],
+          ...(name.endsWith('/contracts') ? [[`${name}/*`, [`${path}/*`]]] : []),
+        ])),
       },
     },
   },

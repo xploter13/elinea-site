@@ -1,14 +1,10 @@
-import { presentPlans, type ApiPlan, type Plan } from '~/data/plans'
-
-type PlansResponse = { data: ApiPlan[], meta: { current_page: number, last_page: number } }
+import { presentPlans, type Plan } from '~/data/plans'
 
 export const usePublicPlans = () => {
-  const config = useRuntimeConfig()
+  const api = usePublicCommerceApi()
 
   return useAsyncData<Plan[]>('public-plans', async () => {
-    const response = await $fetch<PlansResponse>(`${config.public.apiBase}/plans`, {
-      query: { per_page: 100 },
-    })
+    const response = await api.plans.list({ per_page: 100 })
 
     if (response.meta.last_page > 1) {
       throw new Error('Há mais planos do que a consulta pública retornou.')
