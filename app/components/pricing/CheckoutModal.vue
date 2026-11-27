@@ -14,6 +14,7 @@ const api = usePublicCommerceApi()
 const route = useRoute()
 const { document: serviceTerms, refresh: refreshTerms, error: termsLoadingError } = useServiceTerms()
 const checkoutDialog = ref<HTMLDialogElement | null>(null)
+const coreCompany = useTemplateRef('coreCompany')
 const termsAccepted = ref(false)
 const submitting = ref(false)
 const submitError = ref('')
@@ -66,7 +67,9 @@ const submitCheckout = async () => {
     }
     const origin = window.location.origin
     const cancelPath = route.path === '/' ? '/#planos' : `${route.path}#planos`
+    const provisioningToken = await coreCompany.value?.issueToken()
     const response = await api.implementationCheckouts.create({
+      ...(provisioningToken ? { core_provisioning_token: provisioningToken } : {}),
       ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
       plan_id: props.plan.id,
       ...form,
@@ -132,6 +135,7 @@ onBeforeUnmount(() => checkoutDialog.value?.close())
         <label class="full"><span>Nome da loja *</span><input v-model="form.store_name" :aria-invalid="!!formErrors.store_name" :aria-describedby="formErrors.store_name ? 'modal-checkout-store_name-error' : undefined" autocomplete="organization" @input="clearError('store_name')"><small v-if="formErrors.store_name" id="modal-checkout-store_name-error" role="alert">{{ formErrors.store_name }}</small></label>
         <p v-if="submitError" class="form-error full" role="alert">{{ submitError }}</p>
         <SitePrivacyNotice />
+        <PricingCoreCompanyChoice ref="coreCompany" class="full" :disabled="submitting" />
         <SiteTermsAcceptance id="modal-terms-accepted" v-model="termsAccepted" :error="formErrors.terms_accepted" @update:model-value="clearError('terms_accepted')" />
         <div class="modal-actions full">
           <MarketingButton variant="outline" type="button" @click="close">Cancelar</MarketingButton>

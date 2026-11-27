@@ -3,6 +3,7 @@ import { createResolver, useNuxt } from '@nuxt/kit'
 
 const runtimeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
 const apiBase = runtimeEnv?.NUXT_PUBLIC_API_BASE || (runtimeEnv?.NODE_ENV === 'development' ? 'http://127.0.0.1:8000/api/v1' : 'https://api.elinea.com.br/api/v1')
+const coreApiBase = runtimeEnv?.NUXT_PUBLIC_CORE_API_BASE || ''
 const facebookUrl = runtimeEnv?.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/'
 const instagramUrl = runtimeEnv?.NUXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/'
 const { resolve } = createResolver(import.meta.url)
@@ -11,6 +12,7 @@ const localPackages = {
   '@elinea/ui': resolve('../elinea-ui/src/index.ts'),
   '@elinea/sdk/ecommerce/contracts': resolve('../elinea-sdk/src/ecommerce/contracts'),
   '@elinea/sdk/ecommerce': resolve('../elinea-sdk/src/ecommerce.ts'),
+  '@elinea/sdk/core': resolve('../elinea-sdk/src/core.ts'),
   '@elinea/sdk': resolve('../elinea-sdk/src/index.ts'),
 }
 
@@ -25,6 +27,9 @@ export default defineNuxtConfig({
       if (runtimeEnv?.NODE_ENV === 'production' && (apiUrl.protocol !== 'https:' || loopback)) {
         throw new Error('A API de produção deve usar HTTPS e um endereço público.')
       }
+      if (runtimeEnv?.NODE_ENV === 'production' && coreApiBase && new URL(coreApiBase).protocol !== 'https:') {
+        throw new Error('A API Core no site de produção deve usar HTTPS.')
+      }
     },
   },
   alias: localPackages,
@@ -35,6 +40,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: { public: {
     apiBase, facebookUrl, instagramUrl,
+    coreApiBase,
     privacy: {
       companyName: '', cnpj: '', address: '',
       contactEmail: 'contato@elinea.com.br', officerName: '',

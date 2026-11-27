@@ -47,12 +47,13 @@ test('site composables use the SDK for public plans and uncached versioned terms
   }
 })
 
-function checkoutSetup(refreshChanges = () => {}, failure = null) {
+function checkoutSetup(refreshChanges = () => {}, failure = null, companyChoice = null) {
   const plan = { id: 2, slug: 'example', monthly_amount: 9990, yearly_amount: 99900, implementation_amount: 0, can_checkout_monthly: true, can_checkout_yearly: true }
   const plans = ref([plan]), terms = ref({ version: '1.1', sha256: 'example-hash' })
   const calls = [], redirects = []
   const context = {
     computed, ref, reactive, watch, nextTick,
+    useTemplateRef: () => ref(companyChoice),
     useRoute: () => ({ query: { plano: 'example', periodo: 'monthly' } }),
     usePublicPlans: () => ({ data: plans, pending: ref(false), error: ref(null), refresh: async () => refreshChanges({ plans, terms }) }),
     useServiceTerms: () => ({ document: terms, error: ref(null), refresh: async () => {} }),
@@ -77,10 +78,19 @@ test('contracting keeps acceptance, normalized fields and configured return URLs
   assert.equal(calls[0].owner_name, 'Exemplo')
   assert.equal(calls[0].terms_version, '1.1')
   assert.equal(calls[0].terms_sha256, 'example-hash')
+  assert.equal('core_provisioning_token' in calls[0], false)
   assert.equal(calls[0].success_url, 'https://example.test/compra-concluida')
   assert.equal(calls[0].cancel_url, 'https://example.test/contratar-loja?plano=example&periodo=monthly')
   assert.deepEqual(redirects, ['https://example.test/pay'])
   assert.equal(page.submitting.value, false)
+})
+
+test('checkout sends the selected company authorization only in the request body', async () => {
+  const token = 'a'.repeat(64)
+  const { page, calls, redirects } = checkoutSetup(undefined, undefined, { issueToken: async () => token })
+  await page.submitCheckout()
+  assert.equal(calls[0].core_provisioning_token, token)
+  assert.ok([calls[0].success_url, calls[0].cancel_url, ...redirects].every(url => !url.includes(token)))
 })
 
 test('changed terms or prices stop contracting before creating a checkout', async () => {

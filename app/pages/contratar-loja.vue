@@ -23,6 +23,7 @@ const termsAccepted = ref(false)
 const submitting = ref(false)
 const submitError = ref('')
 const checkoutForm = ref<HTMLFormElement | null>(null)
+const coreCompany = useTemplateRef('coreCompany')
 
 watch(() => route.query.plano, value => {
   selectedSlug.value = typeof value === 'string' ? value : ''
@@ -81,7 +82,9 @@ async function submitCheckout() {
       return
     }
     const origin = window.location.origin
+    const provisioningToken = await coreCompany.value?.issueToken()
     const checkout = await api.implementationCheckouts.create({
+      ...(provisioningToken ? { core_provisioning_token: provisioningToken } : {}),
       ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
       plan_id: currentPlan.id,
       interval: selectedInterval.value,
@@ -199,6 +202,7 @@ useSeoMeta({
             </div>
             <p v-if="submitError" class="create-store-submit-error" role="alert">{{ submitError }} <a href="mailto:contato@elinea.com.br">Falar com a equipe</a></p>
             <SitePrivacyNotice />
+            <PricingCoreCompanyChoice ref="coreCompany" :disabled="submitting" />
             <SiteTermsAcceptance id="create-store-terms_accepted" v-model="termsAccepted" :error="errors.terms_accepted" @update:model-value="delete errors.terms_accepted" />
             <div class="create-store-submit">
               <button type="submit" :disabled="submitting" :aria-busy="submitting">
