@@ -52,6 +52,7 @@ async function submitCheckout() {
   submitError.value = ''
   const plan = selectedPlan.value
   const acceptedDocument = serviceTerms.value
+  const companyChoice = coreCompany.value
   if (!plan || !canCheckout.value) return
   const valid = (Object.keys(form) as DataField[]).map(validateField).every(Boolean)
   if (!acceptedDocument || termsLoadingError.value || !termsAccepted.value) errors.terms_accepted = 'Para continuar, leia e aceite os Termos de Uso e Contratação.'
@@ -82,7 +83,7 @@ async function submitCheckout() {
       return
     }
     const origin = window.location.origin
-    const provisioningToken = await coreCompany.value?.issueToken()
+    const provisioningToken = await companyChoice?.issueToken()
     const checkout = await api.implementationCheckouts.create({
       ...(provisioningToken ? { core_provisioning_token: provisioningToken } : {}),
       ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
@@ -183,7 +184,7 @@ useSeoMeta({
             <p v-else>Escolha um plano para ver como dar o próximo passo.</p>
           </div>
 
-          <div v-if="plansPending" class="create-store-notice" role="status">Carregando os planos disponíveis...</div>
+          <div v-if="plansPending && !plans.length" class="create-store-notice" role="status">Carregando os planos disponíveis...</div>
           <div v-else-if="plansError" class="create-store-notice" role="alert">Não foi possível consultar os planos. <button type="button" @click="() => refreshPlans()">Tentar novamente</button></div>
           <div v-else-if="!selectedPlan" class="create-store-notice">Selecione um plano no resumo para continuar.</div>
           <div v-else-if="!canCheckout" class="create-store-notice">

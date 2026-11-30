@@ -50,12 +50,13 @@ test('site composables use the SDK for public plans and uncached versioned terms
 function checkoutSetup(refreshChanges = () => {}, failure = null, companyChoice = null) {
   const plan = { id: 2, slug: 'example', monthly_amount: 9990, yearly_amount: 99900, implementation_amount: 0, can_checkout_monthly: true, can_checkout_yearly: true }
   const plans = ref([plan]), terms = ref({ version: '1.1', sha256: 'example-hash' })
+  const company = ref(companyChoice)
   const calls = [], redirects = []
   const context = {
     computed, ref, reactive, watch, nextTick,
-    useTemplateRef: () => ref(companyChoice),
+    useTemplateRef: () => company,
     useRoute: () => ({ query: { plano: 'example', periodo: 'monthly' } }),
-    usePublicPlans: () => ({ data: plans, pending: ref(false), error: ref(null), refresh: async () => refreshChanges({ plans, terms }) }),
+    usePublicPlans: () => ({ data: plans, pending: ref(false), error: ref(null), refresh: async () => refreshChanges({ plans, terms, company }) }),
     useServiceTerms: () => ({ document: terms, error: ref(null), refresh: async () => {} }),
     usePublicCommerceApi: () => ({ implementationCheckouts: { create: async body => { calls.push(body); if (failure) throw failure; return { checkout_url: 'https://example.test/pay' } } } }),
     termsAcceptancePayload: (accepted, doc) => ({ terms_accepted: accepted, terms_version: doc.version, terms_sha256: doc.sha256 }),
@@ -87,7 +88,11 @@ test('contracting keeps acceptance, normalized fields and configured return URLs
 
 test('checkout sends the selected company authorization only in the request body', async () => {
   const token = 'a'.repeat(64)
-  const { page, calls, redirects } = checkoutSetup(undefined, undefined, { issueToken: async () => token })
+  const { page, calls, redirects } = checkoutSetup(
+    ({ company }) => { company.value = null },
+    undefined,
+    { issueToken: async () => token },
+  )
   await page.submitCheckout()
   assert.equal(calls[0].core_provisioning_token, token)
   assert.ok([calls[0].success_url, calls[0].cancel_url, ...redirects].every(url => !url.includes(token)))
