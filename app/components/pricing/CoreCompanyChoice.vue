@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { createCoreClient, getApiErrorMessage, type CoreCompany } from '@elinea/sdk/core'
+import { createCoreClient, getApiErrorMessage, parseAccountReference, type CoreCompany } from '@elinea/sdk/core'
 
 defineProps<{ disabled?: boolean }>()
 const baseUrl = useRuntimeConfig().public.coreApiBase
+const route = useRoute()
+const requestedCompany = computed(() => parseAccountReference(route.query.empresa))
 const email = ref('')
 const password = ref('')
 const bearer = ref('')
@@ -28,7 +30,11 @@ async function login() {
     const session = await core.session.login(email.value.trim(), password.value)
     bearer.value = session.data.token
     companies.value = (await core.companies.list()).data.filter(item => item.role === 'owner')
-    if (companies.value.length === 1) company.value = companies.value[0]?.id
+    const requested = companies.value.find(item => String(item.id) === requestedCompany.value)
+    if (requested) company.value = requested.id
+    else if (requestedCompany.value && companies.value.length) {
+      message.value = 'Escolha uma das empresas que sua conta pode administrar.'
+    } else if (companies.value.length === 1) company.value = companies.value[0]?.id
     if (!companies.value.length) message.value = 'Esta conta ainda não é proprietária de uma empresa Elínea.'
   } catch (error) {
     message.value = getApiErrorMessage(error, 'Não foi possível acessar a conta Elínea.')
@@ -67,7 +73,7 @@ defineExpose({ issueToken })
 </script>
 
 <template>
-  <details v-if="baseUrl" class="company-choice">
+  <details v-if="baseUrl" class="company-choice" :open="requestedCompany ? true : undefined">
     <summary>Já tem uma empresa Elínea?</summary>
     <div v-if="!bearer" class="company-choice__fields">
       <label>
