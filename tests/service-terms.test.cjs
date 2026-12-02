@@ -17,7 +17,7 @@ test('the acceptance identifies exactly the published document and API copy', ()
   assert.match(metadata, /TERMS_VERSION = '1\.1'/)
   const hash = metadata.match(/TERMS_SHA256 = '([a-f0-9]{64})'/)[1]
   assert.equal(createHash('sha256').update(content).digest('hex'), hash)
-  const apiCopy = resolve(__dirname, '../../elinea-ecommerce-api/resources/legal/terms-1.1.md')
+  const apiCopy = resolve(__dirname, '../../elinea-api/resources/legal/terms-1.1.md')
   if (existsSync(apiCopy)) assert.equal(readFileSync(apiCopy, 'utf8').replace(/\r\n?/g, '\n').trim() + '\n', content)
 })
 

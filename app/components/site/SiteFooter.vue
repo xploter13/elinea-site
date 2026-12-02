@@ -61,6 +61,7 @@ const { openPreferences } = useCookieConsent()
           <div class="footer-links__group">
             <h2>Ecossistema</h2>
             <NuxtLink to="/ecossistema/visao-geral">Visão geral</NuxtLink>
+            <NuxtLink to="/elinea-ai">Elínea AI</NuxtLink>
             <NuxtLink to="/ecossistema/integracoes">Integrações</NuxtLink>
             <NuxtLink to="/ecossistema/migracao">Migração</NuxtLink>
           </div>
