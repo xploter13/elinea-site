@@ -472,7 +472,7 @@ onBeforeUnmount(() => destroyMotion?.())
           <p>Escolha uma base pronta para vender agora e preparada para incorporar novos recursos conforme o negócio
             evolui.</p>
           <div>
-            <MarketingButton variant="primary" href="/precos#planos">Conhecer os planos
+            <MarketingButton variant="primary" href="/e-commerce/precos#planos">Conhecer os planos
               <template #icon>
                 <ArrowRight :size="18"/>
               </template>

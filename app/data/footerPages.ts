@@ -121,4 +121,4 @@ export const footerPages: FooterPage[] = [
   },
 ]
 
-export const footerPagePath = (page: Pick<FooterPage, 'section' | 'slug'>) => `/${page.section}/${page.slug}`
+export const footerPagePath = (page: Pick<FooterPage, 'section' | 'slug'>) => `/e-commerce/${page.section}/${page.slug}`

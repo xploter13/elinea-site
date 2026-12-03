@@ -201,7 +201,7 @@ onBeforeUnmount(() => destroyMotion?.())
               <p class="platform-hero__copy">Crie sua loja, organize produtos, acompanhe pedidos e mantenha clientes e
                 conversas no mesmo ecossistema.</p>
               <div class="platform-hero__actions">
-                <MarketingButton variant="primary" href="/contratar-loja">Contratar loja
+                <MarketingButton variant="primary" href="/e-commerce/contratar-loja">Contratar loja
                   <template #icon>
                     <ArrowRight :size="17"/>
                   </template>
@@ -230,7 +230,7 @@ onBeforeUnmount(() => destroyMotion?.())
               <p>{{ pillar.text }}</p>
             </li>
           </ul>
-          <MarketingTextButton class="chapter-text-cta" href="/contratar-loja">Contratar loja</MarketingTextButton>
+          <MarketingTextButton class="chapter-text-cta" href="/e-commerce/contratar-loja">Contratar loja</MarketingTextButton>
         </div>
       </section>
 
@@ -298,7 +298,7 @@ onBeforeUnmount(() => destroyMotion?.())
                 Suporte próximo
               </li>
             </ul>
-            <MarketingTextButton class="chapter-text-cta" href="/precos#planos">Conhecer os planos</MarketingTextButton>
+            <MarketingTextButton class="chapter-text-cta" href="/e-commerce/precos#planos">Conhecer os planos</MarketingTextButton>
           </div>
         </div>
       </section>
@@ -311,7 +311,7 @@ onBeforeUnmount(() => destroyMotion?.())
           <h2 class="site-title">Uma plataforma.<br>Seu negócio<br>em movimento.</h2>
           <p>Venda com uma base organizada hoje e continue evoluindo amanhã.</p>
           <div>
-            <MarketingButton variant="primary" href="/contratar-loja">Contratar loja
+            <MarketingButton variant="primary" href="/e-commerce/contratar-loja">Contratar loja
               <template #icon>
                 <ArrowRight :size="18"/>
               </template>

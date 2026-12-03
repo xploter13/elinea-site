@@ -96,7 +96,7 @@ async function submitCheckout() {
       store_name: form.store_name.trim(),
       segment: form.segment.trim(),
       success_url: `${origin}/compra-concluida`,
-      cancel_url: `${origin}/contratar-loja?plano=${encodeURIComponent(plan.slug)}&periodo=${selectedInterval.value}`,
+      cancel_url: `${origin}/e-commerce/contratar-loja?plano=${encodeURIComponent(plan.slug)}&periodo=${selectedInterval.value}`,
     })
     window.location.assign(checkout.checkout_url)
   } catch (error) {
@@ -143,7 +143,7 @@ useSeoMeta({
     <main id="conteudo" class="create-store-main">
       <div class="site-container create-store-layout">
         <div class="create-store-intro">
-          <NuxtLink to="/precos#planos" class="create-store-back"><ArrowLeft :size="17" aria-hidden="true" /> Voltar aos planos</NuxtLink>
+          <NuxtLink to="/e-commerce/precos#planos" class="create-store-back"><ArrowLeft :size="17" aria-hidden="true" /> Voltar aos planos</NuxtLink>
           <p class="create-store-kicker">Comece sua loja</p>
           <h1>Vamos criar sua loja.</h1>
           <p>Escolha o plano, confira os valores e conte um pouco sobre o seu negócio antes de continuar.</p>
@@ -173,7 +173,7 @@ useSeoMeta({
             </ul>
           </template>
           <p v-else-if="!plansPending && !plansError" class="create-store-summary__empty">Os valores e recursos do plano escolhido aparecem aqui.</p>
-          <NuxtLink to="/precos#planos" class="create-store-compare">Comparar planos <ArrowRight :size="16" aria-hidden="true" /></NuxtLink>
+          <NuxtLink to="/e-commerce/precos#planos" class="create-store-compare">Comparar planos <ArrowRight :size="16" aria-hidden="true" /></NuxtLink>
         </aside>
 
         <section class="create-store-form-area" aria-labelledby="create-store-form-title">

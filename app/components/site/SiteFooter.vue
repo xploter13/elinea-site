@@ -14,7 +14,7 @@ const { openPreferences } = useCookieConsent()
           <NuxtLink to="/" class="footer-logo" aria-label="Elínea — início">
             <img :src="logoWhiteUrl" alt="">
           </NuxtLink>
-          <p class="footer-brand__tagline">Ecommerce simples para negócios reais.</p>
+          <p class="footer-brand__tagline">Soluções digitais para o seu negócio.</p>
           <a class="footer-contact" href="mailto:contato@elinea.com.br">contato@elinea.com.br</a>
           <div class="footer-company">
             <p v-if="config.public.privacy.cnpj">CNPJ: {{ config.public.privacy.cnpj }}</p>
@@ -46,24 +46,24 @@ const { openPreferences } = useCookieConsent()
         <nav class="footer-links" aria-label="Navegação do rodapé">
           <div class="footer-links__group">
             <h2>Loja online</h2>
-            <NuxtLink to="/plataforma">Plataforma</NuxtLink>
-            <NuxtLink to="/recursos">Recursos</NuxtLink>
-            <NuxtLink to="/precos">Preços</NuxtLink>
+            <NuxtLink to="/e-commerce/plataforma">Plataforma</NuxtLink>
+            <NuxtLink to="/e-commerce/recursos">Recursos</NuxtLink>
+            <NuxtLink to="/e-commerce/precos">Preços</NuxtLink>
           </div>
           <div class="footer-links__group">
             <h2>Operação</h2>
-            <NuxtLink to="/operacao/pagamentos">Pagamentos</NuxtLink>
-            <NuxtLink to="/operacao/frete-e-logistica">Frete e logística</NuxtLink>
-            <NuxtLink to="/operacao/gestao-e-erp">Gestão e ERP</NuxtLink>
-            <NuxtLink to="/operacao/whatsapp">WhatsApp</NuxtLink>
-            <NuxtLink to="/operacao/dados-e-crescimento">Dados e crescimento</NuxtLink>
+            <NuxtLink to="/e-commerce/operacao/pagamentos">Pagamentos</NuxtLink>
+            <NuxtLink to="/e-commerce/operacao/frete-e-logistica">Frete e logística</NuxtLink>
+            <NuxtLink to="/e-commerce/operacao/gestao-e-erp">Gestão e ERP</NuxtLink>
+            <NuxtLink to="/e-commerce/operacao/whatsapp">WhatsApp</NuxtLink>
+            <NuxtLink to="/e-commerce/operacao/dados-e-crescimento">Dados e crescimento</NuxtLink>
           </div>
           <div class="footer-links__group">
             <h2>Ecossistema</h2>
-            <NuxtLink to="/ecossistema/visao-geral">Visão geral</NuxtLink>
+            <NuxtLink to="/#produtos">Soluções</NuxtLink>
             <NuxtLink to="/elinea-ai">Elínea AI</NuxtLink>
-            <NuxtLink to="/ecossistema/integracoes">Integrações</NuxtLink>
-            <NuxtLink to="/ecossistema/migracao">Migração</NuxtLink>
+            <NuxtLink to="/e-commerce/ecossistema/integracoes">Integrações</NuxtLink>
+            <NuxtLink to="/e-commerce/ecossistema/migracao">Migração</NuxtLink>
           </div>
           <div class="footer-links__group">
             <h2>Atendimento</h2>

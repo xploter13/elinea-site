@@ -63,7 +63,7 @@ function checkoutSetup(refreshChanges = () => {}, failure = null, companyChoice 
     isValidCpf: () => true, normalizeCpf: value => value.replace(/\D/g, ''), useSeoMeta: () => {},
     window: { location: { origin: 'https://example.test', assign: url => redirects.push(url) } },
   }
-  const source = readFileSync('app/pages/contratar-loja.vue', 'utf8').match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
+  const source = readFileSync('app/pages/e-commerce/contratar-loja.vue', 'utf8').match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
   const code = stripTypeScriptTypes(source.replace(/^import .*$/gm, ''))
   runInNewContext(code + ';globalThis.page = { submitCheckout, form, termsAccepted, submitting, errors, submitError }', context)
   Object.assign(context.page.form, { owner_name: ' Exemplo ', owner_email: ' example@example.test ', owner_cpf: '529.982.247-25', phone: '', store_name: ' Loja de exemplo ', segment: ' Varejo ' })
@@ -81,7 +81,7 @@ test('contracting keeps acceptance, normalized fields and configured return URLs
   assert.equal(calls[0].terms_sha256, 'example-hash')
   assert.equal('core_provisioning_token' in calls[0], false)
   assert.equal(calls[0].success_url, 'https://example.test/compra-concluida')
-  assert.equal(calls[0].cancel_url, 'https://example.test/contratar-loja?plano=example&periodo=monthly')
+  assert.equal(calls[0].cancel_url, 'https://example.test/e-commerce/contratar-loja?plano=example&periodo=monthly')
   assert.deepEqual(redirects, ['https://example.test/pay'])
   assert.equal(page.submitting.value, false)
 })
@@ -117,4 +117,38 @@ test('SDK-style validation errors stay attached to their fields and do not redir
   assert.equal(page.termsAccepted.value, false)
   assert.equal(page.submitting.value, false)
   assert.deepEqual(redirects, [])
+})
+
+test('a prerendered checkout confirmation waits for Nuxt to restore the order query', async () => {
+  const source = readFileSync('app/pages/compra-concluida.vue', 'utf8').match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
+  const order = '3856fb5e-65ee-4fb6-9a7c-aeef59a61431'
+  const requests = []
+  let ready
+  let sync
+  const route = { query: {} }
+  const context = {
+    useRouter: () => ({ currentRoute: { value: route } }),
+    usePublicCommerceApi: () => ({ implementationCheckouts: { get: async id => {
+      requests.push(id)
+      return { data: { status: 'provisioned', store_name: 'Loja de teste' } }
+    } } }),
+    ref: value => ({ value }),
+    watch: (sources, callback) => {
+      sync = () => callback(sources.map(source => typeof source === 'function' ? source() : source.value), undefined, () => {})
+    },
+    onNuxtReady: callback => { ready = callback },
+    useHead: () => {},
+    useSeoMeta: () => {},
+  }
+  const code = stripTypeScriptTypes(source.replace(/^import .*$/gm, ''))
+  runInNewContext(code + ';globalThis.confirmation = { status, storeName }', context)
+  sync()
+  assert.deepEqual(requests, [])
+  route.query.solicitacao = order
+  ready()
+  sync()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(requests, [order])
+  assert.equal(context.confirmation.status.value, 'provisioned')
+  assert.equal(context.confirmation.storeName.value, 'Loja de teste')
 })

@@ -2,10 +2,9 @@
 import { createBillingClient, type AiBillingCheckout } from '@elinea/sdk/billing'
 import { createCoreClient, getApiErrorMessage, parseAccountReference, type CoreCompany } from '@elinea/sdk/core'
 
-useSeoMeta({
-  title: 'Elínea AI | Prospecção comercial',
-  description: 'Pesquise empresas, qualifique leads e revise as abordagens comerciais com a Elínea AI.',
-})
+const title = 'Elínea AI | Prospecção comercial'
+const description = 'Conheça a Elínea AI, em desenvolvimento para pesquisar empresas, qualificar leads e revisar abordagens comerciais.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 const route = useRoute()
 const { public: { billingApiBase, coreApiBase } } = useRuntimeConfig()
@@ -113,7 +112,7 @@ async function refreshOrder() {
   <main class="ai-offer">
     <div class="ai-offer__shell">
       <div class="ai-offer__intro">
-        <NuxtLink to="/ecossistema/visao-geral">Ecossistema Elínea</NuxtLink>
+        <NuxtLink to="/#produtos">Ecossistema Elínea</NuxtLink>
         <h1>Elínea AI</h1>
         <p>Pesquise empresas, avalie os leads pelo perfil da sua campanha e prepare abordagens para sua equipe revisar.</p>
         <ul>

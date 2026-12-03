@@ -30,7 +30,7 @@ useSeoMeta({
             <h1 :id="`${page.slug}-title`">{{ page.title }}</h1>
             <p class="detail-lead">{{ page.intro }}</p>
             <div class="detail-hero__actions">
-              <MarketingButton variant="primary" href="/precos#planos">Conhecer os planos<template #icon><ArrowRight :size="17" aria-hidden="true" /></template></MarketingButton>
+              <MarketingButton variant="primary" href="/e-commerce/precos#planos">Conhecer os planos<template #icon><ArrowRight :size="17" aria-hidden="true" /></template></MarketingButton>
               <MarketingTextButton tone="dark" href="#como-funciona">Entenda o fluxo</MarketingTextButton>
             </div>
           </div>
@@ -69,7 +69,7 @@ useSeoMeta({
 
       <section class="detail-next" aria-labelledby="next-title">
         <div class="detail-wrap">
-          <div class="detail-next__heading"><div><p class="detail-section-name">Continue explorando</p><h2 id="next-title">{{ sectionLabel }}</h2></div><NuxtLink to="/recursos">Ver todos os recursos <ArrowRight :size="17" aria-hidden="true" /></NuxtLink></div>
+          <div class="detail-next__heading"><div><p class="detail-section-name">Continue explorando</p><h2 id="next-title">{{ sectionLabel }}</h2></div><NuxtLink to="/e-commerce/recursos">Ver todos os recursos <ArrowRight :size="17" aria-hidden="true" /></NuxtLink></div>
           <div class="detail-next__links">
             <NuxtLink v-for="item in related" :key="item.slug" :to="footerPagePath(item)"><span>{{ item.label }}</span><ArrowRight :size="20" aria-hidden="true" /></NuxtLink>
           </div>
