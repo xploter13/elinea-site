@@ -117,8 +117,15 @@ onMounted(async () => {
   window.addEventListener('load', handleTypedResize)
   document.fonts?.addEventListener?.('loadingdone', handleTypedResize)
   document.fonts?.ready?.then(handleTypedResize)
-  const typedResizeObserver = 'ResizeObserver' in window && typedLineWrap.value ? new ResizeObserver(handleTypedResize) : undefined
-  if (typedLineWrap.value) typedResizeObserver?.observe(typedLineWrap.value)
+  const typedLine = typedLineWrap.value
+  let typedLineWidth = typedLine?.clientWidth
+  const typedResizeObserver = 'ResizeObserver' in window && typedLine ? new ResizeObserver(() => {
+    const width = typedLine.clientWidth
+    if (width === typedLineWidth) return
+    typedLineWidth = width
+    handleTypedResize()
+  }) : undefined
+  if (typedLine) typedResizeObserver?.observe(typedLine)
   handleTypedResize()
   const context = gsap.context(() => {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
