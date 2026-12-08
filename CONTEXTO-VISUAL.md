@@ -102,6 +102,27 @@ Para sua empresa, Segurança e confiabilidade, Nossa visão e CTA para explorar
 os produtos. O E-commerce é o produto disponível para contratação e a AI
 aparece na visão como frente em desenvolvimento.
 
+Em 8 de dezembro de 2026, foi aprovada a refatoração editorial das seções da Home
+entre o hero e o rodapé, preservando `EcosystemHero.vue`, `SiteHeader.vue`,
+`SiteFooter.vue` e o modo `aboutPage` de `EcosystemVisionSection.vue`:
+- Escala tipográfica enxuta em 3 níveis abaixo do hero (`--home-type-heading`,
+  `--home-type-body` e `--home-type-sm`), mantendo Inter como família única e abrindo
+  cada seção diretamente no `<h2>`, sem kickers/eyebrows, texto vazado
+  (`-webkit-text-stroke`), linhas-guia de fundo ou badges decorativos.
+- Alternância deliberada de superfícies dentro da paleta Elínea: `--paper`
+  (Nosso ecossistema, com fotografia documental em parallax óptico e índice em 3
+  passos), `--ink` (Elínea E-commerce em díptico assimétrico), `--warm-white`
+  (Para sua empresa, com coluna fixa e fotografia documental acompanhada de trilho
+  vertical verde no scroll), `#073D2A` (Segurança e confiabilidade, sem fio visível
+  acima dos princípios após remoção do `background` em `.trust-chapter__rule`),
+  `--paper` (Nossa visão, em duas colunas proporcionais comparando E-commerce e
+  Elínea AI) e `--warm-white` no encerramento assimétrico reunindo o CTA único
+  “Explorar produtos” e a assinatura da Gênios Mídia antes do rodapé escuro.
+- Movimento narrativo centralizado em `app/composables/useHomeEditorialMotion.ts`
+  com GSAP e ScrollTrigger (reveals curtos, desenho de fios, parallax óptico e
+  progresso da narrativa), respeitando `prefers-reduced-motion` e com cleanup no
+  unmount.
+
 ## Estrutura narrativa da Home do E-commerce
 
 1. Header fixo/transparente no hero e claro/translúcido após o scroll.
