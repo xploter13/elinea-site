@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import EcosystemHero from '~/components/home/EcosystemHero.vue'
+import EcosystemBenefitsSection from '~/components/home/EcosystemBenefitsSection.vue'
 import EcosystemSolutionsSection from '~/components/home/EcosystemSolutionsSection.vue'
-import EcosystemSection from '~/components/home/EcosystemSection.vue'
+import HomeEcosystemOverview from '~/components/home/HomeEcosystemOverview.vue'
+import EcosystemTrustSection from '~/components/home/EcosystemTrustSection.vue'
+import EcosystemVisionSection from '~/components/home/EcosystemVisionSection.vue'
+import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton } from '@elinea/ui/marketing'
@@ -15,27 +19,70 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogI
 </script>
 
 <template>
-  <div class="page-shell">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <SiteHeader />
-    <main id="conteudo">
-      <EcosystemHero />
+  <InstitutionalShell class="home-page">
+    <EcosystemHero />
+    <div class="home-overview">
+      <HomeEcosystemOverview />
       <EcosystemSolutionsSection />
-      <EcosystemSection variant="ecosystem" />
-      <section class="chapter final-cta">
-        <div class="site-container final-cta__inner reveal-copy">
-          <p class="site-label">Pronto para o próximo movimento?</p>
-          <h2 class="site-title">Comece pelo que<br>o seu negócio<br>precisa agora.</h2>
-          <p>Conheça o E-commerce, acompanhe a evolução da AI e conecte seus próximos passos ao ecossistema Elínea.</p>
-          <div>
-            <MarketingButton variant="primary" href="/e-commerce">Conhecer o E-commerce
-              <template #icon><ArrowRight :size="18" aria-hidden="true" /></template>
-            </MarketingButton>
-            <a href="mailto:contato@elinea.com.br">Falar com a Elínea</a>
-          </div>
+      <EcosystemBenefitsSection />
+      <EcosystemTrustSection />
+      <EcosystemVisionSection />
+    </div>
+    <section class="chapter final-cta" aria-labelledby="explorar-produtos">
+      <div class="site-container final-cta__inner">
+        <h2 id="explorar-produtos" class="site-title">Encontre a solução para sua empresa.</h2>
+        <div>
+          <MarketingButton variant="primary" href="/solucoes">
+            Explorar produtos
+            <template #icon><ArrowRight :size="18" aria-hidden="true" /></template>
+          </MarketingButton>
+          <NuxtLink to="/contato">Falar com a Elínea</NuxtLink>
         </div>
-      </section>
-    </main>
-    <SiteFooter />
-  </div>
+      </div>
+    </section>
+  </InstitutionalShell>
 </template>
+
+<style scoped>
+.home-page :deep(.premium-header.is-light) {
+  background: var(--paper);
+}
+
+.home-overview :deep(.home-section) {
+  padding-block: clamp(3.75rem, 6vw, 6rem);
+}
+
+.home-overview :deep(.home-section__container) {
+  max-width: 1220px;
+}
+
+.home-overview :deep(.home-section__label) {
+  color: var(--home-section-label, #076947);
+  margin-bottom: .85rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.home-overview :deep(.home-section__title) {
+  font-size: var(--home-section-title-size, clamp(2rem, 3.65vw, 3.75rem));
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.home-overview :deep(#produtos) {
+  padding-top: 0;
+}
+
+.final-cta {
+  min-height: auto;
+}
+
+.final-cta .site-title {
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+}
+</style>

@@ -30,16 +30,17 @@ const commerceNavigation = [
   { label: 'Recursos', to: '/e-commerce/recursos' },
 ]
 const ecosystemNavigation = [
-  { label: 'E-commerce', to: '/e-commerce' },
-  { label: 'Elínea AI', to: '/elinea-ai' },
-  { label: 'Documentação', to: '/documentacao' },
+  { label: 'Ecossistema', to: '/ecossistema' },
+  { label: 'Soluções', to: '/solucoes' },
+  { label: 'Sobre a Elínea', to: '/sobre' },
+  { label: 'Contato', to: '/contato' },
 ]
 const navigation = computed(() => ecommerce.value ? commerceNavigation : ecosystemNavigation)
 const accountUrl = computed(() => ecommerce.value ? 'https://admin.elinea.com.br' : hubUrl)
 const accountLabel = computed(() => ecommerce.value ? 'Entrar' : 'Área do cliente')
 const action = computed(() => ecommerce.value
   ? { label: 'Contratar loja', to: '/e-commerce/contratar-loja' }
-  : { label: 'Ver soluções', to: '/#produtos' })
+  : { label: 'Conhecer o E-commerce', to: '/e-commerce' })
 </script>
 
 <template>

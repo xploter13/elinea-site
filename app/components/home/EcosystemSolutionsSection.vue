@@ -1,168 +1,76 @@
 <script setup lang="ts">
-import { ArrowUpRight, Bot, CircleCheck, Store } from '@lucide/vue'
+import shopPhoto from '~/assets/images/elinea-platform-hero-documental.webp'
 import { MarketingTextButton } from '@elinea/ui/marketing'
-
-const solutions = [
-  {
-    number: '01',
-    icon: Store,
-    name: 'Elínea E-commerce',
-    status: 'Disponível para contratar',
-    description: 'Sua loja online, catálogo, pedidos e pagamentos em uma operação simples de acompanhar.',
-    href: '/e-commerce',
-    action: 'Conhecer E-commerce',
-    className: 'is-ready',
-  },
-  {
-    number: '02',
-    icon: Bot,
-    name: 'Elínea AI',
-    status: 'Em desenvolvimento',
-    description: 'Uma nova frente para pesquisa e prospecção comercial, construída para apoiar decisões com revisão humana.',
-    href: '/elinea-ai',
-    action: 'Acompanhar a solução',
-    className: 'is-building',
-  },
-]
 </script>
 
 <template>
-  <section id="produtos" class="ecosystem-solutions" aria-labelledby="ecosystem-solutions-heading">
-    <div class="site-container ecosystem-solutions__layout">
-      <div class="ecosystem-solutions__intro reveal-copy">
-        <p class="site-label">Uma base. Diferentes caminhos.</p>
-        <h2 id="ecosystem-solutions-heading" class="site-title">Escolha o próximo movimento.</h2>
-        <p class="site-copy">Cada solução resolve uma parte importante do negócio. Juntas, elas formam uma experiência mais conectada — sem obrigar você a mudar tudo de uma vez.</p>
-        <div class="ecosystem-solutions__foundation">
-          <CircleCheck :size="18" aria-hidden="true" />
-          <span><strong>Elínea Hub</strong> organiza o acesso e mantém o ecossistema próximo de você.</span>
+  <section id="produtos" class="home-section" aria-labelledby="produtos-titulo">
+    <div class="site-container home-section__container">
+      <article class="product-feature">
+        <div class="product-feature__details">
+          <p class="product-feature__status">Disponível para contratação</p>
+          <h2 id="produtos-titulo" class="home-section__title">Elínea <span>E-commerce</span></h2>
+          <p>Monte uma loja online com a sua marca e acompanhe catálogo, estoque, pedidos e pagamentos no painel da loja.</p>
+          <MarketingTextButton class="product-feature__link" href="/e-commerce">Conhecer o E-commerce</MarketingTextButton>
         </div>
-      </div>
-
-      <div class="ecosystem-solutions__list">
-        <article v-for="solution in solutions" :key="solution.name" class="ecosystem-solution" :class="solution.className">
-          <div class="ecosystem-solution__number">{{ solution.number }}</div>
-          <div class="ecosystem-solution__icon"><component :is="solution.icon" :size="24" aria-hidden="true" /></div>
-          <div class="ecosystem-solution__body">
-            <div class="ecosystem-solution__heading">
-              <h3>{{ solution.name }}</h3>
-              <span>{{ solution.status }}</span>
-            </div>
-            <p>{{ solution.description }}</p>
-            <MarketingTextButton :href="solution.href" tone="dark">
-              {{ solution.action }}
-              <template #icon><ArrowUpRight :size="16" aria-hidden="true" /></template>
-            </MarketingTextButton>
-          </div>
-        </article>
-      </div>
+        <img
+          class="product-feature__photo"
+          :src="shopPhoto"
+          alt="Comerciante usando um notebook no balcão de uma loja de roupas"
+          width="1672"
+          height="941"
+          loading="lazy"
+        >
+      </article>
     </div>
   </section>
 </template>
 
 <style scoped>
-.ecosystem-solutions {
+.product-feature {
+  --home-section-title-size: clamp(1.875rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  overflow: clip;
+  border-radius: var(--radius);
   background: var(--green-light);
-  padding-block: clamp(5.5rem, 10vw, 9rem);
 }
 
-.ecosystem-solutions__layout {
-  display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
-  gap: clamp(3rem, 9vw, 9rem);
-  align-items: start;
+.product-feature h2 span { white-space: nowrap; }
+
+.product-feature__details {
+  align-self: center;
+  padding: clamp(1.5rem, 4.5vw, 4.25rem);
 }
 
-.ecosystem-solutions__intro {
-  position: sticky;
-  top: 7rem;
+.product-feature__photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 65% center;
 }
 
-.ecosystem-solutions__intro .site-title {
-  max-width: 8ch;
-  font-size: clamp(3.2rem, 6vw, 6rem);
-}
-
-.ecosystem-solutions__foundation {
-  display: flex;
-  max-width: 28rem;
-  align-items: flex-start;
-  gap: .7rem;
-  margin-top: 2.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+.product-feature h2 + p {
+  max-width: 36ch;
+  margin-top: 1rem;
   color: var(--ink-2);
-  font-size: .9rem;
-  line-height: 1.55;
-}
-
-.ecosystem-solutions__foundation svg { flex: 0 0 auto; color: var(--green); }
-
-.ecosystem-solutions__list {
-  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-}
-
-.ecosystem-solution {
-  display: grid;
-  grid-template-columns: 2.5rem 3.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  padding-block: 2rem 2.25rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-}
-
-.ecosystem-solution__number,
-.ecosystem-solution__heading span {
-  color: var(--muted);
-  font-size: .76rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-}
-
-.ecosystem-solution__icon {
-  display: grid;
-  width: 3.25rem;
-  height: 3.25rem;
-  place-items: center;
-  border-radius: .85rem;
-  background: var(--ink);
-  color: var(--green-bright);
-}
-
-.is-building .ecosystem-solution__icon {
-  background: rgba(255, 255, 255, .55);
-  color: var(--ink);
-}
-
-.ecosystem-solution__heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .65rem 1rem;
-}
-
-.ecosystem-solution h3 {
-  font-size: clamp(1.35rem, 2vw, 2rem);
-  letter-spacing: -.035em;
-}
-
-.ecosystem-solution p {
-  max-width: 43rem;
-  margin-top: .65rem;
-  color: var(--muted);
   line-height: 1.65;
 }
 
-.ecosystem-solution :deep(.marketing-text-button) { margin-top: 1.15rem; }
-
-@media (max-width: 900px) {
-  .ecosystem-solutions__layout { grid-template-columns: 1fr; gap: 3.5rem; }
-  .ecosystem-solutions__intro { position: static; max-width: 42rem; }
-  .ecosystem-solutions__intro .site-title { max-width: 10ch; }
+.product-feature__status {
+  margin-bottom: .85rem;
+  color: #076947;
+  font-size: .875rem;
+  font-weight: 600;
 }
 
-@media (max-width: 560px) {
-  .ecosystem-solution { grid-template-columns: 2rem 3.25rem minmax(0, 1fr); gap: .75rem; }
-  .ecosystem-solution__icon { width: 3rem; height: 3rem; }
-  .ecosystem-solution__number { padding-top: .15rem; }
+.product-feature__link { margin-top: 1.25rem; }
+
+@media (max-width: 720px) {
+  .product-feature { grid-template-columns: 1fr; }
+  .product-feature__photo { aspect-ratio: 16 / 10; }
 }
 </style>

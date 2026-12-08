@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import logoWhiteUrl from '~/assets/images/logo-elinea-white.svg'
-import { BarChart3, Bot, CreditCard, MessageCircle, Package, ShoppingBag, Store, Users } from '@lucide/vue'
+import { BarChart3, Bot, Building2, CreditCard, MessageCircle, Package, Share2, ShoppingBag, Store, Users } from '@lucide/vue'
 import { MarketingTextButton } from '@elinea/ui/marketing'
 
 const outerModules = [
@@ -25,16 +25,16 @@ const props = withDefaults(defineProps<{
 
 const ecosystemOuterModules = [
   { icon: Store, label: 'E-commerce' },
-  { icon: Bot, label: 'Elínea AI' },
-  { icon: Users, label: 'Clientes' },
-  { icon: MessageCircle, label: 'Conexões' },
+  { icon: Bot, label: 'AI em evolução' },
+  { icon: Building2, label: 'Hub' },
+  { icon: Share2, label: 'Integrações' },
   { icon: BarChart3, label: 'Crescimento' },
 ]
 
 const ecosystemInnerModules = [
-  { icon: Package, label: 'Operação' },
-  { icon: CreditCard, label: 'Pagamentos' },
-  { icon: ShoppingBag, label: 'Dados' },
+  { icon: Package, label: 'Produtos' },
+  { icon: CreditCard, label: 'Serviços' },
+  { icon: Users, label: 'Empresas' },
 ]
 
 const outerItems = computed(() => props.variant === 'ecosystem' ? ecosystemOuterModules : outerModules)
@@ -70,10 +70,10 @@ onBeforeUnmount(() => {
     <div class="site-container split-layout">
       <div class="chapter-copy reveal-copy">
         <template v-if="variant === 'ecosystem'">
-          <p class="site-label">Uma visão que conecta tudo</p>
-          <h2 class="site-title">Um ecossistema<br>feito para<br>avançar junto.</h2>
-          <p class="site-copy">Produtos independentes, uma base compartilhada e espaço para o seu negócio crescer no seu ritmo.</p>
-          <MarketingTextButton class="chapter-text-cta" tone="light" href="#produtos">Voltar às soluções</MarketingTextButton>
+          <p class="site-label">Nosso ecossistema</p>
+          <h2 class="site-title">Produtos independentes, com uma base em comum.</h2>
+          <p class="site-copy">Escolha a solução de que precisa. O Elínea Hub reúne o acesso aos produtos vinculados à sua empresa, e as integrações são opcionais.</p>
+          <MarketingTextButton class="chapter-text-cta" tone="light" href="/ecossistema">Entender como funciona</MarketingTextButton>
         </template>
         <template v-else>
           <p class="site-label">Um ecossistema, sem limites</p>
@@ -95,7 +95,7 @@ onBeforeUnmount(() => {
             <div class="ecosystem-module"><component :is="module.icon" :size="24" aria-hidden="true" /><span>{{ module.label }}</span></div>
           </div>
         </div>
-        <div class="ecosystem-core"><img :src="logoWhiteUrl" alt="Elínea" width="994" height="272"><small>Operação centralizada</small></div>
+        <div class="ecosystem-core"><img :src="logoWhiteUrl" alt="Elínea" width="994" height="272"><small>{{ variant === 'ecosystem' ? 'Base compartilhada' : 'Operação centralizada' }}</small></div>
       </div>
     </div>
   </section>

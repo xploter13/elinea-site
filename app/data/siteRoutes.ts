@@ -10,7 +10,7 @@ export const siteRedirects: Readonly<Record<string, string>> = Object.fromEntrie
 
 export const indexablePaths = [
   '/', '/e-commerce', '/e-commerce/plataforma', '/e-commerce/recursos', '/e-commerce/precos',
-  '/elinea-ai', '/documentacao', '/termos', '/privacidade', '/cookies',
+  '/ecossistema', '/solucoes', '/sobre', '/contato', '/elinea-ai', '/documentacao', '/termos', '/privacidade', '/cookies',
   ...footerPages.map(footerPagePath),
 ]
 

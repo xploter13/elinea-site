@@ -2,6 +2,8 @@
 import logoWhiteUrl from '~/assets/images/logo-elinea-white.svg'
 import { Mail } from '@lucide/vue'
 
+defineProps<{ institutional?: boolean }>()
+
 const config = useRuntimeConfig()
 const { openPreferences } = useCookieConsent()
 </script>
@@ -60,15 +62,23 @@ const { openPreferences } = useCookieConsent()
           </div>
           <div class="footer-links__group">
             <h2>Ecossistema</h2>
-            <NuxtLink to="/#produtos">Soluções</NuxtLink>
-            <NuxtLink to="/elinea-ai">Elínea AI</NuxtLink>
-            <NuxtLink to="/e-commerce/ecossistema/integracoes">Integrações</NuxtLink>
-            <NuxtLink to="/e-commerce/ecossistema/migracao">Migração</NuxtLink>
+            <template v-if="institutional">
+              <NuxtLink to="/ecossistema">Nosso ecossistema</NuxtLink>
+              <NuxtLink to="/solucoes">Soluções</NuxtLink>
+              <NuxtLink to="/sobre">Sobre a Elínea</NuxtLink>
+            </template>
+            <template v-else>
+              <NuxtLink to="/#produtos">Soluções</NuxtLink>
+              <NuxtLink to="/elinea-ai">Elínea AI</NuxtLink>
+              <NuxtLink to="/e-commerce/ecossistema/integracoes">Integrações</NuxtLink>
+              <NuxtLink to="/e-commerce/ecossistema/migracao">Migração</NuxtLink>
+            </template>
           </div>
           <div class="footer-links__group">
             <h2>Atendimento</h2>
             <NuxtLink to="/documentacao">Documentação</NuxtLink>
-            <a href="mailto:contato@elinea.com.br">Fale com a Elínea</a>
+            <NuxtLink v-if="institutional" to="/contato">Fale com a Elínea</NuxtLink>
+            <a v-else href="mailto:contato@elinea.com.br">Fale com a Elínea</a>
           </div>
         </nav>
       </div>

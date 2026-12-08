@@ -57,6 +57,8 @@ Os tokens locais ficam em `app/assets/css/main.css`. Valores de referência atua
 | Verde luminoso | `--green-bright` | `#5cdda4` |
 | Texto secundário | `--muted` | `#62716b` |
 
+- O painel de texto do hero institucional usa o verde `#073D2A`. Os próximos
+  refinamentos visuais devem seguir a paleta da Elínea.
 - Tipografia da aplicação: Inter. Regular 400 para textos, Medium 500 para elementos
   de interface, SemiBold 600 para subtítulos e Bold 700 para títulos e destaques.
 - Títulos auxiliares em cards e módulos usam `1rem`; descrições curtas usam `.9rem`.
@@ -87,7 +89,20 @@ Os tokens locais ficam em `app/assets/css/main.css`. Valores de referência atua
   contra o fim da seção. O ajuste é só de espaçamento; hierarquia e alinhamento
   permanecem os mesmos do desktop padrão.
 
-## Estrutura narrativa da Home
+## Site institucional
+
+A Home apresenta a visão da Elínea como ecossistema e leva a páginas próprias
+para Ecossistema (`/ecossistema`), Soluções (`/solucoes`), Sobre a Elínea
+(`/sobre`) e Contato (`/contato`). Essas páginas compõem o menu institucional,
+com um acesso direto a `/e-commerce`. Elínea AI e Documentação ficam fora do menu
+principal institucional.
+
+A Home segue a ordem aprovada: hero, Nosso ecossistema, Nossos produtos,
+Para sua empresa, Segurança e confiabilidade, Nossa visão e CTA para explorar
+os produtos. O E-commerce é o produto disponível para contratação e a AI
+aparece na visão como frente em desenvolvimento.
+
+## Estrutura narrativa da Home do E-commerce
 
 1. Header fixo/transparente no hero e claro/translúcido após o scroll.
 2. Hero fotográfico escuro com a mensagem “Ecommerce simples para negócios reais.”
