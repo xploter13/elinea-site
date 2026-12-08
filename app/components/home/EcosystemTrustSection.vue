@@ -4,64 +4,45 @@ import { MarketingTextButton } from '@elinea/ui/marketing'
 
 <template>
   <section id="seguranca" class="trust-section" aria-labelledby="seguranca-titulo">
-    <div class="site-container home-section__container">
-      <div class="trust-section__panel">
-        <header class="trust-section__header">
-          <h2 id="seguranca-titulo">Segurança e confiabilidade</h2>
-          <MarketingTextButton href="/privacidade">Política de privacidade</MarketingTextButton>
-        </header>
-        <div class="trust-section__details">
-          <article>
-            <h3>Acesso por empresa</h3>
-            <p>O Hub organiza os acessos por empresa e respeita as permissões de cada membro da equipe.</p>
-          </article>
-          <article>
-            <h3>Dados sob responsabilidade de cada produto</h3>
-            <p>Cada solução gerencia seus dados. As integrações seguem as permissões dos produtos envolvidos.</p>
-          </article>
-        </div>
-      </div>
+    <div class="site-container home-section__container trust-section__content">
+      <h2 id="seguranca-titulo">Segurança e confiabilidade</h2>
+      <p>O Hub organiza acessos por empresa e respeita as permissões de cada membro. Cada produto gerencia seus próprios dados.</p>
+      <MarketingTextButton href="/privacidade">Política de privacidade</MarketingTextButton>
     </div>
   </section>
 </template>
 
 <style scoped>
 .trust-section {
-  padding-block: 0 clamp(2rem, 4vw, 3.5rem);
-  background: var(--warm-white);
-}
-
-.trust-section__panel {
-  padding: clamp(1.5rem, 3.5vw, 3rem);
-  border-radius: var(--radius);
+  padding-block: clamp(1.5rem, 2.7vw, 2.5rem);
   background: var(--green-light);
 }
 
-.trust-section__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 1.5rem;
+.trust-section__content {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
 }
 
 .trust-section h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-  line-height: 1.15;
-  letter-spacing: -.035em;
+  max-width: 22ch;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
 
-.trust-section__details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem clamp(2rem, 7vw, 6rem);
-  margin-top: 1.5rem;
+.trust-section p {
+  max-width: 52ch;
+  color: var(--ink-2);
+  line-height: 1.55;
 }
 
-.trust-section__details h3 { font-size: 1.0625rem; line-height: 1.35; }
-.trust-section__details p { max-width: 46ch; margin-top: .5rem; color: var(--ink-2); line-height: 1.6; }
-
-@media (max-width: 640px) {
-  .trust-section__details { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .trust-section__content {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr) auto;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
 }
 </style>

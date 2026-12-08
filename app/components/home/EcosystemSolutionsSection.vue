@@ -28,29 +28,26 @@ import { MarketingTextButton } from '@elinea/ui/marketing'
 
 <style scoped>
 .product-feature {
-  --home-section-title-size: clamp(1.875rem, 3vw, 3rem);
+  --home-section-title-size: clamp(2rem, 3.4vw, 3.5rem);
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: stretch;
-  overflow: clip;
-  border-radius: var(--radius);
-  background: var(--green-light);
+  isolation: isolate;
 }
 
 .product-feature h2 span { white-space: nowrap; }
 
 .product-feature__details {
-  align-self: center;
-  padding: clamp(1.5rem, 4.5vw, 4.25rem);
+  z-index: 1;
+  min-width: 0;
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: var(--green-light);
 }
 
 .product-feature__photo {
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: 65% center;
+  object-position: 66% center;
 }
 
 .product-feature h2 + p {
@@ -69,8 +66,21 @@ import { MarketingTextButton } from '@elinea/ui/marketing'
 
 .product-feature__link { margin-top: 1.25rem; }
 
-@media (max-width: 720px) {
-  .product-feature { grid-template-columns: 1fr; }
-  .product-feature__photo { aspect-ratio: 16 / 10; }
+@media (min-width: 900px) {
+  .product-feature {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(2rem, 1fr) auto clamp(1.25rem, 3vw, 2.75rem);
+  }
+
+  .product-feature__details {
+    grid-area: 2 / 1 / 4 / 6;
+    align-self: end;
+  }
+
+  .product-feature__photo {
+    grid-area: 1 / 4 / 3 / -1;
+    align-self: start;
+    aspect-ratio: 16 / 9;
+  }
 }
 </style>
