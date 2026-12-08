@@ -1,48 +1,112 @@
 <script setup lang="ts">
 import { MarketingTextButton } from '@elinea/ui/marketing'
+
+const principles = [
+  {
+    title: 'Acessos por empresa no Hub',
+    description: 'O Elínea Hub organiza os acessos por empresa e respeita as permissões definidas para cada membro da equipe.',
+  },
+  {
+    title: 'Autonomia de dados por produto',
+    description: 'Cada produto gerencia seus próprios dados de forma independente, preservando a clareza de cada operação.',
+  },
+]
 </script>
 
 <template>
-  <section id="seguranca" class="trust-section" aria-labelledby="seguranca-titulo">
-    <div class="site-container home-section__container trust-section__content">
-      <h2 id="seguranca-titulo">Segurança e confiabilidade</h2>
-      <p>O Hub organiza acessos por empresa e respeita as permissões de cada membro. Cada produto gerencia seus próprios dados.</p>
-      <MarketingTextButton href="/privacidade">Política de privacidade</MarketingTextButton>
+  <section id="seguranca" class="home-section trust-chapter" aria-labelledby="seguranca-titulo">
+    <div class="site-container home-section__container trust-chapter__layout">
+      <div class="trust-chapter__lead" data-editorial-reveal>
+        <h2 id="seguranca-titulo" class="home-section__title">Segurança e confiabilidade.</h2>
+        <MarketingTextButton class="trust-chapter__link" tone="light" href="/privacidade">
+          Política de privacidade
+        </MarketingTextButton>
+      </div>
+
+      <div class="trust-chapter__principles" data-editorial-stagger>
+        <article v-for="item in principles" :key="item.title" class="trust-chapter__item">
+          <span class="trust-chapter__rule" aria-hidden="true" data-editorial-rule />
+          <h3 class="trust-chapter__item-title">{{ item.title }}</h3>
+          <p class="trust-chapter__item-text">{{ item.description }}</p>
+        </article>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.trust-section {
-  padding-block: clamp(1.5rem, 2.7vw, 2.5rem);
-  background: var(--green-light);
+.trust-chapter {
+  --elinea-marketing-text-button-icon: var(--green-bright);
+  --elinea-marketing-text-button-focus: var(--green-bright);
+  background: #073D2A;
+  color: #e0ebe5;
 }
 
-.trust-section__content {
+.trust-chapter__layout {
+  display: grid;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.trust-chapter__lead {
   display: grid;
   justify-items: start;
-  gap: .75rem;
+  gap: 1.5rem;
 }
 
-.trust-section h2 {
-  max-width: 22ch;
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -.025em;
-  text-wrap: balance;
+.trust-chapter__lead .home-section__title {
+  max-width: 13ch;
+  color: var(--paper);
 }
 
-.trust-section p {
-  max-width: 52ch;
-  color: var(--ink-2);
-  line-height: 1.55;
+.trust-chapter__link {
+  font-size: var(--home-type-sm, 0.875rem);
 }
 
-@media (min-width: 900px) {
-  .trust-section__content {
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr) auto;
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
+.trust-chapter__principles {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.trust-chapter__item {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+}
+
+.trust-chapter__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-bottom: 0.65rem;
+}
+
+.trust-chapter__item-title {
+  color: var(--paper);
+  font-size: var(--home-type-body, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.trust-chapter__item-text {
+  max-width: 38ch;
+  color: #d4e6dd;
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.62;
+}
+
+@media (min-width: 768px) {
+  .trust-chapter__principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .trust-chapter__layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(3rem, 5.5vw, 6rem);
+    align-items: end;
   }
 }
 </style>

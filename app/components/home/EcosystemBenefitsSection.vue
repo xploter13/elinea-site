@@ -1,102 +1,187 @@
+<script setup lang="ts">
+import retailPhoto from '~/assets/images/elinea-varejo-documental.webp'
+
+const stages = [
+  {
+    phase: 'Ao começar',
+    title: 'Coloca a loja no ar',
+    description: 'A empresa contrata o Elínea E-commerce para iniciar as vendas online. Pode operar com esse produto de forma independente, sem depender de módulos extras.',
+  },
+  {
+    phase: 'Com a equipe crescendo',
+    title: 'Organiza os acessos pelo Hub',
+    description: 'Quando novas pessoas entram na operação, a empresa adiciona cada membro no Elínea Hub. Ali, a equipe encontra apenas os produtos e permissões vinculados ao seu trabalho.',
+  },
+  {
+    phase: 'Quando surge outra necessidade',
+    title: 'Acrescenta uma nova solução',
+    description: 'A operação da loja continua rodando normalmente enquanto a empresa adota outro produto. Sempre que houver uma integração útil, basta ativá-la no momento certo.',
+  },
+]
+</script>
+
 <template>
   <section id="para-sua-empresa" class="home-section company-benefits" aria-labelledby="empresa-titulo">
     <div class="site-container home-section__container company-benefits__layout">
-      <header>
-        <p class="home-section__label">Para sua empresa</p>
-        <h2 id="empresa-titulo" class="home-section__title">Da primeira solução à rotina em equipe</h2>
-        <p class="company-benefits__intro">Imagine uma marca de produtos artesanais que quer vender online. Veja como ela pode usar a Elínea conforme a operação cresce.</p>
-      </header>
+      <div class="company-benefits__sticky">
+        <h2 id="empresa-titulo" class="home-section__title" data-editorial-reveal>
+          Da primeira solução à rotina em equipe.
+        </h2>
+        <p class="company-benefits__intro" data-editorial-reveal data-editorial-delay="0.06">
+          Imagine uma marca própria que começa vendendo pela internet. Veja como a estrutura acompanha cada fase da operação.
+        </p>
+        <figure class="company-benefits__media" data-editorial-parallax>
+          <img
+            class="company-benefits__photo"
+            :src="retailPhoto"
+            alt="Comerciante conferindo um pedido com leitor de código de barras na bancada de expedição"
+            width="1675"
+            height="939"
+            loading="lazy"
+          >
+        </figure>
+      </div>
 
-      <ol class="company-benefits__story" role="list">
-        <li>
-          <p class="company-benefits__phase">Ao começar</p>
-          <div>
-            <h3>Coloca a loja no ar</h3>
-            <p>A empresa contrata o Elínea E-commerce para começar a vender online. Pode usar esse produto sozinho.</p>
-          </div>
-        </li>
-        <li>
-          <p class="company-benefits__phase">Com a equipe crescendo</p>
-          <div>
-            <h3>Organiza os acessos pelo Hub</h3>
-            <p>Quando alguém entra na equipe, a empresa adiciona essa pessoa como membro no Hub. Ali, a equipe encontra os produtos vinculados à empresa.</p>
-          </div>
-        </li>
-        <li>
-          <p class="company-benefits__phase">Quando surge outra necessidade</p>
-          <div>
-            <h3>Acrescenta uma solução</h3>
-            <p>A empresa pode continuar usando a loja enquanto adota outro produto. Se houver uma integração útil entre as soluções, pode ativá-la.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="company-benefits__timeline" data-story-container>
+        <div class="company-benefits__rail" aria-hidden="true">
+          <span class="company-benefits__rail-fill" data-story-progress />
+        </div>
+        <ol class="company-benefits__story" role="list" data-editorial-stagger>
+          <li v-for="stage in stages" :key="stage.title" class="company-benefits__item">
+            <p class="company-benefits__phase">{{ stage.phase }}</p>
+            <h3 class="company-benefits__item-title">{{ stage.title }}</h3>
+            <p class="company-benefits__item-text">{{ stage.description }}</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.company-benefits { background: var(--warm-white); }
+.company-benefits {
+  background: var(--warm-white);
+}
 
 .company-benefits__layout {
   display: grid;
-  gap: clamp(2rem, 5vw, 4.25rem) 0;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.company-benefits__sticky {
+  min-width: 0;
+}
+
+.company-benefits__sticky .home-section__title {
+  max-width: 14ch;
 }
 
 .company-benefits__intro {
-  max-width: 48ch;
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.35vw, 1.1875rem);
-  line-height: 1.65;
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  color: #4e5d57;
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.62;
+}
+
+.company-benefits__media {
+  position: relative;
+  margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
+  overflow: clip;
+  aspect-ratio: 16 / 10;
+  background: #e5ebe8;
+}
+
+.company-benefits__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% center;
+  will-change: transform;
+}
+
+.company-benefits__timeline {
+  position: relative;
+  padding-left: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.company-benefits__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: rgba(13, 23, 21, 0.12);
+}
+
+.company-benefits__rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--green);
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .company-benefits__story {
   display: grid;
-  gap: clamp(1.75rem, 4vw, 3rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.company-benefits__story li {
-  display: grid;
-  align-items: start;
-  gap: .35rem 1.75rem;
+.company-benefits__item {
+  padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.company-benefits__item:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+.company-benefits__item:last-child {
+  padding-bottom: 0.25rem;
 }
 
 .company-benefits__phase {
   color: #076947;
-  font-size: .875rem;
+  font-size: var(--home-type-sm, 0.875rem);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
-.company-benefits__story h3 {
-  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
-  line-height: 1.2;
-  letter-spacing: -.025em;
+.company-benefits__item-title {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-size: var(--home-type-body, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 
-.company-benefits__story h3 + p {
-  max-width: 49ch;
-  margin-top: .5rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-@media (min-width: 768px) {
-  .company-benefits__story li {
-    grid-template-columns: minmax(8.5rem, 1fr) minmax(0, 3.2fr);
-    align-items: baseline;
-  }
+.company-benefits__item-text {
+  max-width: 48ch;
+  margin-top: 0.55rem;
+  color: #4e5d57;
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.62;
 }
 
 @media (min-width: 1024px) {
   .company-benefits__layout {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(3.5rem, 6vw, 6.5rem);
   }
 
-  .company-benefits__layout header { grid-column: 1 / 8; }
-  .company-benefits__story { grid-column: 4 / -1; }
+  .company-benefits__sticky {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .company-benefits__item {
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  }
 }
 </style>

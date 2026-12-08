@@ -1,86 +1,154 @@
 <script setup lang="ts">
 import shopPhoto from '~/assets/images/elinea-platform-hero-documental.webp'
 import { MarketingTextButton } from '@elinea/ui/marketing'
+
+const highlights = [
+  {
+    label: 'Vitrine própria',
+    detail: 'Sua marca na frente, com loja responsiva pronta para receber pedidos.',
+  },
+  {
+    label: 'Operação centralizada',
+    detail: 'Catálogo, estoque, pedidos e pagamentos acompanhados em um único painel.',
+  },
+  {
+    label: 'Disponibilidade',
+    detail: 'Produto ativo e pronto para contratação com autonomia ou apoio de especialista.',
+  },
+]
 </script>
 
 <template>
-  <section id="produtos" class="home-section" aria-labelledby="produtos-titulo">
+  <section id="produtos" class="home-section solutions-chapter" aria-labelledby="produtos-titulo">
     <div class="site-container home-section__container">
-      <article class="product-feature">
-        <div class="product-feature__details">
-          <p class="product-feature__status">Disponível para contratação</p>
-          <h2 id="produtos-titulo" class="home-section__title">Elínea <span>E-commerce</span></h2>
-          <p>Monte uma loja online com a sua marca e acompanhe catálogo, estoque, pedidos e pagamentos no painel da loja.</p>
-          <MarketingTextButton class="product-feature__link" href="/e-commerce">Conhecer o E-commerce</MarketingTextButton>
+      <article class="solutions-diptych">
+        <div class="solutions-diptych__copy">
+          <h2 id="produtos-titulo" class="home-section__title" data-editorial-reveal>
+            Elínea E-commerce
+          </h2>
+          <p class="solutions-diptych__lead" data-editorial-reveal data-editorial-delay="0.06">
+            Monte uma loja online com a identidade do seu negócio e acompanhe cada etapa da venda sem espalhar a rotina em várias ferramentas.
+          </p>
+
+          <dl class="solutions-ledger" data-editorial-stagger>
+            <div v-for="item in highlights" :key="item.label" class="solutions-ledger__row">
+              <dt>{{ item.label }}</dt>
+              <dd>{{ item.detail }}</dd>
+            </div>
+          </dl>
+
+          <div class="solutions-diptych__action" data-editorial-reveal>
+            <MarketingTextButton class="solutions-diptych__link" tone="light" href="/e-commerce">
+              Conhecer o E-commerce
+            </MarketingTextButton>
+          </div>
         </div>
-        <img
-          class="product-feature__photo"
-          :src="shopPhoto"
-          alt="Comerciante usando um notebook no balcão de uma loja de roupas"
-          width="1672"
-          height="941"
-          loading="lazy"
-        >
+
+        <figure class="solutions-diptych__media" data-editorial-parallax>
+          <img
+            class="solutions-diptych__photo"
+            :src="shopPhoto"
+            alt="Comerciante acompanhando pedidos pelo notebook no balcão de sua loja de roupas"
+            width="1672"
+            height="941"
+            loading="lazy"
+          >
+        </figure>
       </article>
     </div>
   </section>
 </template>
 
 <style scoped>
-.product-feature {
-  --home-section-title-size: clamp(2rem, 3.4vw, 3.5rem);
+.solutions-chapter {
+  --elinea-marketing-text-button-icon: var(--green-bright);
+  --elinea-marketing-text-button-focus: var(--green-bright);
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.solutions-diptych {
   display: grid;
-  isolation: isolate;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
 }
 
-.product-feature h2 span { white-space: nowrap; }
-
-.product-feature__details {
-  z-index: 1;
+.solutions-diptych__copy {
   min-width: 0;
-  padding: clamp(1.5rem, 3.5vw, 3.5rem);
-  background: var(--green-light);
 }
 
-.product-feature__photo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: 66% center;
+.solutions-diptych__copy .home-section__title {
+  color: var(--white);
 }
 
-.product-feature h2 + p {
-  max-width: 36ch;
-  margin-top: 1rem;
-  color: var(--ink-2);
-  line-height: 1.65;
+.solutions-diptych__lead {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.62;
 }
 
-.product-feature__status {
-  margin-bottom: .85rem;
-  color: #076947;
-  font-size: .875rem;
+.solutions-ledger {
+  margin: clamp(2rem, 3.5vw, 3rem) 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.solutions-ledger__row {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.solutions-ledger__row dt {
+  color: var(--green-bright);
+  font-size: var(--home-type-sm, 0.875rem);
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.product-feature__link { margin-top: 1.25rem; }
+.solutions-ledger__row dd {
+  margin: 0;
+  max-width: 44ch;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.55;
+}
 
-@media (min-width: 900px) {
-  .product-feature {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: minmax(2rem, 1fr) auto clamp(1.25rem, 3vw, 2.75rem);
+.solutions-diptych__action {
+  margin-top: 2rem;
+}
+
+.solutions-diptych__link {
+  font-size: var(--home-type-sm, 0.875rem);
+}
+
+.solutions-diptych__media {
+  position: relative;
+  margin: 0;
+  overflow: clip;
+  aspect-ratio: 16 / 10;
+  background: #14221f;
+}
+
+.solutions-diptych__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .solutions-diptych {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(3rem, 5.5vw, 6rem);
   }
 
-  .product-feature__details {
-    grid-area: 2 / 1 / 4 / 6;
-    align-self: end;
-  }
-
-  .product-feature__photo {
-    grid-area: 1 / 4 / 3 / -1;
-    align-self: start;
-    aspect-ratio: 16 / 9;
+  .solutions-diptych__media {
+    aspect-ratio: 4 / 3;
   }
 }
 </style>

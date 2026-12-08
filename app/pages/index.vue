@@ -16,30 +16,46 @@ const title = 'Elínea | Soluções digitais para o seu negócio'
 const description = 'Conheça o ecossistema Elínea: soluções digitais para vender, organizar sua operação e acompanhar o crescimento do seu negócio.'
 
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogImage: sitePageUrl(siteUrl, heroPhoto) })
+
+const homeBody = ref<HTMLElement | null>(null)
+useHomeEditorialMotion(homeBody)
 </script>
 
 <template>
   <InstitutionalShell class="home-page">
     <EcosystemHero />
-    <div class="home-overview">
+    <div ref="homeBody" class="home-overview">
       <HomeEcosystemOverview />
       <EcosystemSolutionsSection />
       <EcosystemBenefitsSection />
       <EcosystemTrustSection />
       <EcosystemVisionSection />
-    </div>
-    <section class="chapter final-cta" aria-labelledby="explorar-produtos">
-      <div class="site-container final-cta__inner">
-        <h2 id="explorar-produtos" class="site-title">Encontre a solução para sua empresa.</h2>
-        <div>
-          <MarketingButton variant="primary" href="/solucoes">
-            Explorar produtos
-            <template #icon><ArrowRight :size="18" aria-hidden="true" /></template>
-          </MarketingButton>
-          <NuxtLink to="/contato">Falar com a Elínea</NuxtLink>
+
+      <section class="home-section home-closing" aria-labelledby="explorar-produtos">
+        <div class="site-container home-section__container home-closing__layout">
+          <div class="home-closing__primary" data-editorial-reveal>
+            <h2 id="explorar-produtos" class="home-section__title">
+              Encontre a solução para sua empresa.
+            </h2>
+            <div class="home-closing__action">
+              <MarketingButton variant="primary" href="/solucoes">
+                Explorar produtos
+                <template #icon><ArrowRight :size="18" aria-hidden="true" /></template>
+              </MarketingButton>
+            </div>
+          </div>
+
+          <div class="home-closing__attribution" data-editorial-reveal data-editorial-delay="0.08">
+            <h3 id="assinatura-elinea" class="home-closing__attribution-title">
+              Desenvolvido pela Gênios Mídia
+            </h3>
+            <p class="home-closing__attribution-text">
+              A Elínea reúne produtos independentes para que cada empresa possa adotar tecnologia por etapas, no ritmo real da sua operação.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </InstitutionalShell>
 </template>
 
@@ -48,41 +64,86 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogI
   background: var(--paper);
 }
 
+.home-overview {
+  --home-type-heading: clamp(2.125rem, 3.85vw, 3.5rem);
+  --home-type-body: 1.0625rem;
+  --home-type-sm: 0.875rem;
+}
+
 .home-overview :deep(.home-section) {
-  padding-block: clamp(3.75rem, 6vw, 6rem);
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
 }
 
 .home-overview :deep(.home-section__container) {
-  max-width: 1220px;
-}
-
-.home-overview :deep(.home-section__label) {
-  color: var(--home-section-label, #076947);
-  margin-bottom: .85rem;
-  font-size: .875rem;
-  font-weight: 600;
-  line-height: 1.4;
+  max-width: 1280px;
 }
 
 .home-overview :deep(.home-section__title) {
-  font-size: var(--home-section-title-size, clamp(2rem, 3.65vw, 3.75rem));
+  font-size: var(--home-type-heading);
   font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -.04em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.home-overview :deep(#produtos) {
-  padding-top: 0;
+.home-overview :deep(.home-section__body) {
+  color: var(--muted);
+  font-size: var(--home-type-body);
+  line-height: 1.62;
 }
 
-.final-cta {
-  min-height: auto;
+.home-closing {
+  background: var(--warm-white);
+  border-top: 1px solid var(--line);
 }
 
-.final-cta .site-title {
-  max-width: 16ch;
-  margin-inline: auto;
-  font-size: clamp(2.8rem, 7vw, 6.5rem);
+.home-closing__layout {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.home-closing__primary .home-section__title {
+  max-width: 15ch;
+}
+
+.home-closing__action {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.home-closing__attribution {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.home-closing__attribution-title {
+  color: var(--ink);
+  font-size: var(--home-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.home-closing__attribution-text {
+  max-width: 42ch;
+  margin-top: 0.65rem;
+  color: #4e5d57;
+  font-size: var(--home-type-body);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+@media (min-width: 960px) {
+  .home-closing__layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(3rem, 6vw, 6.5rem);
+  }
+
+  .home-closing__attribution {
+    padding-top: 0;
+    padding-left: clamp(2rem, 4vw, 3.5rem);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
 }
 </style>

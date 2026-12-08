@@ -16,51 +16,152 @@ defineProps<{ aboutPage?: boolean }>()
       <img class="institutional-photo" :src="merchantPhoto" alt="Sapateiro em sua oficina, com um sapato nas mãos" width="2400" height="1602" loading="lazy">
     </div>
   </section>
-  <section v-else id="nossa-visao" class="home-section" aria-labelledby="visao-titulo">
+
+  <section v-else id="nossa-visao" class="home-section vision-chapter" aria-labelledby="visao-titulo">
     <div class="site-container home-section__container">
-      <div class="vision-note">
-        <p class="home-section__label">Nossa visão</p>
-        <h2 id="visao-titulo" class="home-section__title">Além da loja online</h2>
-        <p class="vision-note__lede">Começamos pelas vendas online. O próximo passo é apoiar as equipes que precisam encontrar e abordar novos clientes.</p>
-        <div class="vision-note__project">
-          <h3>Elínea AI <span>Em desenvolvimento</span></h3>
-          <p>Uma solução para pesquisar empresas, qualificar oportunidades e preparar abordagens para revisão da equipe comercial.</p>
-        </div>
-        <MarketingTextButton class="vision-note__link" href="/sobre">Saiba mais sobre a Elínea</MarketingTextButton>
+      <div class="vision-chapter__header">
+        <h2 id="visao-titulo" class="home-section__title" data-editorial-reveal>
+          Além da loja online.
+        </h2>
+        <p class="vision-chapter__intro" data-editorial-reveal data-editorial-delay="0.06">
+          O ecossistema começou pelas vendas online. Agora, a Elínea trabalha em uma solução para a etapa que vem antes da venda: encontrar novos clientes.
+        </p>
+      </div>
+
+      <span class="vision-chapter__rule" aria-hidden="true" data-editorial-rule />
+
+      <div class="vision-chapter__grid" data-editorial-stagger>
+        <article class="vision-chapter__col vision-chapter__col--today">
+          <div class="vision-chapter__head">
+            <h3 class="vision-chapter__name">Elínea E-commerce</h3>
+            <p class="vision-chapter__status vision-chapter__status--active">Disponível hoje</p>
+          </div>
+          <p class="vision-chapter__text">
+            Empresas já podem vender online com identidade própria e acompanhar catálogo, estoque, pedidos e pagamentos em um só painel.
+          </p>
+          <MarketingTextButton class="vision-chapter__link" href="/sobre">
+            Saiba mais sobre a Elínea
+          </MarketingTextButton>
+        </article>
+
+        <article class="vision-chapter__col vision-chapter__col--future">
+          <div class="vision-chapter__head">
+            <h3 class="vision-chapter__name">Elínea AI</h3>
+            <p class="vision-chapter__status">Em desenvolvimento</p>
+          </div>
+          <p class="vision-chapter__text">
+            A proposta é ajudar equipes comerciais a pesquisar empresas, qualificar oportunidades e preparar abordagens para revisão humana.
+          </p>
+        </article>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.vision-note {
-  max-width: 47rem;
-  margin-inline: auto;
+.vision-chapter {
+  background: var(--paper);
 }
 
-.vision-note .home-section__title { text-wrap: pretty; }
-
-.vision-note__lede {
-  max-width: 56ch;
-  margin-top: 1.25rem;
-  color: var(--ink-2);
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-  line-height: 1.65;
+.vision-chapter__header {
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: end;
 }
 
-.vision-note__project {
-  margin-top: 2rem;
+.vision-chapter__header .home-section__title {
+  max-width: 14ch;
 }
 
-.vision-note__project h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .35rem .75rem;
-  font-size: 1.125rem;
+.vision-chapter__intro {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.62;
 }
 
-.vision-note__project h3 span { color: #076947; font-size: .8125rem; }
-.vision-note__project p { max-width: 48ch; margin-top: .5rem; color: var(--muted); line-height: 1.55; }
-.vision-note__link { margin-top: 1.25rem; }
+.vision-chapter__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  background: var(--line);
+}
+
+.vision-chapter__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.vision-chapter__col {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.9rem;
+}
+
+.vision-chapter__col--future {
+  padding-top: clamp(2rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.vision-chapter__head {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.vision-chapter__name {
+  color: var(--ink);
+  font-size: var(--home-type-body, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.vision-chapter__status {
+  color: var(--muted);
+  font-size: var(--home-type-sm, 0.875rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.vision-chapter__status--active {
+  color: #076947;
+  font-weight: 600;
+}
+
+.vision-chapter__text {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: var(--home-type-body, 1.0625rem);
+  line-height: 1.62;
+}
+
+.vision-chapter__link {
+  margin-top: 0.35rem;
+  font-size: var(--home-type-sm, 0.875rem);
+}
+
+@media (min-width: 900px) {
+  .vision-chapter__header {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .vision-chapter__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .vision-chapter__col--today {
+    padding-right: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .vision-chapter__col--future {
+    padding-top: 0;
+    padding-left: clamp(2.5rem, 5vw, 5rem);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
 </style>
