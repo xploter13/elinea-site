@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import craftPhoto from '~/assets/images/elinea-marcas-proprias-documental.webp'
-import merchantPhoto from '~/assets/images/elinea-merchant-operation.webp'
+import craftPhoto from '~/assets/images/elinea-inst-sobre-abertura.webp'
+import merchantPhoto from '~/assets/images/elinea-inst-sobre-visao.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton } from '@elinea/ui/marketing'
@@ -55,9 +55,9 @@ const commitments = [
             <img
               class="about-opening__photo"
               :src="craftPhoto"
-              alt="Comerciante preparando uma embalagem de envio com cuidado ao lado do notebook"
-              width="1536"
-              height="1024"
+              alt="Mãos de empreendedor amarrando barbante em uma caixa de envio sobre mesa de madeira ao lado de caderno e notebook"
+              width="1376"
+              height="768"
               fetchpriority="high"
             >
           </figure>
@@ -114,9 +114,9 @@ const commitments = [
             <img
               class="about-vision__photo"
               :src="merchantPhoto"
-              alt="Sapateiro em sua oficina segurando um sapato de couro artesanal"
-              width="2400"
-              height="1602"
+              alt="Fundador de marca artesanal de cosméticos botânicos inspecionando frascos de vidro âmbar em sua bancada"
+              width="1200"
+              height="896"
               loading="lazy"
             >
           </figure>
@@ -210,7 +210,7 @@ const commitments = [
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 56%;
   will-change: transform;
 }
 

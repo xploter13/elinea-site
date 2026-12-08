@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import deskPhoto from '~/assets/images/elinea-resources-hero-documental.webp'
+import deskPhoto from '~/assets/images/elinea-inst-contato-atendimento.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { whatsappContactUrl } from '~/data/contact'
 import { sitePageUrl } from '~/data/siteRoutes'
@@ -196,9 +196,9 @@ onBeforeUnmount(() => {
             <img
               class="contact-approach__photo"
               :src="deskPhoto"
-              alt="Empreendedora anotando dados de envio em uma caixa sobre a mesa de trabalho"
-              width="1536"
-              height="1024"
+              alt="Duas pessoas conversando em frente a um notebook e caderno aberto sobre uma mesa de madeira iluminada"
+              width="1376"
+              height="768"
               loading="lazy"
             >
           </figure>
@@ -505,7 +505,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: center 24%;
   will-change: transform;
 }
 

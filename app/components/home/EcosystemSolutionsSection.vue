@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import shopPhoto from '~/assets/images/elinea-platform-hero-documental.webp'
+import shopPhoto from '~/assets/images/elinea-inst-solucao-home.webp'
 import { MarketingTextButton } from '@elinea/ui/marketing'
 
 const highlights = [
@@ -48,9 +48,9 @@ const highlights = [
           <img
             class="solutions-diptych__photo"
             :src="shopPhoto"
-            alt="Comerciante acompanhando pedidos pelo notebook no balcão de sua loja de roupas"
-            width="1672"
-            height="941"
+            alt="Proprietário de torrefação conferindo pedidos online no notebook ao lado de pacotes de café na balança"
+            width="1200"
+            height="896"
             loading="lazy"
           >
         </figure>
@@ -137,7 +137,7 @@ const highlights = [
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% center;
+  object-position: 56% 26%;
   will-change: transform;
 }
 

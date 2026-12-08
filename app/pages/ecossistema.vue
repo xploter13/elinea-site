@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import shopPhoto from '~/assets/images/elinea-loja-especializada-documental.webp'
+import shopPhoto from '~/assets/images/elinea-inst-ecossistema-pagina.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
@@ -142,9 +142,9 @@ const principles = [
             <img
               class="eco-growth__photo"
               :src="shopPhoto"
-              alt="Comerciante organizando produtos artesanais na prateleira de madeira de sua loja"
-              width="1675"
-              height="939"
+              alt="Empreendedora organizando cadernos artesanais e caixas de estoque em estante de madeira no ateliê"
+              width="1200"
+              height="896"
               loading="lazy"
             >
           </figure>
@@ -432,7 +432,7 @@ const principles = [
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% center;
+  object-position: 52% 24%;
   will-change: transform;
 }
 

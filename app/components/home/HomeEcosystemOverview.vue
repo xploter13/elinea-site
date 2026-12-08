@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import shopPhoto from '~/assets/images/elinea-loja-especializada-documental.webp'
+import shopPhoto from '~/assets/images/elinea-inst-ecossistema-home.webp'
 import { MarketingTextButton } from '@elinea/ui/marketing'
 
 const pillars = [
@@ -42,9 +42,9 @@ const pillars = [
         <img
           class="ecosystem-overview__photo"
           :src="shopPhoto"
-          alt="Comerciante organizando produtos artesanais na prateleira de madeira de sua loja"
-          width="1675"
-          height="939"
+          alt="Empreendedoras preparando pedidos de cerâmica artesanal ao lado do notebook e caixas de envio"
+          width="1376"
+          height="768"
           loading="lazy"
         >
       </figure>
@@ -99,7 +99,7 @@ const pillars = [
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 24%;
   will-change: transform;
 }
 

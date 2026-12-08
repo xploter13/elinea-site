@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import productPhoto from '~/assets/images/elinea-platform-hero-documental.webp'
+import productPhoto from '~/assets/images/elinea-inst-solucoes-ecommerce.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
@@ -75,9 +75,9 @@ const ecommercePillars = [
               <img
                 class="solutions-flagship__photo"
                 :src="productPhoto"
-                alt="Comerciante gerenciando pedidos no notebook sobre o balcão de sua loja de roupas"
-                width="1672"
-                height="941"
+                alt="Fundadora de marca de roupas dobrando peças de linho sobre o balcão ao lado do notebook"
+                width="1200"
+                height="896"
                 fetchpriority="high"
               >
             </figure>
@@ -292,7 +292,7 @@ const ecommercePillars = [
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% center;
+  object-position: 48% 24%;
   will-change: transform;
 }
 

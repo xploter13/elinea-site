@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import retailPhoto from '~/assets/images/elinea-varejo-documental.webp'
+import retailPhoto from '~/assets/images/elinea-inst-equipe-home.webp'
 
 const stages = [
   {
@@ -34,9 +34,9 @@ const stages = [
           <img
             class="company-benefits__photo"
             :src="retailPhoto"
-            alt="Comerciante conferindo um pedido com leitor de código de barras na bancada de expedição"
-            width="1675"
-            height="939"
+            alt="Duas integrantes da equipe conferindo pedidos e embalando acessórios artesanais na bancada"
+            width="1376"
+            height="768"
             loading="lazy"
           >
         </figure>
@@ -97,7 +97,7 @@ const stages = [
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 38% center;
+  object-position: center 26%;
   will-change: transform;
 }
 
