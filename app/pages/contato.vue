@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
+import contactWorkspacePhoto from '~/assets/images/elinea-inst-contato-atendimento.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { whatsappContactUrl } from '~/data/contact'
 import { sitePageUrl } from '~/data/siteRoutes'
@@ -15,7 +15,7 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: sitePageUrl(siteUrl, heroPhoto),
+  ogImage: sitePageUrl(siteUrl, contactWorkspacePhoto),
 })
 
 const pageRoot = ref<HTMLElement | null>(null)
@@ -41,24 +41,6 @@ const topics = [
     message: 'Olá! Gostaria de tratar de um assunto institucional ou parceria com a Elínea.',
   },
 ] as const
-
-const attendanceFlow = [
-  {
-    step: '01',
-    title: 'Entendimento do cenário',
-    detail: 'Leitura direta do momento operacional da empresa e das prioridades imediatas.',
-  },
-  {
-    step: '02',
-    title: 'Definição do formato',
-    detail: 'Indicação clara entre entrada autônoma, implantação assistida ou escopo sob consulta.',
-  },
-  {
-    step: '03',
-    title: 'Encaminhamento sem intermediários',
-    detail: 'Continuidade com a mesma equipe que estrutura e acompanha os módulos da plataforma.',
-  },
-]
 
 const selectedTopicId = ref<string>(topics[0].id)
 const selectedTopic = computed(() => topics.find(item => item.id === selectedTopicId.value) ?? topics[0])
@@ -210,30 +192,15 @@ onBeforeUnmount(() => {
             </MarketingTextButton>
           </div>
 
-          <figure
-            class="contact-flow-plate"
-            aria-label="Fluxo de atendimento institucional da Elínea em três etapas: entendimento do cenário, definição do formato e encaminhamento direto"
-            data-editorial-reveal
-            data-editorial-delay="0.08"
-          >
-            <div class="contact-flow-plate__head">
-              <span class="contact-flow-plate__title">Como conduzimos a conversa</span>
-              <span class="contact-flow-plate__meta">Equipe Elínea</span>
-            </div>
-
-            <ol class="contact-flow-plate__steps" role="list" data-editorial-stagger>
-              <li v-for="item in attendanceFlow" :key="item.step" class="contact-flow-plate__step">
-                <span class="contact-flow-plate__code">{{ item.step }}</span>
-                <div class="contact-flow-plate__copy">
-                  <p class="contact-flow-plate__name">{{ item.title }}</p>
-                  <p class="contact-flow-plate__detail">{{ item.detail }}</p>
-                </div>
-              </li>
-            </ol>
-
-            <p class="contact-flow-plate__foot">
-              Gênios Mídia - Soluções Digitais · (24) 99816-4753
-            </p>
+          <figure class="contact-approach__media" data-editorial-parallax>
+            <img
+              :src="contactWorkspacePhoto"
+              alt="Sala de reunião executiva com mesa de madeira e janelas amplas de aço preto sob luz natural"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
           </figure>
         </div>
       </section>
@@ -526,87 +493,19 @@ onBeforeUnmount(() => {
   margin-top: 0.25rem;
 }
 
-.contact-flow-plate {
+.contact-approach__media {
   margin: 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
   background: var(--ink);
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: rgba(255, 255, 255, 0.8);
+  aspect-ratio: 16 / 10;
 }
 
-.contact-flow-plate__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.contact-flow-plate__title {
-  color: var(--white);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.contact-flow-plate__meta {
-  color: var(--green-bright);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-}
-
-.contact-flow-plate__steps {
-  display: grid;
-  margin: 0.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-flow-plate__step {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.35rem 1.15rem;
-  align-items: baseline;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.contact-flow-plate__code {
-  color: var(--green-bright);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.contact-flow-plate__copy {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.contact-flow-plate__name {
-  color: var(--white);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.contact-flow-plate__detail {
-  color: rgba(255, 255, 255, 0.74);
-  font-size: var(--page-type-sm);
-  line-height: 1.55;
-}
-
-.contact-flow-plate__foot {
-  margin-top: 1.15rem;
-  color: rgba(255, 255, 255, 0.56);
-  font-size: var(--page-type-sm);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.45;
+.contact-approach__media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 52%;
+  will-change: transform;
 }
 
 .sr-only {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
+import aboutOpeningPhoto from '~/assets/images/elinea-inst-sobre-abertura.webp'
+import aboutVisionPhoto from '~/assets/images/elinea-inst-sobre-visao.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton } from '@elinea/ui/marketing'
@@ -14,34 +15,11 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: sitePageUrl(siteUrl, heroPhoto),
+  ogImage: sitePageUrl(siteUrl, aboutOpeningPhoto),
 })
 
 const pageRoot = ref<HTMLElement | null>(null)
 useHomeEditorialMotion(pageRoot)
-
-const institutionSpecs = [
-  {
-    label: 'Arquitetura',
-    value: 'Modular e independente',
-    note: 'Cada módulo opera com autonomia de regras e dados.',
-  },
-  {
-    label: 'Base compartilhada',
-    value: 'Elínea Hub',
-    note: 'Organização de empresas, módulos e permissões da equipe.',
-  },
-  {
-    label: 'Módulo ativo',
-    value: 'Elínea E-commerce',
-    note: 'Operação de vendas online disponível hoje para contratação.',
-  },
-  {
-    label: 'Desenvolvimento',
-    value: 'Gênios Mídia',
-    note: 'Engenharia proprietária e evolução técnica contínua.',
-  },
-]
 
 const commitments = [
   {
@@ -55,30 +33,6 @@ const commitments = [
   {
     title: 'Continuidade técnica pela Gênios Mídia',
     description: 'A Gênios Mídia desenvolve e mantém a fundação compartilhada do ecossistema, incluindo o Elínea Hub e a evolução dos módulos.',
-  },
-]
-
-const roadmapStages = [
-  {
-    code: 'Base contínua',
-    name: 'Elínea Hub',
-    status: 'Ativo para clientes',
-    active: true,
-    detail: 'Camada institucional que reúne empresas vinculadas, acessos e governança por perfil.',
-  },
-  {
-    code: 'Módulo 01',
-    name: 'Elínea E-commerce',
-    status: 'Disponível hoje',
-    active: true,
-    detail: 'Estrutura dedicada à operação de loja online, catálogo, estoque, pedidos e pagamentos.',
-  },
-  {
-    code: 'Módulo 02',
-    name: 'Elínea AI',
-    status: 'Em desenvolvimento',
-    active: false,
-    detail: 'Frente em construção voltada à pesquisa de empresas, qualificação de oportunidades e prospecção comercial com revisão humana.',
   },
 ]
 </script>
@@ -97,14 +51,16 @@ const roadmapStages = [
             </p>
           </div>
 
-          <dl class="about-specs" data-editorial-stagger>
-            <div v-for="spec in institutionSpecs" :key="spec.label" class="about-specs__item">
-              <span class="about-specs__rule" aria-hidden="true" data-editorial-rule />
-              <dt>{{ spec.label }}</dt>
-              <dd class="about-specs__value">{{ spec.value }}</dd>
-              <dd class="about-specs__note">{{ spec.note }}</dd>
-            </div>
-          </dl>
+          <figure class="about-opening__stage" data-editorial-parallax>
+            <img
+              :src="aboutOpeningPhoto"
+              alt="Sala de diretoria arquitetônica em concreto, aço preto e madeira sob luz natural"
+              width="1600"
+              height="900"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </figure>
         </div>
       </header>
 
@@ -154,32 +110,15 @@ const roadmapStages = [
             </p>
           </div>
 
-          <figure
-            class="about-roadmap"
-            aria-label="Linha de evolução do ecossistema Elínea: Elínea Hub como base contínua, Elínea E-commerce ativo e Elínea AI em desenvolvimento"
-            data-editorial-reveal
-            data-editorial-delay="0.08"
-          >
-            <div class="about-roadmap__head">
-              <span class="about-roadmap__title">Mapa do ecossistema</span>
-              <span class="about-roadmap__meta">Frentes da arquitetura</span>
-            </div>
-
-            <ol class="about-roadmap__list" role="list" data-editorial-stagger>
-              <li
-                v-for="stage in roadmapStages"
-                :key="stage.name"
-                class="about-roadmap__item"
-                :class="{ 'is-active': stage.active }"
-              >
-                <div class="about-roadmap__top">
-                  <span class="about-roadmap__code">{{ stage.code }}</span>
-                  <span class="about-roadmap__status" :class="{ 'is-active': stage.active }">{{ stage.status }}</span>
-                </div>
-                <p class="about-roadmap__name">{{ stage.name }}</p>
-                <p class="about-roadmap__detail">{{ stage.detail }}</p>
-              </li>
-            </ol>
+          <figure class="about-vision__media" data-editorial-parallax>
+            <img
+              :src="aboutVisionPhoto"
+              alt="Ambientes corporativos integrados por divisórias de vidro e aço com estações de trabalho organizadas"
+              width="1440"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            >
           </figure>
         </div>
       </section>
@@ -259,48 +198,19 @@ const roadmapStages = [
   line-height: 1.62;
 }
 
-.about-specs {
-  display: grid;
-  gap: clamp(1.75rem, 3vw, 2.75rem);
-  margin: clamp(3rem, 5.5vw, 5rem) 0 0;
-  padding: 0;
+.about-opening__stage {
+  margin: clamp(2.5rem, 5vw, 4.25rem) 0 0;
+  overflow: hidden;
+  background: var(--ink);
+  aspect-ratio: 16 / 10;
 }
 
-.about-specs__item {
-  display: grid;
-  align-content: start;
-  gap: 0.45rem;
-}
-
-.about-specs__rule {
-  display: block;
+.about-opening__stage img {
   width: 100%;
-  height: 1px;
-  margin-bottom: 0.7rem;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.about-specs__item dt {
-  color: var(--green-bright);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.about-specs__value {
-  margin: 0;
-  color: var(--paper);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-}
-
-.about-specs__note {
-  margin: 0;
-  color: #cfe3d8;
-  font-size: var(--page-type-sm);
-  line-height: 1.55;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 52%;
+  will-change: transform;
 }
 
 .about-purpose {
@@ -397,98 +307,19 @@ const roadmapStages = [
   line-height: 1.45;
 }
 
-.about-roadmap {
+.about-vision__media {
   margin: 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
   background: var(--ink);
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: rgba(255, 255, 255, 0.8);
+  aspect-ratio: 4 / 3;
 }
 
-.about-roadmap__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.about-roadmap__title {
-  color: var(--white);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.about-roadmap__meta {
-  color: var(--green-bright);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-}
-
-.about-roadmap__list {
-  display: grid;
-  gap: 0.85rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about-roadmap__item {
-  display: grid;
-  gap: 0.45rem;
-  padding: 1.15rem 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(13, 23, 21, 0.86);
-}
-
-.about-roadmap__item.is-active {
-  border-color: rgba(92, 221, 164, 0.42);
-  background: #10261f;
-}
-
-.about-roadmap__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-}
-
-.about-roadmap__code {
-  color: rgba(255, 255, 255, 0.56);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.about-roadmap__status {
-  color: rgba(255, 255, 255, 0.62);
-  font-size: var(--page-type-sm);
-  font-weight: 500;
-}
-
-.about-roadmap__status.is-active {
-  color: var(--green-bright);
-  font-weight: 600;
-}
-
-.about-roadmap__name {
-  color: var(--white);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.about-roadmap__detail {
-  color: rgba(255, 255, 255, 0.74);
-  font-size: var(--page-type-sm);
-  line-height: 1.55;
+.about-vision__media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 50%;
+  will-change: transform;
 }
 
 .about-closing {
@@ -515,18 +346,14 @@ const roadmapStages = [
 }
 
 @media (min-width: 768px) {
-  .about-specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .about-opening__stage {
+    aspect-ratio: 21 / 10;
   }
 }
 
 @media (min-width: 960px) {
   .about-opening__head {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  }
-
-  .about-specs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .about-purpose__layout {

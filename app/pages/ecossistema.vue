@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
+import ecosystemArchitecturePhoto from '~/assets/images/elinea-inst-ecossistema-pagina.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
@@ -14,7 +14,7 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: sitePageUrl(siteUrl, heroPhoto),
+  ogImage: sitePageUrl(siteUrl, ecosystemArchitecturePhoto),
 })
 
 const pageRoot = ref<HTMLElement | null>(null)
@@ -41,30 +41,6 @@ const layers = [
     status: 'Em desenvolvimento',
     active: false,
     summary: 'Frente em construção para apoiar pesquisa de empresas, qualificação de oportunidades e prospecção comercial com revisão humana.',
-  },
-]
-
-const architectureStack = [
-  {
-    tier: 'Camada 03',
-    name: 'Integrações opcionais',
-    status: 'Ativação por demanda',
-    active: false,
-    detail: 'Conexões entre módulos habilitadas apenas quando geram ganho operacional concreto.',
-  },
-  {
-    tier: 'Camada 02',
-    name: 'Módulos independentes',
-    status: 'E-commerce ativo · AI em desenvolvimento',
-    active: true,
-    detail: 'Cada módulo opera com dados, regras e rotinas próprias, sem depender de pacotes fechados.',
-  },
-  {
-    tier: 'Camada 01',
-    name: 'Fundação e governança',
-    status: 'Elínea Hub',
-    active: true,
-    detail: 'Identidade por empresa, gestão centralizada de usuários e continuidade técnica mantida pela Gênios Mídia.',
   },
 ]
 
@@ -162,31 +138,15 @@ const principles = [
 
       <section class="editorial-section eco-growth" aria-labelledby="cresca-por-etapas">
         <div class="site-container editorial-container eco-growth__layout">
-          <figure
-            class="eco-stack-plate"
-            aria-label="Arquitetura em camadas da Elínea: Fundação no Elínea Hub, Módulos independentes e Integrações opcionais"
-            data-editorial-reveal
-          >
-            <div class="eco-stack-plate__head">
-              <span class="eco-stack-plate__title">Arquitetura em camadas</span>
-              <span class="eco-stack-plate__meta">Evolução contínua</span>
-            </div>
-
-            <ol class="eco-stack-plate__tiers" role="list" data-editorial-stagger>
-              <li
-                v-for="item in architectureStack"
-                :key="item.tier"
-                class="eco-stack-plate__tier"
-                :class="{ 'is-active': item.active }"
-              >
-                <div class="eco-stack-plate__tier-top">
-                  <span class="eco-stack-plate__code">{{ item.tier }}</span>
-                  <span class="eco-stack-plate__status" :class="{ 'is-active': item.active }">{{ item.status }}</span>
-                </div>
-                <p class="eco-stack-plate__name">{{ item.name }}</p>
-                <p class="eco-stack-plate__detail">{{ item.detail }}</p>
-              </li>
-            </ol>
+          <figure class="eco-growth__media" data-editorial-parallax>
+            <img
+              :src="ecosystemArchitecturePhoto"
+              alt="Corredor corporativo com divisórias modulares em vidro e aço preto em sequência organizada"
+              width="1440"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            >
           </figure>
 
           <div class="eco-growth__copy">
@@ -460,98 +420,19 @@ const principles = [
   align-items: center;
 }
 
-.eco-stack-plate {
+.eco-growth__media {
   margin: 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
   background: var(--ink);
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: rgba(255, 255, 255, 0.8);
+  aspect-ratio: 16 / 10;
 }
 
-.eco-stack-plate__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.eco-stack-plate__title {
-  color: var(--white);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.eco-stack-plate__meta {
-  color: var(--green-bright);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-}
-
-.eco-stack-plate__tiers {
-  display: grid;
-  gap: 0.85rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.eco-stack-plate__tier {
-  display: grid;
-  gap: 0.45rem;
-  padding: 1.15rem 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(13, 23, 21, 0.86);
-}
-
-.eco-stack-plate__tier.is-active {
-  border-color: rgba(92, 221, 164, 0.42);
-  background: #10261f;
-}
-
-.eco-stack-plate__tier-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-}
-
-.eco-stack-plate__code {
-  color: rgba(255, 255, 255, 0.56);
-  font-size: var(--page-type-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.eco-stack-plate__status {
-  color: rgba(255, 255, 255, 0.62);
-  font-size: var(--page-type-sm);
-  font-weight: 500;
-}
-
-.eco-stack-plate__status.is-active {
-  color: var(--green-bright);
-  font-weight: 600;
-}
-
-.eco-stack-plate__name {
-  color: var(--white);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.eco-stack-plate__detail {
-  color: rgba(255, 255, 255, 0.74);
-  font-size: var(--page-type-sm);
-  line-height: 1.55;
+.eco-growth__media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 50%;
+  will-change: transform;
 }
 
 .eco-growth__copy .editorial-heading {
@@ -637,6 +518,10 @@ const principles = [
 
   .eco-growth__layout {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  }
+
+  .eco-growth__media {
+    aspect-ratio: 4 / 3;
   }
 
   .eco-closing__layout {

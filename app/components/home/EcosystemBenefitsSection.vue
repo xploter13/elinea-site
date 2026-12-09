@@ -1,24 +1,5 @@
 <script setup lang="ts">
-const governanceRows = [
-  {
-    scope: 'Administração',
-    module: 'Elínea Hub',
-    access: 'Empresas, módulos e usuários',
-    active: true,
-  },
-  {
-    scope: 'Operação',
-    module: 'Elínea E-commerce',
-    access: 'Catálogo, estoque e pedidos',
-    active: true,
-  },
-  {
-    scope: 'Expansão',
-    module: 'Novos módulos',
-    access: 'Ativação por etapa da empresa',
-    active: false,
-  },
-]
+import teamWorkspacePhoto from '~/assets/images/elinea-inst-equipe-home.webp'
 
 const stages = [
   {
@@ -50,37 +31,15 @@ const stages = [
           A arquitetura da Elínea acompanha o amadurecimento da empresa sem impor migrações ou estruturas ociosas.
         </p>
 
-        <figure
-          class="governance-plate"
-          aria-label="Estrutura de governança no Elínea Hub: organização por empresa, módulos vinculados e permissões de acesso"
-          data-editorial-reveal
-          data-editorial-delay="0.1"
-        >
-          <div class="governance-plate__head">
-            <span class="governance-plate__title">Elínea Hub</span>
-            <span class="governance-plate__meta">Estrutura por empresa</span>
-          </div>
-
-          <dl class="governance-plate__rows">
-            <div
-              v-for="row in governanceRows"
-              :key="row.scope"
-              class="governance-plate__row"
-            >
-              <dt class="governance-plate__scope">
-                <span class="governance-plate__dot" :class="{ 'is-active': row.active }" aria-hidden="true" />
-                {{ row.scope }}
-              </dt>
-              <dd class="governance-plate__detail">
-                <span class="governance-plate__module">{{ row.module }}</span>
-                <span class="governance-plate__access">{{ row.access }}</span>
-              </dd>
-            </div>
-          </dl>
-
-          <p class="governance-plate__foot">
-            Dados isolados por módulo · Permissões centralizadas
-          </p>
+        <figure class="company-benefits__media" data-editorial-parallax>
+          <img
+            :src="teamWorkspacePhoto"
+            alt="Sala corporativa estruturada com mesa ampla, cadeiras alinhadas e parede arquitetônica de madeira"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          >
         </figure>
       </div>
 
@@ -127,94 +86,19 @@ const stages = [
   line-height: 1.62;
 }
 
-.governance-plate {
+.company-benefits__media {
   margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  overflow: hidden;
   background: var(--ink);
-  color: rgba(255, 255, 255, 0.8);
+  aspect-ratio: 16 / 10;
 }
 
-.governance-plate__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.governance-plate__title {
-  color: var(--white);
-  font-size: var(--home-type-body, 1.0625rem);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.governance-plate__meta {
-  color: var(--green-bright);
-  font-size: var(--home-type-sm, 0.875rem);
-  font-weight: 600;
-}
-
-.governance-plate__rows {
-  display: grid;
-  margin: 0;
-  padding: 0;
-}
-
-.governance-plate__row {
-  display: grid;
-  gap: 0.35rem 1rem;
-  padding-block: 0.95rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.governance-plate__scope {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: rgba(255, 255, 255, 0.64);
-  font-size: var(--home-type-sm, 0.875rem);
-  font-weight: 500;
-}
-
-.governance-plate__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  flex-shrink: 0;
-}
-
-.governance-plate__dot.is-active {
-  background: var(--green-bright);
-}
-
-.governance-plate__detail {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0;
-}
-
-.governance-plate__module {
-  color: var(--white);
-  font-size: var(--home-type-sm, 0.875rem);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.governance-plate__access {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: var(--home-type-sm, 0.875rem);
-  line-height: 1.45;
-}
-
-.governance-plate__foot {
-  margin-top: 1rem;
-  color: rgba(255, 255, 255, 0.56);
-  font-size: var(--home-type-sm, 0.875rem);
-  line-height: 1.45;
+.company-benefits__media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 52%;
+  will-change: transform;
 }
 
 .company-benefits__timeline {
@@ -284,13 +168,6 @@ const stages = [
   color: #4e5d57;
   font-size: var(--home-type-body, 1.0625rem);
   line-height: 1.62;
-}
-
-@media (min-width: 560px) {
-  .governance-plate__row {
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-    align-items: baseline;
-  }
 }
 
 @media (min-width: 1024px) {
