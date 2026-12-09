@@ -21,10 +21,10 @@ defineProps<{ aboutPage?: boolean }>()
     <div class="site-container home-section__container">
       <div class="vision-chapter__header">
         <h2 id="visao-titulo" class="home-section__title" data-editorial-reveal>
-          Além da loja online.
+          Uma base preparada para novos módulos.
         </h2>
         <p class="vision-chapter__intro" data-editorial-reveal data-editorial-delay="0.06">
-          O ecossistema começou pelas vendas online. Agora, a Elínea trabalha em uma solução para a etapa que vem antes da venda: encontrar novos clientes.
+          O ecossistema começou pelo módulo de vendas online e avança para atender novas etapas da operação empresarial sobre a mesma estrutura.
         </p>
       </div>
 
@@ -34,10 +34,10 @@ defineProps<{ aboutPage?: boolean }>()
         <article class="vision-chapter__col vision-chapter__col--today">
           <div class="vision-chapter__head">
             <h3 class="vision-chapter__name">Elínea E-commerce</h3>
-            <p class="vision-chapter__status vision-chapter__status--active">Disponível hoje</p>
+            <p class="vision-chapter__status vision-chapter__status--active">Módulo ativo</p>
           </div>
           <p class="vision-chapter__text">
-            Empresas já podem vender online com identidade própria e acompanhar catálogo, estoque, pedidos e pagamentos em um só painel.
+            Estrutura disponível hoje para empresas operarem vendas online com identidade própria, catálogo, estoque, pedidos e pagamentos em um painel dedicado.
           </p>
           <MarketingTextButton class="vision-chapter__link" href="/sobre">
             Saiba mais sobre a Elínea
@@ -50,7 +50,7 @@ defineProps<{ aboutPage?: boolean }>()
             <p class="vision-chapter__status">Em desenvolvimento</p>
           </div>
           <p class="vision-chapter__text">
-            A proposta é ajudar equipes comerciais a pesquisar empresas, qualificar oportunidades e preparar abordagens para revisão humana.
+            Próximo módulo do ecossistema, em construção para apoiar equipes comerciais na pesquisa de empresas, qualificação de oportunidades e preparo de abordagens com revisão humana.
           </p>
         </article>
       </div>

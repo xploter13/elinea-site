@@ -7,7 +7,7 @@ import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl, hubUrl } } = useRuntimeConfig()
 const title = 'Soluções | Elínea'
-const description = 'Conheça os produtos do ecossistema Elínea e encontre a solução certa para vender online e organizar sua operação por etapas.'
+const description = 'Conheça os módulos do ecossistema Elínea: Elínea E-commerce como primeiro módulo ativo, Elínea Hub na base e Elínea AI em desenvolvimento.'
 
 useSeoMeta({
   title,
@@ -22,20 +22,20 @@ useHomeEditorialMotion(pageRoot)
 
 const ecommercePillars = [
   {
-    title: 'Vitrine com a sua marca',
-    description: 'Loja responsiva estruturada para destacar seus produtos com identidade própria.',
+    title: 'Identidade própria',
+    description: 'Vitrine estruturada para operar sob a marca da empresa, sem interferência visual de terceiros.',
   },
   {
     title: 'Catálogo e estoque',
-    description: 'Organize variações, preços e disponibilidade em um painel simples de operar.',
+    description: 'Gestão organizada de variações, preços e disponibilidade em um ambiente dedicado.',
   },
   {
     title: 'Pedidos e pagamentos',
-    description: 'Acompanhe cada venda da confirmação à expedição sem espalhar a rotina.',
+    description: 'Fluxo de vendas acompanhado da confirmação à expedição sem fragmentar a rotina.',
   },
   {
-    title: 'Implantação no seu ritmo',
-    description: 'Comece com autonomia ou conte com apoio de especialista na preparação da loja.',
+    title: 'Implantação flexível',
+    description: 'Entrada com autonomia da equipe ou com acompanhamento de especialista na preparação inicial.',
   },
 ]
 </script>
@@ -46,10 +46,10 @@ const ecommercePillars = [
       <header class="editorial-hero editorial-hero--light">
         <div class="site-container editorial-container editorial-hero__grid">
           <h1 class="editorial-display" data-editorial-reveal>
-            Produtos para a rotina da sua empresa.
+            Módulos para a estrutura da sua empresa.
           </h1>
           <p class="editorial-hero__lead" data-editorial-reveal data-editorial-delay="0.06">
-            Comece pela solução que atende à sua operação hoje e conecte novas frentes conforme o negócio evolui, sem precisar trocar de base.
+            A Elínea organiza suas soluções em módulos independentes. Hoje, o Elínea E-commerce é o módulo ativo para contratação, sustentado pela base comum do ecossistema.
           </p>
         </div>
       </header>
@@ -59,9 +59,9 @@ const ecommercePillars = [
           <div class="solutions-flagship__top">
             <div class="solutions-flagship__copy" data-editorial-reveal>
               <h2 id="ecommerce-titulo" class="editorial-heading">Elínea E-commerce</h2>
-              <p class="solutions-flagship__status">Disponível hoje para contratação</p>
+              <p class="solutions-flagship__status">Primeiro módulo disponível para contratação</p>
               <p class="solutions-flagship__text">
-                Crie uma loja online com a cara do seu negócio. Organize catálogo, controle o estoque, acompanhe pedidos e gerencie pagamentos em um só lugar.
+                Módulo dedicado à operação de vendas online. Reúne vitrine própria, gestão de catálogo, estoque, pedidos e pagamentos em um ambiente independente.
               </p>
               <div class="solutions-flagship__action">
                 <MarketingButton variant="primary" href="/e-commerce">
@@ -97,10 +97,10 @@ const ecommercePillars = [
         <div class="site-container editorial-container">
           <div class="solutions-ecosystem__header">
             <h2 id="base-e-evolucao" class="editorial-heading" data-editorial-reveal>
-              Base compartilhada e próximas frentes.
+              Estrutura compartilhada e evolução modular.
             </h2>
             <p class="editorial-body" data-editorial-reveal data-editorial-delay="0.06">
-              Cada produto mantém sua operação própria, mas compartilha uma fundação comum para simplificar acessos e preparar novas etapas da empresa.
+              Cada módulo mantém sua operação independente, apoiado por uma fundação comum que centraliza acessos e prepara novas frentes da empresa.
             </p>
           </div>
 
@@ -110,10 +110,10 @@ const ecommercePillars = [
             <article class="solutions-ecosystem__col">
               <div class="solutions-ecosystem__head">
                 <h3>Elínea Hub</h3>
-                <p class="solutions-status solutions-status--active">Base para clientes ativos</p>
+                <p class="solutions-status solutions-status--active">Base para empresas ativas</p>
               </div>
               <p class="editorial-body">
-                A área do cliente reúne os produtos vinculados à sua empresa e organiza os acessos da equipe respeitando as permissões de cada membro.
+                Camada estrutural que reúne os módulos vinculados à empresa e organiza os acessos da equipe conforme as permissões de cada perfil.
               </p>
               <MarketingTextButton
                 v-if="hubUrl"
@@ -137,7 +137,7 @@ const ecommercePillars = [
                 <p class="solutions-status">Em desenvolvimento</p>
               </div>
               <p class="editorial-body">
-                Frente em construção para apoiar equipes comerciais na pesquisa de empresas, qualificação de oportunidades e preparo de abordagens com revisão humana.
+                Próximo módulo em construção para apoiar equipes comerciais na pesquisa de empresas, qualificação de oportunidades e preparo de abordagens com revisão humana.
               </p>
             </article>
           </div>
@@ -148,10 +148,10 @@ const ecommercePillars = [
         <div class="site-container editorial-container solutions-closing__layout">
           <div data-editorial-reveal>
             <h2 id="duvidas-solucoes" class="editorial-heading">
-              Quer avaliar se o E-commerce atende à sua operação?
+              Quer avaliar como o ecossistema atende à sua empresa?
             </h2>
             <p class="solutions-closing__text">
-              Nossa equipe conversa diretamente sobre o momento do seu negócio, planos disponíveis e o melhor formato de implantação.
+              Nossa equipe conversa diretamente sobre o momento da sua operação, o módulo disponível hoje e o formato de implantação mais adequado.
             </p>
           </div>
           <div class="solutions-closing__action" data-editorial-reveal data-editorial-delay="0.08">

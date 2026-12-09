@@ -4,16 +4,16 @@ import { MarketingTextButton } from '@elinea/ui/marketing'
 
 const highlights = [
   {
-    label: 'Vitrine própria',
-    detail: 'Sua marca na frente, com loja responsiva pronta para receber pedidos.',
+    label: 'Papel no ecossistema',
+    detail: 'Módulo inaugural disponível para contratação, pronto para operar de forma independente.',
   },
   {
     label: 'Operação centralizada',
-    detail: 'Catálogo, estoque, pedidos e pagamentos acompanhados em um único painel.',
+    detail: 'Vitrine própria, catálogo, estoque, pedidos e pagamentos reunidos em um único painel.',
   },
   {
-    label: 'Disponibilidade',
-    detail: 'Produto ativo e pronto para contratação com autonomia ou apoio de especialista.',
+    label: 'Formatos de entrada',
+    detail: 'Implantação com autonomia da equipe ou com acompanhamento de especialista.',
   },
 ]
 </script>
@@ -27,7 +27,7 @@ const highlights = [
             Elínea E-commerce
           </h2>
           <p class="solutions-diptych__lead" data-editorial-reveal data-editorial-delay="0.06">
-            Monte uma loja online com a identidade do seu negócio e acompanhe cada etapa da venda sem espalhar a rotina em várias ferramentas.
+            O primeiro módulo ativo da Elínea. Estrutura dedicada para empresas que precisam operar vendas online com marca própria e gestão organizada.
           </p>
 
           <dl class="solutions-ledger" data-editorial-stagger>

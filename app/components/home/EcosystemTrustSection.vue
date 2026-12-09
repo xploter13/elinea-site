@@ -4,11 +4,11 @@ import { MarketingTextButton } from '@elinea/ui/marketing'
 const principles = [
   {
     title: 'Acessos por empresa no Hub',
-    description: 'O Elínea Hub organiza os acessos por empresa e respeita as permissões definidas para cada membro da equipe.',
+    description: 'O Elínea Hub organiza os acessos por empresa e respeita as permissões definidas para cada perfil da equipe.',
   },
   {
-    title: 'Autonomia de dados por produto',
-    description: 'Cada produto gerencia seus próprios dados de forma independente, preservando a clareza de cada operação.',
+    title: 'Autonomia de dados por módulo',
+    description: 'Cada módulo gerencia seus próprios dados e regras de forma independente, preservando a previsibilidade da operação.',
   },
 ]
 </script>

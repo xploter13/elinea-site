@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import craftPhoto from '~/assets/images/elinea-inst-sobre-abertura.webp'
-import merchantPhoto from '~/assets/images/elinea-inst-sobre-visao.webp'
+import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton } from '@elinea/ui/marketing'
@@ -8,31 +7,78 @@ import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl } } = useRuntimeConfig()
 const title = 'Sobre a Elínea | Elínea'
-const description = 'A Elínea é um ecossistema de produtos digitais desenvolvido pela Gênios Mídia para ajudar empresas a vender e organizar sua operação.'
+const description = 'A Elínea é um ecossistema modular desenvolvido pela Gênios Mídia para sustentar a evolução digital de empresas por etapas.'
 
 useSeoMeta({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: sitePageUrl(siteUrl, merchantPhoto),
+  ogImage: sitePageUrl(siteUrl, heroPhoto),
 })
 
 const pageRoot = ref<HTMLElement | null>(null)
 useHomeEditorialMotion(pageRoot)
 
+const institutionSpecs = [
+  {
+    label: 'Arquitetura',
+    value: 'Modular e independente',
+    note: 'Cada módulo opera com autonomia de regras e dados.',
+  },
+  {
+    label: 'Base compartilhada',
+    value: 'Elínea Hub',
+    note: 'Organização de empresas, módulos e permissões da equipe.',
+  },
+  {
+    label: 'Módulo ativo',
+    value: 'Elínea E-commerce',
+    note: 'Operação de vendas online disponível hoje para contratação.',
+  },
+  {
+    label: 'Desenvolvimento',
+    value: 'Gênios Mídia',
+    note: 'Engenharia proprietária e evolução técnica contínua.',
+  },
+]
+
 const commitments = [
   {
-    title: 'Tecnologia adotada por etapas',
-    description: 'Cada empresa começa pelo produto que resolve sua dor imediata, sem pagar por estruturas que ainda não fazem parte da rotina.',
+    title: 'Adoção por etapas',
+    description: 'Cada empresa inicia pelo módulo que responde à sua prioridade imediata, sem arcar com estruturas que ainda não fazem parte da operação.',
   },
   {
-    title: 'Clareza para quem opera no dia a dia',
-    description: 'Preferimos fluxos diretos, interface limpa e acompanhamento humano em vez de sistemas inchados que exigem equipes dedicadas.',
+    title: 'Clareza estrutural no dia a dia',
+    description: 'Priorizamos arquitetura limpa, fluxos objetivos e suporte direto em vez de sistemas inchados que exigem camadas extras de gestão.',
   },
   {
-    title: 'Base mantida pela Gênios Mídia',
-    description: 'A Gênios Mídia desenvolve a arquitetura compartilhada do ecossistema, incluindo o Elínea Hub para empresas com soluções vinculadas.',
+    title: 'Continuidade técnica pela Gênios Mídia',
+    description: 'A Gênios Mídia desenvolve e mantém a fundação compartilhada do ecossistema, incluindo o Elínea Hub e a evolução dos módulos.',
+  },
+]
+
+const roadmapStages = [
+  {
+    code: 'Base contínua',
+    name: 'Elínea Hub',
+    status: 'Ativo para clientes',
+    active: true,
+    detail: 'Camada institucional que reúne empresas vinculadas, acessos e governança por perfil.',
+  },
+  {
+    code: 'Módulo 01',
+    name: 'Elínea E-commerce',
+    status: 'Disponível hoje',
+    active: true,
+    detail: 'Estrutura dedicada à operação de loja online, catálogo, estoque, pedidos e pagamentos.',
+  },
+  {
+    code: 'Módulo 02',
+    name: 'Elínea AI',
+    status: 'Em desenvolvimento',
+    active: false,
+    detail: 'Frente em construção voltada à pesquisa de empresas, qualificação de oportunidades e prospecção comercial com revisão humana.',
   },
 ]
 </script>
@@ -44,23 +90,21 @@ const commitments = [
         <div class="site-container editorial-container">
           <div class="about-opening__head">
             <h1 class="about-opening__title" data-editorial-reveal>
-              Soluções digitais para negócios reais.
+              Arquitetura digital para operações reais.
             </h1>
             <p class="about-opening__lead" data-editorial-reveal data-editorial-delay="0.06">
-              A Elínea é um ecossistema de produtos digitais desenvolvido pela Gênios Mídia para ajudar empresas a vender e organizar sua operação.
+              A Elínea é um ecossistema modular desenvolvido pela Gênios Mídia para sustentar a evolução digital de empresas por etapas.
             </p>
           </div>
 
-          <figure class="about-opening__stage" data-editorial-parallax>
-            <img
-              class="about-opening__photo"
-              :src="craftPhoto"
-              alt="Mãos de empreendedor amarrando barbante em uma caixa de envio sobre mesa de madeira ao lado de caderno e notebook"
-              width="1376"
-              height="768"
-              fetchpriority="high"
-            >
-          </figure>
+          <dl class="about-specs" data-editorial-stagger>
+            <div v-for="spec in institutionSpecs" :key="spec.label" class="about-specs__item">
+              <span class="about-specs__rule" aria-hidden="true" data-editorial-rule />
+              <dt>{{ spec.label }}</dt>
+              <dd class="about-specs__value">{{ spec.value }}</dd>
+              <dd class="about-specs__note">{{ spec.note }}</dd>
+            </div>
+          </dl>
         </div>
       </header>
 
@@ -73,10 +117,10 @@ const commitments = [
           <div class="about-purpose__content">
             <div class="about-purpose__prose" data-editorial-reveal data-editorial-delay="0.06">
               <p>
-                Queremos que cada empresa possa adotar tecnologia no ritmo da sua operação. O Elínea E-commerce é o primeiro produto disponível e reúne a estrutura para colocar uma loja online no ar e cuidar dos pedidos com autonomia.
+                Construímos a Elínea para que empresas possam estruturar sua operação digital sem depender de pacotes rígidos nem recomeçar a cada nova fase de crescimento. O Elínea E-commerce é o primeiro módulo ativo dessa fundação.
               </p>
               <p>
-                A Gênios Mídia desenvolve e mantém a fundação que sustenta os produtos da Elínea, garantindo continuidade técnica, segurança nos acessos por empresa e evolução constante sem exigir recomeços.
+                A Gênios Mídia desenvolve e mantém a arquitetura que sustenta o ecossistema, assegurando continuidade técnica, governança de acessos por empresa e expansão planejada de novos módulos.
               </p>
             </div>
 
@@ -95,14 +139,14 @@ const commitments = [
         <div class="site-container editorial-container about-vision__layout">
           <div class="about-vision__copy" data-editorial-reveal>
             <h2 id="visao-titulo" class="editorial-heading">
-              Tecnologia que acompanha quem empreende.
+              Evolução planejada para novas etapas.
             </h2>
             <div class="about-vision__prose">
               <p>
-                Queremos resolver mais etapas da rotina de quem empreende, sempre partindo de problemas reais de venda, atendimento e organização.
+                Nosso objetivo é cobrir mais frentes da rotina empresarial sempre a partir de problemas concretos de venda, prospecção e organização.
               </p>
               <p>
-                Depois de consolidar a estrutura de vendas online com o E-commerce, a Elínea trabalha na Elínea AI, uma frente em desenvolvimento voltada à pesquisa de empresas e à prospecção comercial com revisão humana.
+                Com o módulo de E-commerce consolidado em produção, a equipe trabalha na Elínea AI, próximo módulo em desenvolvimento para pesquisa de empresas e apoio comercial com revisão humana.
               </p>
             </div>
             <p class="about-vision__origin">
@@ -110,15 +154,32 @@ const commitments = [
             </p>
           </div>
 
-          <figure class="about-vision__media" data-editorial-parallax>
-            <img
-              class="about-vision__photo"
-              :src="merchantPhoto"
-              alt="Fundador de marca artesanal de cosméticos botânicos inspecionando frascos de vidro âmbar em sua bancada"
-              width="1200"
-              height="896"
-              loading="lazy"
-            >
+          <figure
+            class="about-roadmap"
+            aria-label="Linha de evolução do ecossistema Elínea: Elínea Hub como base contínua, Elínea E-commerce ativo e Elínea AI em desenvolvimento"
+            data-editorial-reveal
+            data-editorial-delay="0.08"
+          >
+            <div class="about-roadmap__head">
+              <span class="about-roadmap__title">Mapa do ecossistema</span>
+              <span class="about-roadmap__meta">Frentes da arquitetura</span>
+            </div>
+
+            <ol class="about-roadmap__list" role="list" data-editorial-stagger>
+              <li
+                v-for="stage in roadmapStages"
+                :key="stage.name"
+                class="about-roadmap__item"
+                :class="{ 'is-active': stage.active }"
+              >
+                <div class="about-roadmap__top">
+                  <span class="about-roadmap__code">{{ stage.code }}</span>
+                  <span class="about-roadmap__status" :class="{ 'is-active': stage.active }">{{ stage.status }}</span>
+                </div>
+                <p class="about-roadmap__name">{{ stage.name }}</p>
+                <p class="about-roadmap__detail">{{ stage.detail }}</p>
+              </li>
+            </ol>
           </figure>
         </div>
       </section>
@@ -127,10 +188,10 @@ const commitments = [
         <div class="site-container editorial-container about-closing__layout">
           <div data-editorial-reveal>
             <h2 id="conversar-elinea" class="editorial-heading">
-              Quer conversar com quem desenvolve a Elínea?
+              Converse com quem estrutura a Elínea.
             </h2>
             <p class="about-closing__text">
-              Fale diretamente com a nossa equipe para conhecer o ecossistema ou tirar dúvidas sobre o momento da sua empresa.
+              Fale diretamente com a nossa equipe para entender a arquitetura do ecossistema e avaliar o momento da sua empresa.
             </p>
           </div>
           <div class="about-closing__action" data-editorial-reveal data-editorial-delay="0.08">
@@ -170,7 +231,7 @@ const commitments = [
 
 .about-opening {
   padding-top: clamp(7.5rem, 12vw, 10.5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
   background: #073D2A;
   color: var(--paper);
 }
@@ -198,20 +259,48 @@ const commitments = [
   line-height: 1.62;
 }
 
-.about-opening__stage {
-  position: relative;
-  margin: clamp(2.5rem, 4.5vw, 4rem) 0 0;
-  overflow: clip;
-  aspect-ratio: 16 / 10;
-  background: #0a2d20;
+.about-specs {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+  margin: clamp(3rem, 5.5vw, 5rem) 0 0;
+  padding: 0;
 }
 
-.about-opening__photo {
+.about-specs__item {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.about-specs__rule {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 56%;
-  will-change: transform;
+  height: 1px;
+  margin-bottom: 0.7rem;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.about-specs__item dt {
+  color: var(--green-bright);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.about-specs__value {
+  margin: 0;
+  color: var(--paper);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.about-specs__note {
+  margin: 0;
+  color: #cfe3d8;
+  font-size: var(--page-type-sm);
+  line-height: 1.55;
 }
 
 .about-purpose {
@@ -308,20 +397,98 @@ const commitments = [
   line-height: 1.45;
 }
 
-.about-vision__media {
-  position: relative;
+.about-roadmap {
   margin: 0;
-  overflow: clip;
-  aspect-ratio: 4 / 3;
-  background: #e5ebe8;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ink);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.about-vision__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  will-change: transform;
+.about-roadmap__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.about-roadmap__title {
+  color: var(--white);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.about-roadmap__meta {
+  color: var(--green-bright);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+}
+
+.about-roadmap__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-roadmap__item {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 23, 21, 0.86);
+}
+
+.about-roadmap__item.is-active {
+  border-color: rgba(92, 221, 164, 0.42);
+  background: #10261f;
+}
+
+.about-roadmap__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.about-roadmap__code {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-roadmap__status {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: var(--page-type-sm);
+  font-weight: 500;
+}
+
+.about-roadmap__status.is-active {
+  color: var(--green-bright);
+  font-weight: 600;
+}
+
+.about-roadmap__name {
+  color: var(--white);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.about-roadmap__detail {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: var(--page-type-sm);
+  line-height: 1.55;
 }
 
 .about-closing {
@@ -348,14 +515,18 @@ const commitments = [
 }
 
 @media (min-width: 768px) {
-  .about-opening__stage {
-    aspect-ratio: 21 / 9;
+  .about-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 960px) {
   .about-opening__head {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+
+  .about-specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .about-purpose__layout {

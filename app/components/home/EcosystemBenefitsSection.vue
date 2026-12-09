@@ -1,21 +1,40 @@
 <script setup lang="ts">
-import retailPhoto from '~/assets/images/elinea-inst-equipe-home.webp'
+const governanceRows = [
+  {
+    scope: 'Administração',
+    module: 'Elínea Hub',
+    access: 'Empresas, módulos e usuários',
+    active: true,
+  },
+  {
+    scope: 'Operação',
+    module: 'Elínea E-commerce',
+    access: 'Catálogo, estoque e pedidos',
+    active: true,
+  },
+  {
+    scope: 'Expansão',
+    module: 'Novos módulos',
+    access: 'Ativação por etapa da empresa',
+    active: false,
+  },
+]
 
 const stages = [
   {
-    phase: 'Ao começar',
-    title: 'Coloca a loja no ar',
-    description: 'A empresa contrata o Elínea E-commerce para iniciar as vendas online. Pode operar com esse produto de forma independente, sem depender de módulos extras.',
+    phase: 'Fase 1',
+    title: 'Ativa o módulo inicial',
+    description: 'A empresa começa pelo Elínea E-commerce e coloca sua operação de vendas online em funcionamento sem depender de outros módulos.',
   },
   {
-    phase: 'Com a equipe crescendo',
-    title: 'Organiza os acessos pelo Hub',
-    description: 'Quando novas pessoas entram na operação, a empresa adiciona cada membro no Elínea Hub. Ali, a equipe encontra apenas os produtos e permissões vinculados ao seu trabalho.',
+    phase: 'Fase 2',
+    title: 'Organiza acessos pelo Hub',
+    description: 'Conforme a equipe cresce, a empresa centraliza usuários e permissões no Elínea Hub, mantendo cada pessoa restrita ao seu escopo.',
   },
   {
-    phase: 'Quando surge outra necessidade',
-    title: 'Acrescenta uma nova solução',
-    description: 'A operação da loja continua rodando normalmente enquanto a empresa adota outro produto. Sempre que houver uma integração útil, basta ativá-la no momento certo.',
+    phase: 'Fase 3',
+    title: 'Incorpora novas frentes',
+    description: 'Novos módulos podem ser adicionados sem interromper a operação ativa, ativando integrações apenas quando houver ganho real.',
   },
 ]
 </script>
@@ -25,20 +44,43 @@ const stages = [
     <div class="site-container home-section__container company-benefits__layout">
       <div class="company-benefits__sticky">
         <h2 id="empresa-titulo" class="home-section__title" data-editorial-reveal>
-          Da primeira solução à rotina em equipe.
+          Da ativação do primeiro módulo à operação em equipe.
         </h2>
         <p class="company-benefits__intro" data-editorial-reveal data-editorial-delay="0.06">
-          Imagine uma marca própria que começa vendendo pela internet. Veja como a estrutura acompanha cada fase da operação.
+          A arquitetura da Elínea acompanha o amadurecimento da empresa sem impor migrações ou estruturas ociosas.
         </p>
-        <figure class="company-benefits__media" data-editorial-parallax>
-          <img
-            class="company-benefits__photo"
-            :src="retailPhoto"
-            alt="Duas integrantes da equipe conferindo pedidos e embalando acessórios artesanais na bancada"
-            width="1376"
-            height="768"
-            loading="lazy"
-          >
+
+        <figure
+          class="governance-plate"
+          aria-label="Estrutura de governança no Elínea Hub: organização por empresa, módulos vinculados e permissões de acesso"
+          data-editorial-reveal
+          data-editorial-delay="0.1"
+        >
+          <div class="governance-plate__head">
+            <span class="governance-plate__title">Elínea Hub</span>
+            <span class="governance-plate__meta">Estrutura por empresa</span>
+          </div>
+
+          <dl class="governance-plate__rows">
+            <div
+              v-for="row in governanceRows"
+              :key="row.scope"
+              class="governance-plate__row"
+            >
+              <dt class="governance-plate__scope">
+                <span class="governance-plate__dot" :class="{ 'is-active': row.active }" aria-hidden="true" />
+                {{ row.scope }}
+              </dt>
+              <dd class="governance-plate__detail">
+                <span class="governance-plate__module">{{ row.module }}</span>
+                <span class="governance-plate__access">{{ row.access }}</span>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="governance-plate__foot">
+            Dados isolados por módulo · Permissões centralizadas
+          </p>
         </figure>
       </div>
 
@@ -85,20 +127,94 @@ const stages = [
   line-height: 1.62;
 }
 
-.company-benefits__media {
-  position: relative;
-  margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
-  overflow: clip;
-  aspect-ratio: 16 / 10;
-  background: #e5ebe8;
+.governance-plate {
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.company-benefits__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 26%;
-  will-change: transform;
+.governance-plate__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.governance-plate__title {
+  color: var(--white);
+  font-size: var(--home-type-body, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.governance-plate__meta {
+  color: var(--green-bright);
+  font-size: var(--home-type-sm, 0.875rem);
+  font-weight: 600;
+}
+
+.governance-plate__rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+
+.governance-plate__row {
+  display: grid;
+  gap: 0.35rem 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.governance-plate__scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: var(--home-type-sm, 0.875rem);
+  font-weight: 500;
+}
+
+.governance-plate__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.governance-plate__dot.is-active {
+  background: var(--green-bright);
+}
+
+.governance-plate__detail {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.governance-plate__module {
+  color: var(--white);
+  font-size: var(--home-type-sm, 0.875rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.governance-plate__access {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: var(--home-type-sm, 0.875rem);
+  line-height: 1.45;
+}
+
+.governance-plate__foot {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--home-type-sm, 0.875rem);
+  line-height: 1.45;
 }
 
 .company-benefits__timeline {
@@ -149,6 +265,7 @@ const stages = [
   color: #076947;
   font-size: var(--home-type-sm, 0.875rem);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
 
@@ -167,6 +284,13 @@ const stages = [
   color: #4e5d57;
   font-size: var(--home-type-body, 1.0625rem);
   line-height: 1.62;
+}
+
+@media (min-width: 560px) {
+  .governance-plate__row {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    align-items: baseline;
+  }
 }
 
 @media (min-width: 1024px) {

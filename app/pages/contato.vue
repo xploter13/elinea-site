@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import deskPhoto from '~/assets/images/elinea-inst-contato-atendimento.webp'
+import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { whatsappContactUrl } from '~/data/contact'
 import { sitePageUrl } from '~/data/siteRoutes'
@@ -8,14 +8,14 @@ import { ArrowRight, Check, Copy } from '@lucide/vue'
 
 const { public: { siteUrl, hubUrl } } = useRuntimeConfig()
 const title = 'Contato | Elínea'
-const description = 'Converse com a equipe da Elínea pelo WhatsApp comercial ou e-mail sobre o E-commerce, implantação e o ecossistema.'
+const description = 'Converse diretamente com a equipe da Elínea pelo WhatsApp comercial ou e-mail sobre o ecossistema, módulos disponíveis e implantação.'
 
 useSeoMeta({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: sitePageUrl(siteUrl, deskPhoto),
+  ogImage: sitePageUrl(siteUrl, heroPhoto),
 })
 
 const pageRoot = ref<HTMLElement | null>(null)
@@ -23,24 +23,42 @@ useHomeEditorialMotion(pageRoot)
 
 const topics = [
   {
-    id: 'loja-online',
-    label: 'Quero colocar minha loja online no ar',
-    detail: 'Entender como funciona o Elínea E-commerce para começar a vender.',
-    message: 'Olá! Quero conhecer o Elínea E-commerce para colocar minha loja online no ar.',
+    id: 'ecossistema-ecommerce',
+    label: 'Conhecer o ecossistema e o módulo de E-commerce',
+    detail: 'Entender a estrutura da Elínea e como iniciar pelo módulo ativo de vendas online.',
+    message: 'Olá! Quero conhecer o ecossistema Elínea e o módulo Elínea E-commerce para minha empresa.',
   },
   {
     id: 'planos-implantacao',
-    label: 'Dúvidas sobre planos e implantação',
-    detail: 'Comparar as opções Com autonomia e Com especialista antes de contratar.',
-    message: 'Olá! Tenho dúvidas sobre os planos e as opções de implantação do Elínea E-commerce.',
+    label: 'Avaliar planos e formatos de implantação',
+    detail: 'Comparar as opções Com autonomia, Com especialista ou escopo sob consulta.',
+    message: 'Olá! Gostaria de avaliar os planos e formatos de implantação disponíveis na Elínea.',
   },
   {
     id: 'institucional',
     label: 'Assunto institucional ou parceria',
-    detail: 'Falar sobre o ecossistema Elínea ou propor uma conversa comercial.',
-    message: 'Olá! Gostaria de conversar sobre o ecossistema Elínea.',
+    detail: 'Tratar de parcerias, arquitetura do ecossistema ou projetos com a Gênios Mídia.',
+    message: 'Olá! Gostaria de tratar de um assunto institucional ou parceria com a Elínea.',
   },
 ] as const
+
+const attendanceFlow = [
+  {
+    step: '01',
+    title: 'Entendimento do cenário',
+    detail: 'Leitura direta do momento operacional da empresa e das prioridades imediatas.',
+  },
+  {
+    step: '02',
+    title: 'Definição do formato',
+    detail: 'Indicação clara entre entrada autônoma, implantação assistida ou escopo sob consulta.',
+  },
+  {
+    step: '03',
+    title: 'Encaminhamento sem intermediários',
+    detail: 'Continuidade com a mesma equipe que estrutura e acompanha os módulos da plataforma.',
+  },
+]
 
 const selectedTopicId = ref<string>(topics[0].id)
 const selectedTopic = computed(() => topics.find(item => item.id === selectedTopicId.value) ?? topics[0])
@@ -78,7 +96,7 @@ onBeforeUnmount(() => {
               Fale com a Elínea.
             </h1>
             <p class="contact-directory__lead" data-editorial-reveal data-editorial-delay="0.06">
-              Escolha o assunto e fale diretamente com a equipe comercial, ou acesse os canais para quem já opera com a gente.
+              Selecione o assunto para iniciar o atendimento direto com a equipe ou acesse os canais para empresas que já operam no ecossistema.
             </p>
           </header>
 
@@ -91,7 +109,7 @@ onBeforeUnmount(() => {
                 <p class="contact-phone">(24) 99816-4753</p>
               </div>
               <p class="editorial-body">
-                Selecione o tema da conversa para abrir o atendimento já com a mensagem encaminhada.
+                Selecione o tema da conversa para abrir o atendimento já direcionado ao assunto.
               </p>
 
               <fieldset class="topic-selector">
@@ -132,9 +150,9 @@ onBeforeUnmount(() => {
 
             <aside class="contact-channels" aria-label="Outros canais de atendimento" data-editorial-stagger>
               <article class="contact-channel-block">
-                <h2 class="contact-channel-title">E-mail</h2>
+                <h2 class="contact-channel-title">E-mail institucional</h2>
                 <p class="editorial-body">
-                  Para dúvidas institucionais, propostas de parceria ou envio de informações detalhadas sobre o seu projeto.
+                  Para assuntos corporativos, propostas de parceria ou envio de informações detalhadas sobre o cenário da sua empresa.
                 </p>
                 <div class="contact-email-row">
                   <MarketingTextButton class="editorial-link" href="mailto:contato@elinea.com.br">
@@ -156,9 +174,9 @@ onBeforeUnmount(() => {
               </article>
 
               <article class="contact-channel-block contact-channel-block--bordered">
-                <h2 class="contact-channel-title">Já é cliente?</h2>
+                <h2 class="contact-channel-title">Já utiliza a Elínea?</h2>
                 <p class="editorial-body">
-                  Consulte o guia passo a passo de apontamento de domínio e DNS ou acesse os produtos vinculados à sua empresa.
+                  Consulte a documentação técnica de domínio e DNS ou acesse os módulos vinculados à sua empresa pelo Hub.
                 </p>
                 <ul class="contact-links" role="list">
                   <li>
@@ -182,25 +200,40 @@ onBeforeUnmount(() => {
         <div class="site-container editorial-container contact-approach__layout">
           <div class="contact-approach__copy" data-editorial-reveal>
             <h2 id="atendimento-direto" class="editorial-heading">
-              Atendimento direto, sem roteiros engessados.
+              Atendimento direto, alinhado à estrutura da sua empresa.
             </h2>
             <p class="contact-approach__text">
-              A mesma equipe que conhece a estrutura dos planos e da implantação conversa com você para indicar se faz sentido começar com autonomia, contratar o apoio de especialista ou estruturar um escopo sob consulta.
+              A mesma equipe que conhece a arquitetura dos módulos e da implantação conversa com você para indicar o formato de entrada mais coerente com a sua operação.
             </p>
-            <MarketingTextButton class="editorial-link contact-approach__link" href="/e-commerce/precos">
-              Ver planos do E-commerce
+            <MarketingTextButton class="editorial-link contact-approach__link" href="/solucoes">
+              Conhecer os módulos da Elínea
             </MarketingTextButton>
           </div>
 
-          <figure class="contact-approach__media" data-editorial-parallax>
-            <img
-              class="contact-approach__photo"
-              :src="deskPhoto"
-              alt="Duas pessoas conversando em frente a um notebook e caderno aberto sobre uma mesa de madeira iluminada"
-              width="1376"
-              height="768"
-              loading="lazy"
-            >
+          <figure
+            class="contact-flow-plate"
+            aria-label="Fluxo de atendimento institucional da Elínea em três etapas: entendimento do cenário, definição do formato e encaminhamento direto"
+            data-editorial-reveal
+            data-editorial-delay="0.08"
+          >
+            <div class="contact-flow-plate__head">
+              <span class="contact-flow-plate__title">Como conduzimos a conversa</span>
+              <span class="contact-flow-plate__meta">Equipe Elínea</span>
+            </div>
+
+            <ol class="contact-flow-plate__steps" role="list" data-editorial-stagger>
+              <li v-for="item in attendanceFlow" :key="item.step" class="contact-flow-plate__step">
+                <span class="contact-flow-plate__code">{{ item.step }}</span>
+                <div class="contact-flow-plate__copy">
+                  <p class="contact-flow-plate__name">{{ item.title }}</p>
+                  <p class="contact-flow-plate__detail">{{ item.detail }}</p>
+                </div>
+              </li>
+            </ol>
+
+            <p class="contact-flow-plate__foot">
+              Gênios Mídia - Soluções Digitais · (24) 99816-4753
+            </p>
           </figure>
         </div>
       </section>
@@ -493,20 +526,87 @@ onBeforeUnmount(() => {
   margin-top: 0.25rem;
 }
 
-.contact-approach__media {
-  position: relative;
+.contact-flow-plate {
   margin: 0;
-  overflow: clip;
-  aspect-ratio: 16 / 10;
-  background: #e5ebe8;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ink);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.contact-approach__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 24%;
-  will-change: transform;
+.contact-flow-plate__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.contact-flow-plate__title {
+  color: var(--white);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.contact-flow-plate__meta {
+  color: var(--green-bright);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+}
+
+.contact-flow-plate__steps {
+  display: grid;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-flow-plate__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1.15rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-flow-plate__code {
+  color: var(--green-bright);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-flow-plate__copy {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.contact-flow-plate__name {
+  color: var(--white);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.contact-flow-plate__detail {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: var(--page-type-sm);
+  line-height: 1.55;
+}
+
+.contact-flow-plate__foot {
+  margin-top: 1.15rem;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--page-type-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
 }
 
 .sr-only {

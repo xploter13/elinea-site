@@ -12,8 +12,8 @@ import { MarketingButton } from '@elinea/ui/marketing'
 import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl } } = useRuntimeConfig()
-const title = 'Elínea | Soluções digitais para o seu negócio'
-const description = 'Conheça o ecossistema Elínea: soluções digitais para vender, organizar sua operação e acompanhar o crescimento do seu negócio.'
+const title = 'Elínea | Ecossistema de módulos digitais para empresas'
+const description = 'Conheça o ecossistema Elínea: módulos digitais independentes sobre uma base estruturada para acompanhar o crescimento da sua empresa.'
 
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogImage: sitePageUrl(siteUrl, heroPhoto) })
 
@@ -35,11 +35,11 @@ useHomeEditorialMotion(homeBody)
         <div class="site-container home-section__container home-closing__layout">
           <div class="home-closing__primary" data-editorial-reveal>
             <h2 id="explorar-produtos" class="home-section__title">
-              Encontre a solução para sua empresa.
+              Conheça os módulos do ecossistema.
             </h2>
             <div class="home-closing__action">
               <MarketingButton variant="primary" href="/solucoes">
-                Explorar produtos
+                Explorar soluções
                 <template #icon><ArrowRight :size="18" aria-hidden="true" /></template>
               </MarketingButton>
             </div>
@@ -50,7 +50,7 @@ useHomeEditorialMotion(homeBody)
               Desenvolvido pela Gênios Mídia
             </h3>
             <p class="home-closing__attribution-text">
-              A Elínea reúne produtos independentes para que cada empresa possa adotar tecnologia por etapas, no ritmo real da sua operação.
+              A Elínea estrutura módulos independentes para que cada empresa adote tecnologia por etapas, com continuidade técnica e base unificada.
             </p>
           </div>
         </div>

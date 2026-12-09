@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import shopPhoto from '~/assets/images/elinea-inst-ecossistema-pagina.webp'
+import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
 import InstitutionalShell from '~/components/institutional/InstitutionalShell.vue'
 import { sitePageUrl } from '~/data/siteRoutes'
 import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
@@ -7,14 +7,14 @@ import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl, hubUrl } } = useRuntimeConfig()
 const title = 'Nosso ecossistema | Elínea'
-const description = 'A Elínea reúne soluções digitais que sua empresa pode usar separadamente e conectar conforme a operação evolui.'
+const description = 'A Elínea é um ecossistema modular desenvolvido para que empresas adotem cada frente digital no seu ritmo, sobre uma base compartilhada.'
 
 useSeoMeta({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: sitePageUrl(siteUrl, shopPhoto),
+  ogImage: sitePageUrl(siteUrl, heroPhoto),
 })
 
 const pageRoot = ref<HTMLElement | null>(null)
@@ -22,36 +22,60 @@ useHomeEditorialMotion(pageRoot)
 
 const layers = [
   {
-    role: 'Operação de vendas',
-    name: 'Elínea E-commerce',
-    status: 'Disponível hoje',
-    active: true,
-    summary: 'Vitrine própria, catálogo, estoque, pedidos e pagamentos em um painel dedicado à loja online.',
-  },
-  {
     role: 'Base compartilhada',
     name: 'Elínea Hub',
     status: 'Área do cliente',
     active: true,
-    summary: 'Reúne o acesso às soluções vinculadas à sua empresa e organiza as permissões de cada membro da equipe.',
+    summary: 'Centraliza empresas vinculadas, acessos aos módulos contratados e permissões de cada perfil da equipe.',
   },
   {
-    role: 'Próxima frente',
+    role: 'Módulo de vendas',
+    name: 'Elínea E-commerce',
+    status: 'Módulo ativo',
+    active: true,
+    summary: 'Primeiro módulo disponível do ecossistema, dedicado a vitrine própria, catálogo, estoque, pedidos e pagamentos.',
+  },
+  {
+    role: 'Próximo módulo',
     name: 'Elínea AI',
     status: 'Em desenvolvimento',
     active: false,
-    summary: 'Pesquisa de empresas, qualificação de oportunidades e preparo de abordagens comerciais para revisão humana.',
+    summary: 'Frente em construção para apoiar pesquisa de empresas, qualificação de oportunidades e prospecção comercial com revisão humana.',
+  },
+]
+
+const architectureStack = [
+  {
+    tier: 'Camada 03',
+    name: 'Integrações opcionais',
+    status: 'Ativação por demanda',
+    active: false,
+    detail: 'Conexões entre módulos habilitadas apenas quando geram ganho operacional concreto.',
+  },
+  {
+    tier: 'Camada 02',
+    name: 'Módulos independentes',
+    status: 'E-commerce ativo · AI em desenvolvimento',
+    active: true,
+    detail: 'Cada módulo opera com dados, regras e rotinas próprias, sem depender de pacotes fechados.',
+  },
+  {
+    tier: 'Camada 01',
+    name: 'Fundação e governança',
+    status: 'Elínea Hub',
+    active: true,
+    detail: 'Identidade por empresa, gestão centralizada de usuários e continuidade técnica mantida pela Gênios Mídia.',
   },
 ]
 
 const principles = [
   {
     title: 'Sem pacotes obrigatórios',
-    description: 'Sua empresa contrata apenas o produto que faz sentido hoje, sem pagar por módulos parados.',
+    description: 'Sua empresa contrata apenas o módulo que faz sentido hoje, sem arcar com estruturas ociosas.',
   },
   {
-    title: 'Autonomia de dados por produto',
-    description: 'Cada solução mantém suas próprias regras e informações, preservando a clareza de cada rotina.',
+    title: 'Autonomia de dados por módulo',
+    description: 'Cada módulo mantém suas próprias regras e informações, preservando a previsibilidade de cada rotina.',
   },
 ]
 </script>
@@ -63,10 +87,10 @@ const principles = [
         <div class="site-container editorial-container">
           <div class="eco-opening__head">
             <h1 class="eco-opening__title" data-editorial-reveal>
-              Produtos independentes. Uma base compartilhada.
+              Módulos independentes. Uma base estruturada.
             </h1>
             <p class="eco-opening__lead" data-editorial-reveal data-editorial-delay="0.06">
-              A Elínea reúne soluções digitais que sua empresa pode adotar separadamente e conectar no momento em que a rotina pedir.
+              A Elínea é um ecossistema modular desenvolvido para que empresas adotem cada frente digital no seu ritmo e conectem módulos apenas quando a operação pedir.
             </p>
           </div>
 
@@ -87,12 +111,12 @@ const principles = [
       <section class="editorial-section eco-how" aria-labelledby="como-funciona">
         <div class="site-container editorial-container eco-how__layout">
           <div class="eco-how__sticky" data-editorial-reveal>
-            <h2 id="como-funciona" class="editorial-heading">Como funciona na prática.</h2>
+            <h2 id="como-funciona" class="editorial-heading">Como a estrutura funciona.</h2>
             <p class="editorial-body eco-how__intro">
-              Você decide por onde começar. Cada solução tem seu próprio ambiente de trabalho e atende a uma necessidade concreta da empresa.
+              Cada empresa define por qual etapa iniciar. Os módulos operam de forma independente e compartilham a governança do ecossistema.
             </p>
             <MarketingTextButton class="editorial-link eco-how__cta" href="/solucoes">
-              Ver soluções disponíveis
+              Ver módulos do ecossistema
             </MarketingTextButton>
           </div>
 
@@ -103,17 +127,17 @@ const principles = [
             <ol class="eco-steps" role="list" data-editorial-stagger>
               <li class="eco-step">
                 <p class="eco-step__tag">Operação independente</p>
-                <h3>Produtos com ambiente próprio</h3>
+                <h3>Módulos com ambiente próprio</h3>
                 <p>
-                  Você pode começar pelo Elínea E-commerce, configurar sua loja com a identidade da marca e gerenciar catálogo, estoque e vendas no painel do produto.
+                  Hoje, a porta de entrada ativa é o Elínea E-commerce, com estrutura completa para vitrine própria, catálogo, estoque, pedidos e pagamentos.
                 </p>
               </li>
 
               <li class="eco-step">
-                <p class="eco-step__tag">Gestão de acessos</p>
+                <p class="eco-step__tag">Governança por empresa</p>
                 <h3>Elínea Hub</h3>
                 <p>
-                  A área do cliente reúne o acesso às soluções vinculadas à sua empresa e permite organizar os membros da equipe conforme o papel de cada pessoa.
+                  A área do cliente reúne os módulos vinculados à empresa e organiza os acessos da equipe conforme a responsabilidade de cada perfil.
                 </p>
                 <MarketingTextButton
                   v-if="hubUrl"
@@ -128,7 +152,7 @@ const principles = [
                 <p class="eco-step__tag">Evolução gradual</p>
                 <h3>Integrações opcionais</h3>
                 <p>
-                  Ative as conexões disponíveis apenas quando elas trouxerem ganho real para o dia a dia. Cada produto preserva suas regras, dados e permissões.
+                  As conexões entre módulos são ativadas sob demanda. Cada frente preserva suas regras de negócio, dados e permissões sem acoplamento forçado.
                 </p>
               </li>
             </ol>
@@ -138,15 +162,31 @@ const principles = [
 
       <section class="editorial-section eco-growth" aria-labelledby="cresca-por-etapas">
         <div class="site-container editorial-container eco-growth__layout">
-          <figure class="eco-growth__media" data-editorial-parallax>
-            <img
-              class="eco-growth__photo"
-              :src="shopPhoto"
-              alt="Empreendedora organizando cadernos artesanais e caixas de estoque em estante de madeira no ateliê"
-              width="1200"
-              height="896"
-              loading="lazy"
-            >
+          <figure
+            class="eco-stack-plate"
+            aria-label="Arquitetura em camadas da Elínea: Fundação no Elínea Hub, Módulos independentes e Integrações opcionais"
+            data-editorial-reveal
+          >
+            <div class="eco-stack-plate__head">
+              <span class="eco-stack-plate__title">Arquitetura em camadas</span>
+              <span class="eco-stack-plate__meta">Evolução contínua</span>
+            </div>
+
+            <ol class="eco-stack-plate__tiers" role="list" data-editorial-stagger>
+              <li
+                v-for="item in architectureStack"
+                :key="item.tier"
+                class="eco-stack-plate__tier"
+                :class="{ 'is-active': item.active }"
+              >
+                <div class="eco-stack-plate__tier-top">
+                  <span class="eco-stack-plate__code">{{ item.tier }}</span>
+                  <span class="eco-stack-plate__status" :class="{ 'is-active': item.active }">{{ item.status }}</span>
+                </div>
+                <p class="eco-stack-plate__name">{{ item.name }}</p>
+                <p class="eco-stack-plate__detail">{{ item.detail }}</p>
+              </li>
+            </ol>
           </figure>
 
           <div class="eco-growth__copy">
@@ -154,7 +194,7 @@ const principles = [
               Cresça por etapas, sem precisar recomeçar.
             </h2>
             <p class="eco-growth__text" data-editorial-reveal data-editorial-delay="0.06">
-              Em vez de impor uma troca completa de sistemas quando o negócio amadurece, a Elínea prepara uma base única para que novas frentes se somem ao que já está funcionando.
+              Em vez de impor trocas de plataforma quando a operação amadurece, a Elínea mantém uma fundação única para que novos módulos se somem ao que já está em produção.
             </p>
 
             <dl class="eco-principles" data-editorial-stagger>
@@ -171,10 +211,10 @@ const principles = [
         <div class="site-container editorial-container eco-closing__layout">
           <div data-editorial-reveal>
             <h2 id="comecar-ecossistema" class="editorial-heading">
-              Conheça o primeiro produto disponível do ecossistema.
+              Conheça o primeiro módulo ativo do ecossistema.
             </h2>
             <p class="editorial-body eco-closing__text">
-              O Elínea E-commerce já está pronto para colocar sua loja online no ar com autonomia ou com apoio de especialista.
+              O Elínea E-commerce já está disponível para estruturar a operação de vendas online da sua empresa com autonomia ou apoio de especialista.
             </p>
           </div>
           <div class="eco-closing__action" data-editorial-reveal data-editorial-delay="0.08">
@@ -420,20 +460,98 @@ const principles = [
   align-items: center;
 }
 
-.eco-growth__media {
-  position: relative;
+.eco-stack-plate {
   margin: 0;
-  overflow: clip;
-  aspect-ratio: 16 / 10;
-  background: #e5ebe8;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ink);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.eco-growth__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 52% 24%;
-  will-change: transform;
+.eco-stack-plate__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.eco-stack-plate__title {
+  color: var(--white);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.eco-stack-plate__meta {
+  color: var(--green-bright);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+}
+
+.eco-stack-plate__tiers {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eco-stack-plate__tier {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 23, 21, 0.86);
+}
+
+.eco-stack-plate__tier.is-active {
+  border-color: rgba(92, 221, 164, 0.42);
+  background: #10261f;
+}
+
+.eco-stack-plate__tier-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.eco-stack-plate__code {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.eco-stack-plate__status {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: var(--page-type-sm);
+  font-weight: 500;
+}
+
+.eco-stack-plate__status.is-active {
+  color: var(--green-bright);
+  font-weight: 600;
+}
+
+.eco-stack-plate__name {
+  color: var(--white);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.eco-stack-plate__detail {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: var(--page-type-sm);
+  line-height: 1.55;
 }
 
 .eco-growth__copy .editorial-heading {
@@ -518,11 +636,7 @@ const principles = [
   }
 
   .eco-growth__layout {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  }
-
-  .eco-growth__media {
-    aspect-ratio: 4 / 3;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   }
 
   .eco-closing__layout {
