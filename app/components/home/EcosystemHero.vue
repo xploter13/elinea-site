@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import heroPhoto from '~/assets/images/elinea-hero-documental.webp'
+import heroPhoto from '~/assets/images/elinea-inst-hero.webp'
 import { ArrowRight } from '@lucide/vue'
 import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
 </script>
@@ -20,9 +20,9 @@ import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
     <div class="ecosystem-hero__media">
       <img
         :src="heroPhoto"
-        alt="Comerciante preparando um pedido em sua loja de roupas"
-        width="1672"
-        height="941"
+        alt="Duas pessoas analisando decisões de negócio com um notebook em um escritório contemporâneo iluminado por luz natural"
+        width="1600"
+        height="1200"
         fetchpriority="high"
       >
     </div>
@@ -83,7 +83,7 @@ import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 74% center;
+  object-position: 54% 46%;
 }
 
 @media (min-width: 768px) {
