@@ -104,6 +104,7 @@ export function useHomeEditorialMotion(rootRef: Ref<HTMLElement | null>) {
                 start: 'top 72%',
                 end: 'bottom 68%',
                 scrub: 0.4,
+                invalidateOnRefresh: true,
               },
             },
           )

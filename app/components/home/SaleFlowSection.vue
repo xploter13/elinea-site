@@ -3,6 +3,9 @@ import { Check, CreditCard, MessageCircle, Package, ShoppingBag } from '@lucide/
 import { MarketingTextButton } from '@elinea/ui/marketing'
 
 const sectionRoot = ref<HTMLElement | null>(null)
+const timelineRef = ref<HTMLElement | null>(null)
+const scrollProgress = ref(0)
+
 useHomeEditorialMotion(sectionRoot)
 
 const steps = [
@@ -47,6 +50,61 @@ const steps = [
     done: true,
   },
 ]
+
+let stopRailTracking: (() => void) | undefined
+
+onMounted(() => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReduced) {
+    scrollProgress.value = 1
+    return
+  }
+
+  let rafId = 0
+
+  const measure = () => {
+    rafId = 0
+    const el = timelineRef.value
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const vh = window.innerHeight || 1
+    const startY = vh * 0.78
+    const endY = vh * 0.52 - rect.height
+    const distance = Math.max(1, startY - endY)
+    const raw = (startY - rect.top) / distance
+    scrollProgress.value = Math.min(1, Math.max(0, raw))
+  }
+
+  const scheduleMeasure = () => {
+    if (rafId) return
+    rafId = window.requestAnimationFrame(measure)
+  }
+
+  measure()
+  window.addEventListener('scroll', scheduleMeasure, { passive: true })
+  window.addEventListener('resize', scheduleMeasure, { passive: true })
+
+  const resizeObserver = 'ResizeObserver' in window && timelineRef.value
+    ? new ResizeObserver(scheduleMeasure)
+    : undefined
+  if (timelineRef.value) resizeObserver?.observe(timelineRef.value)
+
+  stopRailTracking = () => {
+    if (rafId) window.cancelAnimationFrame(rafId)
+    window.removeEventListener('scroll', scheduleMeasure)
+    window.removeEventListener('resize', scheduleMeasure)
+    resizeObserver?.disconnect()
+  }
+})
+
+onBeforeUnmount(() => {
+  stopRailTracking?.()
+})
+
+function isStepReached(index: number) {
+  const threshold = index === 0 ? 0.04 : (index / steps.length) + 0.04
+  return scrollProgress.value >= threshold
+}
 </script>
 
 <template>
@@ -65,17 +123,23 @@ const steps = [
           </MarketingTextButton>
         </div>
 
-        <div class="ecom-sale-flow__timeline" data-story-container aria-label="Fluxo integrado de uma venda">
+        <div ref="timelineRef" class="ecom-sale-flow__timeline" aria-label="Fluxo integrado de uma venda">
           <div class="ecom-sale-flow__rail" aria-hidden="true">
-            <span class="ecom-sale-flow__rail-fill" data-story-progress />
+            <span
+              class="ecom-sale-flow__rail-fill"
+              :style="{ transform: `scaleY(${scrollProgress})` }"
+            />
           </div>
 
           <ol class="ecom-sale-flow__list" role="list" data-editorial-stagger>
             <li
-              v-for="step in steps"
+              v-for="(step, index) in steps"
               :key="step.label"
               class="ecom-sale-flow__item"
-              :class="{ 'is-done': step.done }"
+              :class="{
+                'is-done': step.done,
+                'is-reached': isStepReached(index),
+              }"
             >
               <span class="ecom-sale-flow__num">{{ step.number }}</span>
               <div class="ecom-sale-flow__body">
@@ -159,6 +223,8 @@ const steps = [
   width: 100%;
   height: 100%;
   background: #067e51;
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .ecom-sale-flow__list {
@@ -178,10 +244,11 @@ const steps = [
 }
 
 .ecom-sale-flow__num {
-  color: #067e51;
+  color: rgba(13, 23, 21, 0.34);
   font-size: var(--flow-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
 }
 
 .ecom-sale-flow__body {
@@ -196,8 +263,14 @@ const steps = [
 
 .ecom-sale-flow__icon {
   display: inline-flex;
-  color: #067e51;
+  color: rgba(13, 23, 21, 0.36);
   flex: 0 0 auto;
+  transition: color 0.25s ease;
+}
+
+.ecom-sale-flow__item.is-reached .ecom-sale-flow__num,
+.ecom-sale-flow__item.is-reached .ecom-sale-flow__icon {
+  color: #067e51;
 }
 
 .ecom-sale-flow__item h3 {
@@ -218,13 +291,18 @@ const steps = [
 
 .ecom-sale-flow__value {
   grid-column: 2;
-  color: var(--ink);
+  color: var(--muted);
   font-size: var(--flow-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
 }
 
-.ecom-sale-flow__item.is-done .ecom-sale-flow__value {
+.ecom-sale-flow__item.is-reached .ecom-sale-flow__value {
+  color: var(--ink);
+}
+
+.ecom-sale-flow__item.is-done.is-reached .ecom-sale-flow__value {
   color: #067e51;
 }
 
@@ -250,6 +328,14 @@ const steps = [
   .ecom-sale-flow__intro {
     position: sticky;
     top: 7.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecom-sale-flow__num,
+  .ecom-sale-flow__icon,
+  .ecom-sale-flow__value {
+    transition: none;
   }
 }
 </style>

@@ -26,10 +26,16 @@ const typedWord = ref(TYPED_PHRASES[0])
 const typedLineWrap = ref<HTMLElement | null>(null)
 
 let destroyMotion: (() => void) | undefined
+let refreshScrollTriggers: (() => void) | undefined
 let typewriterTimer: ReturnType<typeof setTimeout> | undefined
 let typewriterObserver: IntersectionObserver | undefined
 let heroInView = false
 let pageHidden = false
+
+watch([plansPending, () => plans.value.length, mode], async () => {
+  await nextTick()
+  refreshScrollTriggers?.()
+})
 
 const canType = () => heroInView && !pageHidden
 
@@ -167,7 +173,9 @@ onMounted(async () => {
       })
     })
   }, pageRoot.value)
+  refreshScrollTriggers = () => ScrollTrigger.refresh()
   destroyMotion = () => {
+    refreshScrollTriggers = undefined
     document.removeEventListener('visibilitychange', updatePageVisibility)
     window.removeEventListener('resize', handleTypedResize)
     window.removeEventListener('load', handleTypedResize)
