@@ -2,10 +2,17 @@
 import logoWhiteUrl from '~/assets/images/logo-elinea-white.svg'
 import { Mail } from '@lucide/vue'
 
-defineProps<{ institutional?: boolean }>()
+const props = defineProps<{ institutional?: boolean }>()
 
+const route = useRoute()
 const config = useRuntimeConfig()
 const { openPreferences } = useCookieConsent()
+
+const isEcommerce = computed(() => !props.institutional && (route.path === '/e-commerce' || route.path.startsWith('/e-commerce/')))
+const isInstitutional = computed(() => !isEcommerce.value)
+const tagline = computed(() => isInstitutional.value
+  ? 'Ecossistema de módulos digitais para empresas.'
+  : 'Plataforma de e-commerce para vender com estrutura.')
 </script>
 
 <template>
@@ -13,10 +20,10 @@ const { openPreferences } = useCookieConsent()
     <div class="footer-container">
       <div class="footer-main">
         <div class="footer-brand">
-          <NuxtLink to="/" class="footer-logo" aria-label="Elínea — início">
+          <NuxtLink to="/" class="footer-logo" aria-label="Elínea, início">
             <img :src="logoWhiteUrl" alt="">
           </NuxtLink>
-          <p class="footer-brand__tagline">Soluções digitais para o seu negócio.</p>
+          <p class="footer-brand__tagline">{{ tagline }}</p>
           <a class="footer-contact" href="mailto:contato@elinea.com.br">contato@elinea.com.br</a>
           <div class="footer-company">
             <p v-if="config.public.privacy.cnpj">CNPJ: {{ config.public.privacy.cnpj }}</p>
@@ -45,41 +52,63 @@ const { openPreferences } = useCookieConsent()
           </div>
         </div>
 
-        <nav class="footer-links" aria-label="Navegação do rodapé">
-          <div class="footer-links__group">
-            <h2>Loja online</h2>
-            <NuxtLink to="/e-commerce/plataforma">Plataforma</NuxtLink>
-            <NuxtLink to="/e-commerce/recursos">Recursos</NuxtLink>
-            <NuxtLink to="/e-commerce/precos">Preços</NuxtLink>
-          </div>
-          <div class="footer-links__group">
-            <h2>Operação</h2>
-            <NuxtLink to="/e-commerce/operacao/pagamentos">Pagamentos</NuxtLink>
-            <NuxtLink to="/e-commerce/operacao/frete-e-logistica">Frete e logística</NuxtLink>
-            <NuxtLink to="/e-commerce/operacao/gestao-e-erp">Gestão e ERP</NuxtLink>
-            <NuxtLink to="/e-commerce/operacao/whatsapp">WhatsApp</NuxtLink>
-            <NuxtLink to="/e-commerce/operacao/dados-e-crescimento">Dados e crescimento</NuxtLink>
-          </div>
-          <div class="footer-links__group">
-            <h2>Ecossistema</h2>
-            <template v-if="institutional">
+        <nav
+          class="footer-links"
+          :class="isInstitutional ? 'footer-links--three' : 'footer-links--four'"
+          aria-label="Navegação do rodapé"
+        >
+          <template v-if="isInstitutional">
+            <div class="footer-links__group">
+              <h2>Elínea</h2>
+              <NuxtLink to="/">Início</NuxtLink>
               <NuxtLink to="/ecossistema">Nosso ecossistema</NuxtLink>
               <NuxtLink to="/solucoes">Soluções</NuxtLink>
               <NuxtLink to="/sobre">Sobre a Elínea</NuxtLink>
-            </template>
-            <template v-else>
-              <NuxtLink to="/#produtos">Soluções</NuxtLink>
+            </div>
+            <div class="footer-links__group">
+              <h2>Módulos</h2>
+              <NuxtLink to="/e-commerce">Elínea E-commerce</NuxtLink>
               <NuxtLink to="/elinea-ai">Elínea AI</NuxtLink>
+              <a v-if="config.public.hubUrl" :href="config.public.hubUrl">Área do cliente</a>
+            </div>
+            <div class="footer-links__group">
+              <h2>Atendimento</h2>
+              <NuxtLink to="/contato">Fale com a Elínea</NuxtLink>
+              <NuxtLink to="/documentacao">Documentação</NuxtLink>
+            </div>
+          </template>
+
+          <template v-else>
+            <div class="footer-links__group">
+              <h2>E-commerce</h2>
+              <NuxtLink to="/e-commerce">Visão geral</NuxtLink>
+              <NuxtLink to="/e-commerce/plataforma">Plataforma</NuxtLink>
+              <NuxtLink to="/e-commerce/recursos">Recursos</NuxtLink>
+              <NuxtLink to="/e-commerce/precos">Preços</NuxtLink>
+              <NuxtLink to="/e-commerce/contratar-loja">Contratar loja</NuxtLink>
+            </div>
+            <div class="footer-links__group">
+              <h2>Operação</h2>
+              <NuxtLink to="/e-commerce/operacao/pagamentos">Pagamentos</NuxtLink>
+              <NuxtLink to="/e-commerce/operacao/frete-e-logistica">Frete e logística</NuxtLink>
+              <NuxtLink to="/e-commerce/operacao/gestao-e-erp">Gestão e ERP</NuxtLink>
+              <NuxtLink to="/e-commerce/operacao/whatsapp">WhatsApp</NuxtLink>
+              <NuxtLink to="/e-commerce/operacao/dados-e-crescimento">Dados e crescimento</NuxtLink>
+            </div>
+            <div class="footer-links__group">
+              <h2>Ecossistema</h2>
               <NuxtLink to="/e-commerce/ecossistema/integracoes">Integrações</NuxtLink>
               <NuxtLink to="/e-commerce/ecossistema/migracao">Migração</NuxtLink>
-            </template>
-          </div>
-          <div class="footer-links__group">
-            <h2>Atendimento</h2>
-            <NuxtLink to="/documentacao">Documentação</NuxtLink>
-            <NuxtLink v-if="institutional" to="/contato">Fale com a Elínea</NuxtLink>
-            <a v-else href="mailto:contato@elinea.com.br">Fale com a Elínea</a>
-          </div>
+              <NuxtLink to="/ecossistema">Ecossistema Elínea</NuxtLink>
+              <NuxtLink to="/elinea-ai">Elínea AI</NuxtLink>
+            </div>
+            <div class="footer-links__group">
+              <h2>Atendimento</h2>
+              <NuxtLink to="/documentacao">Documentação</NuxtLink>
+              <NuxtLink to="/contato">Fale com a Elínea</NuxtLink>
+              <a href="https://admin.elinea.com.br">Painel da loja</a>
+            </div>
+          </template>
         </nav>
       </div>
 

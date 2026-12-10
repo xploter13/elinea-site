@@ -226,22 +226,32 @@ h3 {
 
 /* Header and hero */
 .premium-header {
+    --elinea-marketing-button-primary: #067e51;
+    --elinea-marketing-button-primary-hover: #066a46;
     position: fixed;
     z-index: 50;
     inset: 0 0 auto;
+    border-bottom: 1px solid transparent;
     color: white;
-    transition: background .3s, box-shadow .3s, color .3s;
+    transition: background-color .3s ease, box-shadow .3s ease, color .3s ease, border-color .3s ease;
 }
 
 .premium-header.is-light {
+    background: var(--paper);
+    border-bottom-color: var(--line);
     color: var(--ink);
 }
 
 .premium-header.is-scrolled {
-    background: rgba(255, 255, 255, .94);
+    background: rgba(250, 252, 251, .94);
+    border-bottom-color: var(--line);
     color: var(--ink);
-    box-shadow: 0 14px 40px -28px rgba(0, 0, 0, .48);
+    box-shadow: 0 14px 40px -30px rgba(13, 23, 21, .28);
     backdrop-filter: blur(16px);
+}
+
+.premium-header:not(.is-light, .is-scrolled) :is(a, button):focus-visible {
+    outline-color: var(--green-bright);
 }
 
 .header-inner {
@@ -265,7 +275,7 @@ h3 {
     height: 100%;
     object-fit: contain;
     object-position: left center;
-    transition: opacity .25s;
+    transition: opacity .25s ease;
 }
 
 .logo-color, .is-scrolled .logo-white {
@@ -288,10 +298,16 @@ h3 {
 }
 
 .desktop-nav a, .login-link {
-    font-size: .83rem;
+    font-size: .875rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, .76);
-    transition: color .2s;
+    color: rgba(255, 255, 255, .78);
+    transition: color .2s ease;
+}
+
+.desktop-nav a[aria-current="page"] {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: .4em;
 }
 
 .login-link {
@@ -304,8 +320,17 @@ h3 {
     color: #52615c;
 }
 
+.is-scrolled .desktop-nav a[aria-current="page"], .is-light .desktop-nav a[aria-current="page"] {
+    color: var(--ink);
+}
+
 .desktop-nav a:hover, .login-link:hover {
-    color: var(--green);
+    color: #067e51;
+}
+
+.premium-header:not(.is-light, .is-scrolled) .desktop-nav a:hover,
+.premium-header:not(.is-light, .is-scrolled) .login-link:hover {
+    color: var(--green-bright);
 }
 
 .header-cta {
@@ -327,16 +352,23 @@ h3 {
     gap: .25rem;
     padding: 1rem var(--gutter) 1.5rem;
     border-top: 1px solid var(--line);
-    background: white;
+    background: var(--paper);
     color: var(--ink);
-    box-shadow: 0 20px 34px -30px #000;
+    box-shadow: 0 20px 34px -30px rgba(13, 23, 21, .45);
 }
 
 .mobile-nav a {
     min-height: 44px;
     padding: .7rem .8rem;
     border-radius: .6rem;
+    font-size: .95rem;
     font-weight: 500;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.mobile-nav a[aria-current="page"] {
+    background: var(--warm-white);
+    color: #067e51;
 }
 
 .mobile-nav a.mobile-login-link {
@@ -1776,6 +1808,8 @@ body .page-shell .marketing-social-rail__label {
 .footer-contact { display: inline-flex; align-items: center; min-height: 44px; color: #d6dce9; font-size: .9rem; overflow-wrap: anywhere; }
 
 .footer-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.footer-links--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.footer-links--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .footer-links__group { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: .25rem; }
 .footer-links h2 { margin: 0 0 1rem; color: white; font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: #d6dce9; font-size: .9rem; line-height: 1.5; text-decoration: none; transition: color .2s ease; }
@@ -1805,7 +1839,7 @@ body .page-shell .marketing-social-rail__label {
 }
 
 @media (max-width: 600px) {
-    .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+    .footer-links, .footer-links--three, .footer-links--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
     .footer-privacy { column-gap: 1.5rem; }
     .footer-credits { flex-direction: column; gap: .75rem; }
 }

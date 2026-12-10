@@ -130,7 +130,7 @@ watch([selectedSlug, selectedInterval, () => selectedPlan.value?.monthly_amount,
 })
 
 useSeoMeta({
-  title: 'Contratar loja — Elínea',
+  title: 'Contratar loja | Elínea E-commerce',
   description: 'Escolha seu plano e informe os dados da sua loja para iniciar a implantação com a Elínea.',
   robots: 'noindex, nofollow',
 })
@@ -268,9 +268,9 @@ useSeoMeta({
 .create-store-submit-error { margin-bottom: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid #b83c36; background: #fff1ef; color: #762824; font-size: .9rem; line-height: 1.5; }
 .create-store-submit-error a { color: inherit; text-decoration: underline; }
 .create-store-submit { margin-top: 2rem; }
-.create-store-submit button, .create-store-contact { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 54px; padding: .9rem 1.4rem; border: 0; border-radius: 9px; background: var(--green); color: white; cursor: pointer; font: inherit; font-weight: 600; text-decoration: none; transition: background .2s; }
-.create-store-submit button:hover, .create-store-contact:hover { background: #067a4e; }
-.create-store-submit button:focus-visible, .create-store-contact:focus-visible, .create-store-back:focus-visible, .create-store-compare:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.create-store-submit button, .create-store-contact { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 54px; padding: .9rem 1.4rem; border: 0; border-radius: 9px; background: #067e51; color: white; cursor: pointer; font: inherit; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
+.create-store-submit button:hover, .create-store-contact:hover { background: #066a46; }
+.create-store-submit button:focus-visible, .create-store-contact:focus-visible, .create-store-back:focus-visible, .create-store-compare:focus-visible { outline: 3px solid #067e51; outline-offset: 3px; }
 .create-store-submit button:disabled { cursor: wait; opacity: .72; }
 .create-store-submit p { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; color: var(--muted); font-size: .8rem; }
 .create-store-notice { margin-top: 2.5rem; padding: 1.5rem; border: 1px solid #d3dfd8; border-radius: 14px; background: white; color: var(--muted); line-height: 1.6; }

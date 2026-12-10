@@ -46,7 +46,7 @@ const action = computed(() => ecommerce.value
 <template>
   <header data-header class="premium-header" :class="{ 'is-scrolled': headerScrolled, 'is-light': light }">
     <div class="site-container header-inner">
-      <NuxtLink to="/" class="site-logo" aria-label="Elínea — início">
+      <NuxtLink to="/" class="site-logo" aria-label="Elínea, início">
         <img class="logo-white" :src="logoWhiteUrl" alt="">
         <img class="logo-color" :src="logoUrl" alt="">
       </NuxtLink>

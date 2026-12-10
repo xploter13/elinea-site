@@ -63,13 +63,11 @@ const faqs = [
   },
 ]
 
-const heroStatement = 'Escolha a estrutura que acompanha o seu momento agora e mantenha espaço para a operação evoluir.'
-
 const hasFeature = (row: typeof comparisonRows[number], plan: Plan) => plan.comparison_features?.includes(row.feature) ?? false
 const openCheckout = (plan: Plan, interval: BillingInterval) => navigateTo({ path: '/e-commerce/contratar-loja', query: { plano: plan.slug, periodo: interval } })
 
 useSeoMeta({
-  title: 'Planos e preços Elínea — Escolha a estrutura do seu negócio',
+  title: 'Planos e preços | Elínea E-commerce',
   description: 'Compare os planos Catálogo, E-commerce e Personalizado do Elínea. Consulte mensalidades, condições de implantação e recursos incluídos.',
   ogTitle: 'Planos e preços Elínea',
   ogDescription: 'Planos claros para começar com o que o seu negócio precisa e evoluir com estrutura.',
@@ -82,28 +80,20 @@ onMounted(async () => {
   const mm = gsap.matchMedia()
   const context = gsap.context(() => {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({defaults: {ease: 'power3.out'}})
-          .from('[data-header]', {y: -20, opacity: 0, duration: .6})
-          .from('.pricing-hero__eyebrow', {y: 16, opacity: 0, duration: .5}, '-=.2')
-          .from('.pricing-hero__title span', {yPercent: 110, duration: .8, stagger: .08}, '-=.15')
-          .from('.pricing-hero__word', {opacity: .16, duration: .5, stagger: .06, ease: 'none'}, '-=.35')
-          .from('.pricing-hero__link', {y: 20, opacity: 0, duration: .55}, '-=.3')
-
-      gsap.to('.pricing-hero__content', {
-        yPercent: -14,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: {trigger: '.pricing-hero', start: 'top top', end: 'bottom 30%', scrub: true}
-      })
+      gsap.timeline({defaults: {ease: 'power2.out'}})
+          .from('[data-header]', {y: -16, opacity: 0, duration: .5})
+          .from('.pricing-hero__title', {y: 22, opacity: 0, duration: .7, clearProps: 'transform,opacity'}, '-=.25')
+          .from('.pricing-hero__aside > *', {y: 18, opacity: 0, duration: .6, stagger: .08, clearProps: 'transform,opacity'}, '-=.45')
 
       gsap.utils.toArray<HTMLElement>('[data-pricing-reveal]').forEach((element) => {
         gsap.from(element.children, {
-          y: 28,
+          y: 22,
           opacity: 0,
           duration: .65,
           stagger: .07,
-          ease: 'power3.out',
-          scrollTrigger: {trigger: element, start: 'top 82%', once: true},
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {trigger: element, start: 'top 84%', once: true},
         })
       })
     })
@@ -123,29 +113,37 @@ onBeforeUnmount(() => destroyMotion?.())
     <SiteHeader/>
 
     <main id="conteudo">
-      <section class="pricing-hero">
-        <div class="site-container pricing-hero__layout">
-          <div class="pricing-hero__content">
-            <p class="pricing-hero__eyebrow">Planos Elínea</p>
-            <h1 class="pricing-hero__title"><span><i>Para crescer</i></span><span><i>sem recomeçar.</i></span></h1>
-            <p class="pricing-hero__copy" :aria-label="heroStatement">
-              <span v-for="(word, index) in heroStatement.split(' ')" :key="index" class="pricing-hero__word" aria-hidden="true">{{ word }}</span>
-            </p>
-            <a class="pricing-hero__link" href="#planos">Explorar os planos <ArrowRight :size="18" aria-hidden="true" /></a>
+      <header class="pricing-hero">
+        <div class="site-container pricing-hero__container">
+          <div class="pricing-hero__grid">
+            <h1 class="pricing-hero__title">Para crescer sem recomeçar.</h1>
+            <div class="pricing-hero__aside">
+              <p class="pricing-hero__copy">
+                Escolha a estrutura que acompanha o seu momento agora e mantenha espaço para a operação evoluir.
+              </p>
+              <div class="pricing-hero__action">
+                <MarketingButton variant="primary" href="#planos">
+                  Explorar os planos
+                  <template #icon>
+                    <ArrowRight :size="17" aria-hidden="true" />
+                  </template>
+                </MarketingButton>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
       <PricingSection :mode="mode" @update:mode="selectMode" :plans="plans" :loading="plansPending" :error="Boolean(plansError)" @retry="refreshPlans" @select="openCheckout"/>
 
-      <section v-if="plans.length" id="comparacao" class="chapter pricing-comparison">
-        <div class="site-container">
-          <div class="pricing-comparison__heading" data-pricing-reveal>
-            <div><p class="site-label">Compare os planos</p>
-              <h2 class="site-title">O que cada<br>momento pede.</h2></div>
-            <p class="site-copy">Compare os recursos principais de cada plano. Para ver a lista completa, consulte os
-              detalhes dos planos acima.</p>
-          </div>
+      <section v-if="plans.length" id="comparacao" class="pricing-comparison" aria-labelledby="comparacao-titulo">
+        <div class="site-container pricing-comparison__container">
+          <header class="pricing-comparison__heading" data-pricing-reveal>
+            <h2 id="comparacao-titulo" class="pricing-comparison__title">O que cada momento pede.</h2>
+            <p class="pricing-comparison__copy">
+              Compare os recursos principais de cada plano. Para ver a lista completa, consulte os detalhes dos planos acima.
+            </p>
+          </header>
 
           <div class="pricing-comparison__guide">
             <p class="pricing-comparison__scroll-hint">Deslize para ver todos os planos <ArrowRight :size="16" aria-hidden="true"/></p>
@@ -172,7 +170,7 @@ onBeforeUnmount(() => destroyMotion?.())
               <tbody>
               <tr>
                 <th scope="row">Produtos ativos</th>
-                <td v-for="plan in plans" :key="plan.slug" :class="{ featured: plan.featured }">{{ plan.product_limit == null ? 'Personalizado' : `Até ${plan.product_limit.toLocaleString('pt-BR')}` }}</td>
+                <td v-for="plan in plans" :key="plan.slug" class="pricing-table__limit" :class="{ featured: plan.featured }">{{ plan.product_limit == null ? 'Personalizado' : `Até ${plan.product_limit.toLocaleString('pt-BR')}` }}</td>
               </tr>
               <tr v-for="row in comparisonRows" :key="row.label">
                 <th scope="row">{{ row.label }}</th>
@@ -180,8 +178,8 @@ onBeforeUnmount(() => destroyMotion?.())
                   <span v-if="plan.feature_label === 'Pode incluir'" class="pricing-table__scope">Conforme escopo</span>
                   <span v-else class="pricing-table__status" :class="hasFeature(row, plan) ? 'pricing-table__status--included' : 'pricing-table__status--absent'">
                     <span class="sr-only">{{ hasFeature(row, plan) ? 'Incluído' : 'Não incluído' }}</span>
-                    <Check v-if="hasFeature(row, plan)" :size="17" aria-hidden="true"/>
-                    <Minus v-else :size="17" aria-hidden="true"/>
+                    <Check v-if="hasFeature(row, plan)" :size="16" aria-hidden="true"/>
+                    <Minus v-else :size="16" aria-hidden="true"/>
                   </span>
                 </td>
               </tr>
@@ -231,18 +229,27 @@ onBeforeUnmount(() => destroyMotion?.())
         </div>
       </section>
 
-      <section class="chapter final-cta pricing-final">
-        <div class="site-container final-cta__inner" data-pricing-reveal>
-          <p class="site-label">O próximo passo pode ser simples</p>
-          <h2 class="site-title">Escolha seu plano.<br>Coloque a operação<br>em movimento.</h2>
-          <p>Comece com a estrutura certa para hoje e evolua quando o seu negócio pedir.</p>
-          <div>
-            <MarketingButton variant="primary" href="#planos">Conhecer os planos
-              <template #icon>
-                <ArrowRight :size="18"/>
-              </template>
-            </MarketingButton>
-            <a href="mailto:contato@elinea.com.br">Falar com especialista</a></div>
+      <section class="pricing-final" aria-labelledby="pricing-final-titulo">
+        <div class="site-container pricing-final__container">
+          <div class="pricing-final__layout" data-pricing-reveal>
+            <div class="pricing-final__copy">
+              <h2 id="pricing-final-titulo" class="pricing-final__title">
+                Escolha seu plano e coloque a operação em movimento.
+              </h2>
+              <p class="pricing-final__text">
+                Comece com a estrutura certa para hoje e evolua quando o seu negócio pedir.
+              </p>
+            </div>
+            <div class="pricing-final__actions">
+              <MarketingButton variant="primary" href="#planos">
+                Conhecer os planos
+                <template #icon>
+                  <ArrowRight :size="18" aria-hidden="true" />
+                </template>
+              </MarketingButton>
+              <a class="pricing-final__link" href="mailto:contato@elinea.com.br">Falar com especialista</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -253,161 +260,91 @@ onBeforeUnmount(() => destroyMotion?.())
 
 <style scoped>
 .pricing-page {
+  --page-type-heading: clamp(2rem, 3.65vw, 3.35rem);
+  --page-type-body: 1.0625rem;
+  --page-type-sm: 0.875rem;
   overflow: clip;
 }
 
 .pricing-hero {
-  position: relative;
-  display: flex;
-  min-height: 100svh;
-  overflow: hidden;
-  padding-block: clamp(9rem, 17vh, 12rem) clamp(5rem, 9vh, 7rem);
+  --elinea-marketing-button-primary: #067e51;
+  --elinea-marketing-button-primary-hover: #066a46;
+  padding-top: clamp(8.5rem, 13.5vw, 11.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
   background: var(--ink);
-  color: white;
-  isolation: isolate;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.pricing-hero::before,
-.pricing-hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  content: '';
+.pricing-hero__container,
+.pricing-comparison__container,
+.pricing-final__container {
+  max-width: 1280px;
 }
 
-.pricing-hero::before {
-  background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(7, 148, 94, .16) 0%, rgba(7, 148, 94, .05) 45%, transparent 75%);
-}
-
-.pricing-hero::after {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
-  background-size: 96px 96px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 0%, transparent 78%);
-}
-
-.pricing-hero__layout {
-  display: flex;
-  width: min(100% - (var(--gutter) * 2), 1440px);
-  align-items: center;
-  justify-content: center;
-}
-
-.pricing-hero__content {
-  min-width: 0;
-  max-width: 1080px;
-  text-align: center;
-}
-
-.pricing-hero__eyebrow {
-  color: var(--green-bright);
-  font-size: .86rem;
-  font-weight: 600;
+.pricing-hero__grid {
+  display: grid;
+  gap: 1.75rem 3.5rem;
+  align-items: end;
 }
 
 .pricing-hero__title {
-  margin-top: clamp(1.6rem, 3vw, 2.6rem);
-  color: white;
-  font-size: clamp(3.4rem, 8vw, 8.6rem);
+  max-width: 12ch;
+  color: var(--paper);
+  font-size: clamp(2.625rem, 5.8vw, 5.25rem);
   font-weight: 700;
-  line-height: .96;
-  letter-spacing: -.05em;
-}
-
-.pricing-hero__title span {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .08em;
-}
-
-.pricing-hero__title i {
-  display: block;
-  font-style: normal;
-}
-
-.pricing-hero__copy {
-  max-width: 44rem;
-  margin: clamp(2rem, 4.5vw, 3.6rem) auto 0;
-  color: rgba(255, 255, 255, .78);
-  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
-  line-height: 1.5;
-  letter-spacing: -.01em;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
-.pricing-hero__word {
-  display: inline-block;
-  margin-right: .26em;
+.pricing-hero__aside {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
 }
 
-.pricing-hero__word:last-child {
-  margin-right: 0;
-}
-
-.pricing-hero__link {
-  display: inline-flex;
-  min-height: 48px;
-  margin-top: 2.25rem;
-  align-items: center;
-  gap: .7rem;
-  color: white;
-  font-size: .95rem;
-  font-weight: 600;
-}
-
-.pricing-hero__link svg { color: var(--green-bright); transform: rotate(90deg); transition: transform .2s ease; }
-.pricing-hero__link:hover svg, .pricing-hero__link:focus-visible svg { transform: rotate(90deg) translateX(4px); }
-
-@media (max-width: 767px) {
-  .pricing-hero { min-height: auto; padding-block: 8rem 4.5rem; }
-}
-
-.pricing-guide { padding-block: clamp(4rem, 7vw, 7rem); background: var(--paper); }
-.pricing-guide__layout { display: grid; justify-items: end; }
-
-.pricing-hero__guide {
-  min-width: 0;
-  width: min(100%, 760px);
-  padding: clamp(2rem, 3.2vw, 3.4rem);
-  background: #f8fcf8;
-  color: var(--ink);
-}
-
-.pricing-hero__guide-label { color: #287350; font-size: .8rem; font-weight: 600; }
-.pricing-hero__guide h2 { margin-top: 1.5rem; color: var(--ink); font-size: clamp(2.15rem, 2.75vw, 3.25rem); font-weight: 700; line-height: 1.06; letter-spacing: -.05em; }
-.pricing-hero__guide dl { margin: clamp(2rem, 4vw, 3.25rem) 0 0; }
-.pricing-hero__guide dl > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; padding-block: 1.05rem; border-top: 1px solid #d4e5da; }
-.pricing-hero__guide dt { color: #135f3e; font-size: .94rem; font-weight: 700; }
-.pricing-hero__guide dd { margin: 0; color: #52675a; font-size: .88rem; line-height: 1.55; }
-
-@media (prefers-reduced-motion: reduce) {
-  .pricing-hero__link svg { transition: none; }
+.pricing-hero__copy {
+  max-width: 42ch;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: var(--page-type-body);
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .pricing-comparison {
+  padding-block: clamp(4.75rem, 8.5vw, 7.75rem);
   background: var(--paper);
+  border-top: 1px solid var(--line);
 }
 
 .pricing-comparison__heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, .48fr);
-  gap: clamp(2rem, 6vw, 7rem);
+  gap: 1.25rem 3.5rem;
   align-items: end;
 }
 
-.pricing-comparison__heading .site-copy {
-  max-width: 25rem;
-  margin: 0 0 .6rem;
+.pricing-comparison__title {
+  max-width: 14ch;
+  color: var(--ink);
+  font-size: var(--page-type-heading);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.pricing-comparison__copy {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: var(--page-type-body);
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .pricing-comparison__guide {
   display: flex;
   justify-content: flex-end;
-  margin-top: clamp(3.5rem, 6vw, 6rem);
+  margin-top: clamp(2.75rem, 5vw, 4.25rem);
   margin-bottom: 1rem;
 }
 
@@ -416,7 +353,7 @@ onBeforeUnmount(() => destroyMotion?.())
   align-items: center;
   gap: .5rem;
   color: var(--muted);
-  font-size: .8rem;
+  font-size: var(--page-type-sm);
   font-weight: 500;
 }
 
@@ -426,7 +363,7 @@ onBeforeUnmount(() => destroyMotion?.())
   align-items: center;
   gap: 1.5rem;
   color: var(--muted);
-  font-size: .78rem;
+  font-size: var(--page-type-sm);
   font-weight: 500;
 }
 
@@ -439,14 +376,14 @@ onBeforeUnmount(() => destroyMotion?.())
 .pricing-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 1.1rem;
+  border-radius: var(--radius);
   background: white;
   overscroll-behavior-inline: contain;
 }
 
 .pricing-table {
   width: 100%;
-  min-width: 1010px;
+  min-width: 960px;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -454,17 +391,17 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 .pricing-table th, .pricing-table td {
-  height: 76px;
-  padding: 1rem;
+  height: 68px;
+  padding: .95rem 1rem;
   border-bottom: 1px solid var(--line);
   text-align: center;
 }
 
 .pricing-table thead th {
-  height: 104px;
-  background: #f3f7f4;
+  height: 92px;
+  background: var(--warm-white);
   color: var(--ink);
-  font-size: .85rem;
+  font-size: var(--page-type-sm);
   font-weight: 500;
 }
 
@@ -472,8 +409,8 @@ onBeforeUnmount(() => destroyMotion?.())
   position: sticky;
   left: 0;
   z-index: 2;
-  width: 26%;
-  padding-left: clamp(1.25rem, 2vw, 2rem);
+  width: 28%;
+  padding-left: clamp(1.25rem, 2vw, 1.75rem);
   text-align: left;
   box-shadow: inset -1px 0 0 var(--line);
 }
@@ -481,12 +418,12 @@ onBeforeUnmount(() => destroyMotion?.())
 .pricing-table thead th:first-child {
   z-index: 3;
   color: var(--muted);
-  font-size: .8rem;
+  font-size: var(--page-type-sm);
 }
 
 .pricing-table tbody th {
   background: white;
-  font-size: .9rem;
+  font-size: var(--page-type-sm);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -494,23 +431,29 @@ onBeforeUnmount(() => destroyMotion?.())
 .pricing-table__plan-name {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: var(--page-type-body);
   font-weight: 600;
-  letter-spacing: -.02em;
+  letter-spacing: -.015em;
 }
 
 .pricing-table__featured-label {
   display: inline-block;
-  margin-top: .4rem;
-  color: #046b45;
-  font-size: .67rem;
-  font-weight: 500;
+  margin-top: .25rem;
+  color: #067e51;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.pricing-table__limit {
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .pricing-table__status {
   display: inline-grid;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   border-radius: 50%;
   vertical-align: middle;
@@ -518,7 +461,7 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .pricing-table__status--included {
   background: var(--green-light);
-  color: #046b45;
+  color: #067e51;
 }
 
 .pricing-table__status--absent {
@@ -528,20 +471,28 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .pricing-table__scope {
   color: var(--muted);
-  font-size: .8rem;
+  font-size: var(--page-type-sm);
   line-height: 1.4;
 }
 
 .pricing-table .featured {
-  background: #eef8f2;
+  background: #f2f9f5;
 }
 
 .pricing-table thead .featured {
-  box-shadow: inset 0 3px 0 var(--green);
+  box-shadow: inset 0 2px 0 #067e51;
 }
 
 .pricing-table tr:last-child th, .pricing-table tr:last-child td {
   border-bottom: 0;
+}
+
+@media (min-width: 960px) {
+  .pricing-hero__grid,
+  .pricing-comparison__heading {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2rem clamp(3rem, 6vw, 6rem);
+  }
 }
 
 .pricing-value {
@@ -688,22 +639,65 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 .pricing-final {
-  min-height: 100svh;
+  --elinea-marketing-button-primary: #067e51;
+  --elinea-marketing-button-primary-hover: #066a46;
+  padding-block: clamp(4.75rem, 8.5vw, 7.75rem);
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.pricing-final .site-title {
-  font-size: clamp(3.7rem, 8vw, 8rem);
+.pricing-final__layout {
+  display: grid;
+  gap: 2rem 3.5rem;
+  align-items: end;
+}
+
+.pricing-final__title {
+  max-width: 17ch;
+  color: var(--paper);
+  font-size: var(--page-type-heading);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.pricing-final__text {
+  max-width: 44ch;
+  margin-top: 1.15rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--page-type-body);
+  line-height: 1.62;
+}
+
+.pricing-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+
+.pricing-final__link {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: var(--page-type-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  transition: color .2s ease;
+}
+
+.pricing-final__link:hover {
+  color: var(--green-bright);
+}
+
+@media (min-width: 960px) {
+  .pricing-final__layout {
+    grid-template-columns: minmax(0, 1.2fr) auto;
+    gap: 2rem clamp(3rem, 6vw, 6rem);
+  }
 }
 
 @media (max-width: 1080px) {
-  .pricing-hero__title {
-    font-size: clamp(3.5rem, 6vw, 5.5rem);
-  }
-
-  .pricing-comparison__heading {
-    grid-template-columns: 1fr .75fr;
-  }
-
   .pricing-comparison__scroll-hint {
     display: inline-flex;
   }
@@ -729,19 +723,13 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 @media (max-width: 900px) {
-  .pricing-hero__content { width: min(72vw, 720px); }
-
   .pricing-value {
     background: linear-gradient(180deg, #05462f 0%, #07945e 46%, #055c3c 100%);
   }
 
-  .pricing-comparison__heading, .pricing-faq__layout {
+  .pricing-faq__layout {
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-
-  .pricing-comparison__heading .site-copy {
-    margin-top: 1rem;
   }
 
   .pricing-value__layout {
@@ -757,17 +745,6 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 @media (max-width: 767px) {
-  .pricing-hero { min-height: max(760px, 100svh); padding-block: 8.5rem 4.5rem; }
-  .pricing-hero__photo { object-position: 78% center; }
-  .pricing-hero__overlay { background: linear-gradient(180deg, rgba(4,17,14,.9) 0%, rgba(4,17,14,.76) 55%, rgba(4,17,14,.52) 100%); }
-  .pricing-hero__content { width: 100%; }
-
-  .pricing-hero__title {
-    font-size: clamp(3.35rem, 12vw, 5rem);
-  }
-
-  .pricing-hero__guide dl > div { grid-template-columns: 1fr; gap: .4rem; }
-
   .pricing-table-wrap {
     margin-right: calc(var(--gutter) * -1);
     border-right: 0;
@@ -778,7 +755,7 @@ onBeforeUnmount(() => destroyMotion?.())
     align-items: flex-start;
     flex-direction: column;
     gap: 1.1rem;
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
 
   .pricing-table thead th:first-child, .pricing-table tbody th {
@@ -803,6 +780,12 @@ onBeforeUnmount(() => destroyMotion?.())
 
   .pricing-faq details > p {
     padding: 0 0 1.7rem 2.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-final__link {
+    transition: none;
   }
 }
 

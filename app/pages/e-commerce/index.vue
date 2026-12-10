@@ -97,8 +97,6 @@ onMounted(async () => {
   await nextTick()
   if (!pageRoot.value) return
   const mm = gsap.matchMedia()
-  const refreshSaleFlow = () => ScrollTrigger.refresh()
-  window.addEventListener('sale-flow:layout', refreshSaleFlow)
   if ('IntersectionObserver' in window && heroRoot.value) {
     typewriterObserver = new IntersectionObserver(([entry]) => {
       heroInView = Boolean(entry?.isIntersecting)
@@ -167,21 +165,6 @@ onMounted(async () => {
           scrollTrigger: {trigger: block, start: 'top 82%', once: true}
         })
       })
-      gsap.from('.sale-step', {
-        opacity: 0,
-        y: 18,
-        scale: .97,
-        stagger: .16,
-        duration: .5,
-        scrollTrigger: {trigger: '.sale-map', start: 'top 72%', once: true}
-      })
-      gsap.from('.ecosystem-node', {
-        opacity: 0,
-        stagger: .08,
-        duration: .55,
-        ease: 'power2.out',
-        scrollTrigger: {trigger: '.ecosystem-orbit', start: 'top 72%', once: true}
-      })
       gsap.from('.control-card', {
         y: 70,
         opacity: 0,
@@ -197,48 +180,8 @@ onMounted(async () => {
         scrollTrigger: {trigger: '.control-stage', start: 'top bottom', end: 'bottom top', scrub: .8}
       })
     })
-    mm.add({
-      motionAllowed: '(prefers-reduced-motion: no-preference)',
-      mobile: '(max-width: 767px)'
-    }, (mediaContext) => {
-      if (!mediaContext.conditions?.motionAllowed) return
-
-      const pathSelector = mediaContext.conditions.mobile
-          ? '.sale-path--mobile'
-          : '.sale-path--desktop'
-      const pathSvg = pageRoot.value?.querySelector<SVGSVGElement>(pathSelector)
-      const paths = pathSvg?.querySelectorAll<SVGPathElement>('[data-sale-path]')
-      if (!pathSvg || !paths?.length) return
-
-      const lineTimeline = gsap.timeline({
-        scrollTrigger: {trigger: '.sale-map', start: 'top 76%', end: 'bottom 58%', scrub: .7, invalidateOnRefresh: true}
-      })
-      paths.forEach((path) => {
-        const getLength = () => path.getTotalLength()
-        lineTimeline.fromTo(path, {
-          strokeDasharray: getLength,
-          strokeDashoffset: getLength
-        }, {
-          strokeDashoffset: 0,
-          duration: 1,
-          ease: 'none'
-        })
-      })
-
-      const dots = pathSvg.querySelectorAll<SVGCircleElement>('[data-sale-dot]')
-      gsap.fromTo(dots, {opacity: 0, scale: 0, transformOrigin: 'center'}, {
-        opacity: 1,
-        scale: 1,
-        duration: .08,
-        delay: .16,
-        stagger: .22,
-        ease: 'none',
-        scrollTrigger: {trigger: '.sale-map', start: 'top 76%', end: 'bottom 58%', scrub: .7}
-      })
-    })
   }, pageRoot.value)
   destroyMotion = () => {
-    window.removeEventListener('sale-flow:layout', refreshSaleFlow)
     document.removeEventListener('visibilitychange', updatePageVisibility)
     window.removeEventListener('resize', handleTypedResize)
     window.removeEventListener('load', handleTypedResize)

@@ -4,6 +4,8 @@ import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
 import { footerPages, footerPagePath, type FooterPage } from '~/data/footerPages'
 
 const props = defineProps<{ page: FooterPage }>()
+const contentRoot = ref<HTMLElement | null>(null)
+useHomeEditorialMotion(contentRoot)
 const sectionLabel = computed(() => props.page.section === 'operacao' ? 'Operação' : 'Ecossistema')
 const related = computed(() => footerPages.filter(item => item.section === props.page.section && item.slug !== props.page.slug))
 useSeoMeta({
@@ -37,44 +39,48 @@ useSeoMeta({
         </div>
       </section>
 
-      <section id="como-funciona" class="detail-story" aria-labelledby="story-title">
-        <div class="detail-wrap detail-story__grid">
-          <div class="detail-story__intro">
-            <p class="detail-section-name">Na prática <span class="detail-status">{{ page.status }}</span></p>
-            <h2 id="story-title">Uma rotina mais clara em cada etapa.</h2>
-            <p>{{ page.context }}</p>
+      <div ref="contentRoot" class="detail-editorial">
+        <section id="como-funciona" class="detail-story" aria-labelledby="story-title">
+          <div class="detail-wrap detail-story__grid">
+            <div class="detail-story__intro" data-editorial-reveal>
+              <h2 id="story-title">Uma rotina mais clara em cada etapa.</h2>
+              <p>{{ page.context }}</p>
+              <p class="detail-story__status">{{ page.status }}</p>
+            </div>
+            <ol class="detail-steps" data-editorial-stagger>
+              <li v-for="(step, index) in page.flow" :key="step">
+                <span>{{ String(index + 1).padStart(2, '0') }}</span>
+                <div><h3>{{ step }}</h3><p>{{ page.flowText[index] }}</p></div>
+              </li>
+            </ol>
           </div>
-          <ol class="detail-steps">
-            <li v-for="(step, index) in page.flow" :key="step">
-              <span>{{ String(index + 1).padStart(2, '0') }}</span>
-              <div><h3>{{ step }}</h3><p>{{ page.flowText[index] }}</p></div>
-            </li>
-          </ol>
-        </div>
-      </section>
+        </section>
 
-      <section class="detail-focus" aria-labelledby="focus-title">
-        <div class="detail-wrap detail-focus__grid">
-          <div>
-            <p class="detail-section-name">O que considerar</p>
-            <h2 id="focus-title">{{ page.detailTitle }}</h2>
-            <p class="detail-focus__copy">{{ page.detail }}</p>
+        <section class="detail-focus" aria-labelledby="focus-title">
+          <div class="detail-wrap detail-focus__grid">
+            <div data-editorial-reveal>
+              <h2 id="focus-title">{{ page.detailTitle }}</h2>
+              <p class="detail-focus__copy">{{ page.detail }}</p>
+            </div>
+            <div class="detail-focus__panel" data-editorial-reveal data-editorial-delay="0.06">
+              <ul role="list"><li v-for="point in page.points" :key="point"><Check :size="17" aria-hidden="true" /><span>{{ point }}</span></li></ul>
+              <p>{{ page.note }}</p>
+            </div>
           </div>
-          <div class="detail-focus__panel">
-            <ul><li v-for="point in page.points" :key="point"><Check :size="18" aria-hidden="true" /><span>{{ point }}</span></li></ul>
-            <p>{{ page.note }}</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="detail-next" aria-labelledby="next-title">
-        <div class="detail-wrap">
-          <div class="detail-next__heading"><div><p class="detail-section-name">Continue explorando</p><h2 id="next-title">{{ sectionLabel }}</h2></div><NuxtLink to="/e-commerce/recursos">Ver todos os recursos <ArrowRight :size="17" aria-hidden="true" /></NuxtLink></div>
-          <div class="detail-next__links">
-            <NuxtLink v-for="item in related" :key="item.slug" :to="footerPagePath(item)"><span>{{ item.label }}</span><ArrowRight :size="20" aria-hidden="true" /></NuxtLink>
+        <section class="detail-next" aria-labelledby="next-title">
+          <div class="detail-wrap">
+            <div class="detail-next__heading" data-editorial-reveal>
+              <h2 id="next-title">Outros temas em {{ sectionLabel }}</h2>
+              <NuxtLink to="/e-commerce/recursos">Ver todos os recursos <ArrowRight :size="17" aria-hidden="true" /></NuxtLink>
+            </div>
+            <div class="detail-next__links" data-editorial-stagger>
+              <NuxtLink v-for="item in related" :key="item.slug" :to="footerPagePath(item)"><span>{{ item.label }}</span><ArrowRight :size="18" aria-hidden="true" /></NuxtLink>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
     <SiteFooter />
   </div>
@@ -95,37 +101,46 @@ useSeoMeta({
 .detail-hero h1 { max-width: 1000px; color: var(--ink); font-size: clamp(3.5rem, 5.4vw, 6.2rem); font-weight: 700; line-height: 1.03; letter-spacing: -.05em; text-wrap: balance; }
 .detail-lead { max-width: 45rem; margin-top: clamp(2rem, 5vh, 3.5rem); padding-top: 1.5rem; border-top: 1px solid #cbdcd2; color: #496057; font-size: clamp(1rem, 1.18vw, 1.18rem); line-height: 1.7; }
 .detail-hero__actions { display: flex; margin-top: 2rem; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
-.detail-story, .detail-focus, .detail-next { padding-block: clamp(5rem, 9vw, 9rem); }
-.detail-story__grid, .detail-focus__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(3rem, 9vw, 9rem); }
-.detail-section-name { color: #217453; font-size: .82rem; font-weight: 500; }
-.detail-status { display: inline-block; margin-left: .8rem; padding-left: .8rem; border-left: 1px solid var(--detail-line); color: var(--muted); font-weight: 500; }
-.detail-story h2, .detail-focus h2, .detail-next h2 { margin-top: 1.1rem; font-size: clamp(2.6rem, 4vw, 4.3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
-.detail-story__intro > p:last-child, .detail-focus__copy { max-width: 570px; margin-top: 1.7rem; color: #49625a; font-size: 1rem; line-height: 1.8; }
-.detail-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--detail-line); }
-.detail-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 1.2rem; padding: 1.8rem 0; border-bottom: 1px solid var(--detail-line); }
-.detail-steps li > span { padding-top: .2rem; color: #338466; font-size: .88rem; font-weight: 500; }
-.detail-steps h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 600; }
-.detail-steps p { max-width: 470px; margin-top: .55rem; color: #536c63; line-height: 1.65; }
-.detail-focus { background: #e5eee9; }
-.detail-focus__grid { align-items: center; }
-.detail-focus__panel { padding: clamp(1.5rem, 3.3vw, 3rem); border-radius: 18px; background: white; box-shadow: 0 24px 50px -42px #164b34aa; }
-.detail-focus__panel ul { display: grid; gap: 1.3rem; margin: 0; padding: 0; list-style: none; }
-.detail-focus__panel li { display: flex; align-items: flex-start; gap: .85rem; font-size: 1.02rem; font-weight: 600; line-height: 1.5; }
-.detail-focus__panel li svg { flex: 0 0 auto; margin-top: .16rem; color: #16835a; }
-.detail-focus__panel > p { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--detail-line); color: #566f65; font-size: .9rem; line-height: 1.65; }
-.detail-next { background: #f9fbfa; }
+
+.detail-editorial {
+  --page-type-heading: clamp(2rem, 3.65vw, 3.35rem);
+  --page-type-body: 1.0625rem;
+  --page-type-sm: 0.875rem;
+}
+
+.detail-story, .detail-focus, .detail-next { padding-block: clamp(5rem, 9vw, 8.5rem); }
+.detail-story__grid, .detail-focus__grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.detail-story h2, .detail-focus h2, .detail-next h2 { color: var(--ink); font-size: var(--page-type-heading); font-weight: 600; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.detail-story__intro > p:nth-of-type(1), .detail-focus__copy { max-width: 46ch; margin-top: 1.35rem; color: var(--muted); font-size: var(--page-type-body); line-height: 1.62; }
+.detail-story__status { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: #067e51; font-size: var(--page-type-sm); font-weight: 600; }
+
+.detail-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.detail-steps li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+.detail-steps li > span { padding-top: .15rem; color: #067e51; font-size: var(--page-type-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.detail-steps h3 { color: var(--ink); font-size: var(--page-type-body); font-weight: 600; letter-spacing: -.015em; }
+.detail-steps p { max-width: 46ch; margin-top: .45rem; color: var(--muted); font-size: var(--page-type-body); line-height: 1.62; }
+
+.detail-focus { background: var(--warm-white); border-block: 1px solid var(--line); }
+.detail-focus__panel { padding-top: .25rem; }
+.detail-focus__panel ul { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.detail-focus__panel li { display: flex; align-items: flex-start; gap: .8rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: var(--page-type-body); font-weight: 500; line-height: 1.55; }
+.detail-focus__panel li svg { flex: 0 0 auto; margin-top: .22rem; color: #067e51; }
+.detail-focus__panel > p { margin-top: 1.5rem; color: var(--muted); font-size: var(--page-type-sm); line-height: 1.62; }
+
+.detail-next { background: var(--paper); }
 .detail-next__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
-.detail-next h2 { margin-top: .5rem; }
-.detail-next__heading > a { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; color: #176a4c; font-weight: 500; }
-.detail-next__heading > a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.detail-next__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.8rem; }
-.detail-next__links a { display: flex; min-height: 94px; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.5rem; border: 1px solid var(--detail-line); border-radius: 12px; background: white; font-size: 1.14rem; font-weight: 700; transition: border-color .2s, transform .2s; }
-.detail-next__links a:hover { border-color: #25845e; transform: translateY(-2px); }
-.detail-next__links svg { flex: 0 0 auto; color: #28815e; }
+.detail-next__heading > a { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; color: #067e51; font-size: var(--page-type-sm); font-weight: 600; text-decoration: none; transition: color .2s ease; }
+.detail-next__heading > a:hover { color: #066a46; text-decoration: underline; text-underline-offset: 4px; }
+.detail-next__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 4vw, 3.5rem); margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.detail-next__links a { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: var(--page-type-body); font-weight: 600; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
+.detail-next__links a:hover { color: #067e51; border-bottom-color: #067e51; }
+.detail-next__links svg { flex: 0 0 auto; color: #067e51; transition: transform .2s ease; }
+.detail-next__links a:hover svg { transform: translateX(3px); }
+
 @media (max-width: 900px) {
   .detail-hero__layout { grid-template-columns: minmax(130px, .22fr) minmax(0, 1fr); gap: 2.5rem; }
   .detail-hero h1 { font-size: clamp(3.2rem, 6vw, 5rem); }
-  .detail-story__grid, .detail-focus__grid { grid-template-columns: 1fr; gap: 3rem; }
+  .detail-story__grid, .detail-focus__grid { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 @media (max-width: 600px) {
   .detail-hero, .detail-hero__layout { min-height: 0; }
@@ -141,7 +156,7 @@ useSeoMeta({
   .detail-next__links { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .detail-next__links a { transition: none; }
-  .detail-next__links a:hover { transform: none; }
+  .detail-next__links a, .detail-next__links svg { transition: none; }
+  .detail-next__links a:hover svg { transform: none; }
 }
 </style>
