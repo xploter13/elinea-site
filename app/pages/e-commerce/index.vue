@@ -3,10 +3,10 @@ import heroUrl from '~/assets/images/elinea-hero-documental.webp'
 import SaleFlowSection from '~/components/home/SaleFlowSection.vue'
 import EcosystemSection from '~/components/home/EcosystemSection.vue'
 import OperationSection from '~/components/home/OperationSection.vue'
-import ProductShotSection from '~/components/home/ProductShotSection.vue'
 import SegmentsSection from '~/components/home/SegmentsSection.vue'
 import IntegrationsSection from '~/components/site/IntegrationsSection.vue'
 import PricingSection from '~/components/home/PricingSection.vue'
+import CommerceClosingFaqSection from '~/components/home/CommerceClosingFaqSection.vue'
 import type {BillingInterval, Plan} from '~/data/plans'
 import {MarketingButton} from '@elinea/ui/marketing'
 import {ArrowRight} from '@lucide/vue'
@@ -165,20 +165,6 @@ onMounted(async () => {
           scrollTrigger: {trigger: block, start: 'top 82%', once: true}
         })
       })
-      gsap.from('.control-card', {
-        y: 70,
-        opacity: 0,
-        scale: .97,
-        stagger: .2,
-        ease: 'none',
-        scrollTrigger: {trigger: '.control-stage', start: 'top 76%', end: 'bottom 58%', scrub: .65}
-      })
-      gsap.to('.control-stage__visual img', {
-        yPercent: -3,
-        scale: 1.06,
-        ease: 'none',
-        scrollTrigger: {trigger: '.control-stage', start: 'top bottom', end: 'bottom top', scrub: .8}
-      })
     })
   }, pageRoot.value)
   destroyMotion = () => {
@@ -227,13 +213,12 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </section>
+      <PricingSection :mode="mode" @update:mode="selectMode" :plans="plans" :loading="plansPending" :error="Boolean(plansError)" @retry="refreshPlans" @select="openCheckout"/>
       <SaleFlowSection/>
       <EcosystemSection/>
       <OperationSection/>
-      <ProductShotSection/>
       <SegmentsSection/>
       <IntegrationsSection/>
-      <PricingSection :mode="mode" @update:mode="selectMode" :plans="plans" :loading="plansPending" :error="Boolean(plansError)" @retry="refreshPlans" @select="openCheckout"/>
       <section class="chapter final-cta">
         <div class="site-container final-cta__inner reveal-copy">
           <p class="site-label">
@@ -250,6 +235,7 @@ onBeforeUnmount(() => {
             <a href="mailto:contato@elinea.com.br">Falar com especialista</a></div>
         </div>
       </section>
+      <CommerceClosingFaqSection/>
     </main>
     <SiteFooter/>
   </div>

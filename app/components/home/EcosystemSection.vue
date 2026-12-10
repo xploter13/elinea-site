@@ -193,7 +193,7 @@ function isConnected(id: string) {
           <MarketingTextButton
             class="ecom-ecosystem__cta"
             tone="light"
-            :href="variant === 'ecosystem' ? '/ecossistema' : '#produto'"
+            :href="variant === 'ecosystem' ? '/ecossistema' : '/e-commerce/plataforma'"
           >
             {{ variant === 'ecosystem' ? 'Entender como funciona' : 'Explorar a plataforma' }}
           </MarketingTextButton>
