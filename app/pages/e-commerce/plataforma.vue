@@ -22,31 +22,70 @@ let destroyMotion: (() => void) | undefined
 
 const capabilities = [
   {
+    number: '01',
     icon: Store,
     title: 'Loja virtual',
     text: 'Uma vitrine própria, responsiva e preparada para apresentar sua marca com clareza em qualquer tela.',
+    cue: 'Sua marca na frente',
   },
   {
+    number: '02',
     icon: Boxes,
     title: 'Catálogo e estoque',
     text: 'Produtos, categorias, variações e disponibilidade organizados para a venda não parar no operacional.',
+    cue: 'Tudo no lugar',
   },
   {
+    number: '03',
     icon: ShoppingBag,
     title: 'Pedidos e pagamentos',
     text: 'Acompanhe o pedido da entrada à conclusão e mantenha cada etapa acessível para quem cuida da operação.',
+    cue: 'Da venda ao pós-venda',
   },
   {
+    number: '04',
     icon: CircleUserRound,
     title: 'Clientes',
     text: 'Histórico e contexto comercial próximos da rotina para atender melhor e construir relacionamento.',
+    cue: 'Proximidade com contexto',
   },
   {
+    number: '05',
     icon: MessageCircle,
     title: 'WhatsApp e automações',
     text: 'Conecte conversas, eventos de pedidos e jornadas automáticas sem separar atendimento e venda.',
+    cue: 'Conversa que continua',
   },
 ]
+
+const capabilitiesStack = ref<HTMLElement | null>(null)
+const activeCapabilityIndex = ref(0)
+const capabilitiesProgress = ref(1 / capabilities.length)
+const activeCapabilityNumber = computed(() => capabilities[activeCapabilityIndex.value]?.number ?? '01')
+
+let destroyCapabilitiesScroll: (() => void) | undefined
+
+const scrollToCapability = (index: number) => {
+  const stack = capabilitiesStack.value
+  if (!stack) return
+  const cards = Array.from(stack.querySelectorAll<HTMLElement>('.platform-capabilities__card'))
+  if (!cards.length || index < 0 || index >= cards.length) return
+
+  const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+  const baseTop = 7.5 * rootFontSize
+  const stackGap = parseFloat(getComputedStyle(stack).rowGap) || 0
+  const stackPageTop = stack.getBoundingClientRect().top + window.scrollY
+
+  let offset = 0
+  for (let j = 0; j < index; j += 1) {
+    offset += (cards[j]?.offsetHeight ?? 0) + stackGap
+  }
+
+  const stickyTop = window.innerWidth >= 960 ? baseTop + index * 14 : baseTop
+  const targetY = Math.max(0, stackPageTop + offset - stickyTop + 4)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' })
+}
 
 const workflow = [
   {
@@ -150,6 +189,76 @@ useSeoMeta({
 })
 
 onMounted(async () => {
+  const stack = capabilitiesStack.value
+  if (stack) {
+    let rafId = 0
+
+    const updateCapabilitiesScroll = () => {
+      rafId = 0
+      const cards = Array.from(stack.querySelectorAll<HTMLElement>('.platform-capabilities__card'))
+      if (!cards.length) return
+
+      const isDesktop = window.innerWidth >= 960
+      const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+      const baseTop = 7.5 * rootFontSize
+
+      if (!isDesktop) {
+        const viewportMark = window.innerHeight * 0.42
+        let nextActive = 0
+        cards.forEach((card, index) => {
+          if (card.getBoundingClientRect().top <= viewportMark) {
+            nextActive = index
+          }
+        })
+        activeCapabilityIndex.value = nextActive
+        capabilitiesProgress.value = (nextActive + 1) / cards.length
+        return
+      }
+
+      let nextActive = 0
+      cards.forEach((card, index) => {
+        const stickyTop = baseTop + index * 14
+        if (card.getBoundingClientRect().top <= stickyTop + 160) {
+          nextActive = index
+        }
+      })
+      activeCapabilityIndex.value = nextActive
+
+      const stackRect = stack.getBoundingClientRect()
+      const lastCardHeight = cards[cards.length - 1]?.offsetHeight ?? 300
+      const stackOffset = (cards.length - 1) * 14
+      const runway = Math.max(1, stackRect.height - lastCardHeight - stackOffset)
+      const traveled = Math.min(Math.max(baseTop - stackRect.top, 0), runway)
+      const minProgress = 1 / cards.length
+      capabilitiesProgress.value = minProgress + (traveled / runway) * (1 - minProgress)
+    }
+
+    const scheduleCapabilitiesUpdate = () => {
+      if (rafId) return
+      rafId = window.requestAnimationFrame(updateCapabilitiesScroll)
+    }
+
+    window.addEventListener('scroll', scheduleCapabilitiesUpdate, { passive: true })
+    window.addEventListener('resize', scheduleCapabilitiesUpdate, { passive: true })
+
+    let resizeObserver: ResizeObserver | undefined
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(scheduleCapabilitiesUpdate)
+      resizeObserver.observe(stack)
+    }
+
+    updateCapabilitiesScroll()
+
+    destroyCapabilitiesScroll = () => {
+      window.removeEventListener('scroll', scheduleCapabilitiesUpdate)
+      window.removeEventListener('resize', scheduleCapabilitiesUpdate)
+      resizeObserver?.disconnect()
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
+  }
+
   const [{default: gsap}] = await Promise.all([import('gsap')])
   if (!pageRoot.value) return
   const mm = gsap.matchMedia()
@@ -171,7 +280,10 @@ onMounted(async () => {
   }
 })
 
-onBeforeUnmount(() => destroyMotion?.())
+onBeforeUnmount(() => {
+  destroyCapabilitiesScroll?.()
+  destroyMotion?.()
+})
 </script>
 
 <template>
@@ -317,26 +429,74 @@ onBeforeUnmount(() => destroyMotion?.())
 
         <section id="recursos" class="platform-section platform-capabilities" aria-labelledby="platform-capabilities-title">
           <div class="site-container platform-container platform-capabilities__layout">
-            <div class="platform-capabilities__intro" data-editorial-reveal>
-              <h2 id="platform-capabilities-title" class="platform-heading">
-                Uma plataforma. Muitos movimentos.
-              </h2>
-              <p class="platform-body">
-                Comece com o que o seu negócio precisa agora e mantenha uma base preparada para o próximo passo.
-              </p>
+            <div class="platform-capabilities__intro">
+              <div class="platform-capabilities__intro-inner" data-editorial-reveal>
+                <h2 id="platform-capabilities-title" class="platform-heading">
+                  Uma plataforma. Muitos movimentos.
+                </h2>
+                <p class="platform-body">
+                  Comece com o que o seu negócio precisa agora e mantenha uma base preparada para o próximo passo.
+                </p>
+
+                <div class="platform-capabilities__tracker">
+                  <div class="platform-capabilities__progress-head">
+                    <span class="platform-capabilities__counter">
+                      {{ activeCapabilityNumber }} / 0{{ capabilities.length }}
+                    </span>
+                    <div class="platform-capabilities__rail" aria-hidden="true">
+                      <span
+                        class="platform-capabilities__rail-fill"
+                        :style="{ transform: `scaleX(${capabilitiesProgress})` }"
+                      />
+                    </div>
+                  </div>
+
+                  <ol class="platform-capabilities__nav" role="list" aria-label="Recursos da plataforma">
+                    <li v-for="(item, index) in capabilities" :key="item.title">
+                      <button
+                        type="button"
+                        class="platform-capabilities__nav-btn"
+                        :class="{
+                          'is-active': activeCapabilityIndex === index,
+                          'is-passed': index < activeCapabilityIndex,
+                        }"
+                        :aria-current="activeCapabilityIndex === index ? 'step' : undefined"
+                        @click="scrollToCapability(index)"
+                      >
+                        <span class="platform-capabilities__nav-num">{{ item.number }}</span>
+                        <span class="platform-capabilities__nav-label">{{ item.title }}</span>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </div>
             </div>
 
-            <ul class="platform-capabilities__list" role="list" data-editorial-stagger>
-              <li v-for="item in capabilities" :key="item.title" class="platform-capabilities__item">
-                <div class="platform-capabilities__head">
+            <div ref="capabilitiesStack" class="platform-capabilities__stack">
+              <article
+                v-for="(item, index) in capabilities"
+                :key="item.title"
+                class="platform-capabilities__card"
+                :class="{
+                  'is-active': activeCapabilityIndex === index,
+                  'is-stacked': index < activeCapabilityIndex,
+                }"
+                :style="{
+                  '--cap-index': index,
+                  '--stack-depth': Math.max(0, activeCapabilityIndex - index),
+                }"
+              >
+                <div class="platform-capabilities__card-top">
                   <span class="platform-capabilities__icon" aria-hidden="true">
                     <component :is="item.icon" :size="20" :stroke-width="1.8" />
                   </span>
-                  <h3>{{ item.title }}</h3>
+                  <span class="platform-capabilities__num">{{ item.number }}</span>
                 </div>
-                <p>{{ item.text }}</p>
-              </li>
-            </ul>
+                <h3>{{ item.title }}</h3>
+                <p class="platform-capabilities__desc">{{ item.text }}</p>
+                <p class="platform-capabilities__cue">{{ item.cue }}</p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -898,7 +1058,6 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .platform-capabilities {
   background: var(--warm-white);
-  border-top: 1px solid var(--line);
 }
 
 .platform-capabilities__layout {
@@ -911,45 +1070,186 @@ onBeforeUnmount(() => destroyMotion?.())
   margin-top: 1.25rem;
 }
 
-.platform-capabilities__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
+.platform-capabilities__tracker {
+  display: none;
 }
 
-.platform-capabilities__item {
-  padding-block: clamp(1.35rem, 2.4vw, 1.85rem);
-  border-bottom: 1px solid var(--line);
-}
-
-.platform-capabilities__head {
+.platform-capabilities__progress-head {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
+}
+
+.platform-capabilities__counter {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.platform-capabilities__rail {
+  flex: 1;
+  max-width: 11rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(15, 31, 26, 0.1);
+  overflow: hidden;
+}
+
+.platform-capabilities__rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #067e51;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.platform-capabilities__nav {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-capabilities__nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.45rem 0;
+  border: 0;
+  background: transparent;
+  color: rgba(15, 31, 26, 0.46);
+  font: inherit;
+  font-size: var(--page-type-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.platform-capabilities__nav-btn:hover {
+  color: var(--ink);
+}
+
+.platform-capabilities__nav-btn:focus-visible {
+  outline: 2px solid #067e51;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.platform-capabilities__nav-btn.is-passed {
+  color: rgba(15, 31, 26, 0.66);
+}
+
+.platform-capabilities__nav-btn.is-active {
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateX(4px);
+}
+
+.platform-capabilities__nav-num {
+  color: rgba(15, 31, 26, 0.34);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.22s ease;
+}
+
+.platform-capabilities__nav-btn.is-passed .platform-capabilities__nav-num {
+  color: rgba(6, 126, 81, 0.58);
+}
+
+.platform-capabilities__nav-btn.is-active .platform-capabilities__nav-num {
+  color: #067e51;
+}
+
+.platform-capabilities__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.platform-capabilities__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3.4vw, 2.75rem);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 44px -32px rgba(10, 21, 18, 0.2), 0 0 0 1px rgba(15, 31, 26, 0.045);
+  transform-origin: center top;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.platform-capabilities__card.is-active {
+  box-shadow: 0 28px 56px -32px rgba(10, 21, 18, 0.25), 0 0 0 1px rgba(6, 126, 81, 0.08);
+}
+
+.platform-capabilities__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .platform-capabilities__icon {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: #edf5f1;
   color: #067e51;
   flex: 0 0 auto;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
 
-.platform-capabilities__item h3 {
-  color: var(--ink);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+.platform-capabilities__card.is-active .platform-capabilities__icon {
+  background: #067e51;
+  color: #ffffff;
 }
 
-.platform-capabilities__item p {
-  margin-top: 0.5rem;
-  padding-left: 2rem;
-  max-width: 50ch;
-  color: var(--muted);
+.platform-capabilities__num {
+  color: rgba(15, 31, 26, 0.3);
   font-size: var(--page-type-sm);
-  line-height: 1.6;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.28s ease;
+}
+
+.platform-capabilities__card.is-active .platform-capabilities__num {
+  color: #067e51;
+}
+
+.platform-capabilities__card h3 {
+  margin-top: 1.75rem;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.25vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.platform-capabilities__desc {
+  margin-top: 0.75rem;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: var(--page-type-body);
+  line-height: 1.62;
+}
+
+.platform-capabilities__cue {
+  margin-top: auto;
+  padding-top: 1.65rem;
+  color: #067e51;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .platform-scale {
@@ -1060,13 +1360,36 @@ onBeforeUnmount(() => destroyMotion?.())
   }
 
   .platform-capabilities__layout {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     gap: clamp(3rem, 6vw, 6.5rem);
   }
 
   .platform-capabilities__intro {
     position: sticky;
     top: 7.5rem;
+  }
+
+  .platform-capabilities__tracker {
+    display: block;
+    margin-top: 2.25rem;
+  }
+
+  .platform-capabilities__stack {
+    gap: 2.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .platform-capabilities__card {
+    position: sticky;
+    top: calc(7.5rem + var(--cap-index, 0) * 14px);
+    z-index: calc(var(--cap-index, 0) + 1);
+    min-height: clamp(275px, 34svh, 330px);
+  }
+
+  .platform-capabilities__card.is-stacked {
+    background: #f1f5f3;
+    transform: scale(calc(1 - var(--stack-depth, 0) * 0.018));
+    box-shadow: 0 14px 28px -24px rgba(10, 21, 18, 0.16), 0 0 0 1px rgba(15, 31, 26, 0.04);
   }
 
   .platform-scale__layout {
@@ -1141,8 +1464,18 @@ onBeforeUnmount(() => destroyMotion?.())
   .platform-workflow__num,
   .platform-workflow__icon,
   .platform-workflow__card p,
-  .platform-workflow__outcome {
+  .platform-workflow__outcome,
+  .platform-capabilities__nav-btn,
+  .platform-capabilities__nav-num,
+  .platform-capabilities__card,
+  .platform-capabilities__icon,
+  .platform-capabilities__num {
     transition: none;
+  }
+
+  .platform-capabilities__nav-btn.is-active,
+  .platform-capabilities__card.is-stacked {
+    transform: none;
   }
 }
 
