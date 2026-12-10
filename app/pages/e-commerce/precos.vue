@@ -2,7 +2,7 @@
 import PricingSection from '~/components/home/PricingSection.vue'
 import {type BillingInterval, type Plan} from '~/data/plans'
 import {MarketingButton} from '@elinea/ui/marketing'
-import {ArrowRight, Check, Minus} from '@lucide/vue'
+import {ArrowRight, Check, Minus, Plus} from '@lucide/vue'
 
 const pageRoot = ref<HTMLElement | null>(null)
 const {data: plans, pending: plansPending, error: plansError, refresh: refreshPlans} = usePublicPlans()
@@ -30,38 +30,52 @@ const comparisonRows = [
 
 const faqs = [
   {
+    id: 'modalidades',
     question: 'Qual é a diferença entre Com autonomia e Com especialista?',
     answer: 'Na modalidade Com autonomia, você configura sua loja por conta própria, sem taxa de implantação nos planos Catálogo e E-commerce. Na modalidade Com especialista, nossa equipe oferece configuração inicial, orientação e treinamento mediante pagamento único.',
   },
   {
+    id: 'especialista-obrigatorio',
     question: 'Preciso contratar um especialista para começar?',
     answer: 'Não. Você pode contratar os planos Catálogo e E-commerce diretamente pelo site e configurar sua loja com autonomia.',
   },
   {
+    id: 'mensalidade-especialista',
     question: 'O acompanhamento de um especialista altera minha mensalidade?',
     answer: 'Não. O serviço de implantação possui pagamento único e não altera o valor da mensalidade do plano.',
   },
   {
+    id: 'limite-produtos',
     question: 'Existe limite de produtos?',
     answer: 'Sim. O plano Catálogo permite até 500 produtos ativos, enquanto o E-commerce permite até 2.000 produtos ativos. No plano Personalizado, o limite é definido conforme a necessidade do negócio.',
   },
   {
+    id: 'mudanca-plano',
     question: 'Posso mudar de plano posteriormente?',
     answer: 'Sim. Você pode solicitar a evolução do seu plano conforme seu negócio cresce, de acordo com as condições disponíveis.',
   },
   {
+    id: 'escopo-especialista',
     question: 'O que está incluído no serviço com especialista?',
     answer: 'O serviço pode incluir configuração inicial, orientações técnicas e treinamento, conforme o plano contratado. O escopo será informado antes da contratação. Funcionalidades personalizadas, integrações específicas e desenvolvimentos adicionais podem exigir orçamento separado.',
   },
   {
+    id: 'catalogo-pagamento',
     question: 'O plano Catálogo permite comprar e pagar dentro do site?',
     answer: 'Não. O Catálogo apresenta os produtos online e inclui um botão de contato pelo WhatsApp. Para concluir a compra dentro do site, com carrinho, checkout e pagamento online, escolha o plano E-commerce.',
   },
   {
+    id: 'plano-personalizado',
     question: 'Como funciona o plano Personalizado?',
     answer: 'Cada projeto é analisado individualmente. Ele pode incluir os recursos do E-commerce, layout exclusivo, integrações, regras próprias, funcionalidades e automações sob demanda. O orçamento pode envolver implantação, desenvolvimento e mensalidade, conforme o escopo aprovado.',
   },
 ]
+
+const openFaqId = ref<string | null>(faqs[0]?.id ?? null)
+
+function toggleFaq(id: string) {
+  openFaqId.value = openFaqId.value === id ? null : id
+}
 
 const hasFeature = (row: typeof comparisonRows[number], plan: Plan) => plan.comparison_features?.includes(row.feature) ?? false
 const openCheckout = (plan: Plan, interval: BillingInterval) => navigateTo({ path: '/e-commerce/contratar-loja', query: { plano: plan.slug, periodo: interval } })
@@ -214,17 +228,51 @@ onBeforeUnmount(() => destroyMotion?.())
         </div>
       </section>
 
-      <section class="chapter pricing-faq">
-        <div class="site-container pricing-faq__layout">
-          <div class="pricing-faq__intro" data-pricing-reveal><p class="site-label">Antes de começar</p>
-            <h2 class="site-title">Perguntas<br>frequentes.</h2>
-            <p class="site-copy">Informações essenciais sobre valores, contratação e evolução dos planos.</p></div>
-          <div class="pricing-faq__list">
-            <details v-for="(item, index) in faqs" :key="item.question">
-              <summary><span>0{{ index + 1 }}</span><strong>{{ item.question }}</strong><i aria-hidden="true"></i>
-              </summary>
-              <p>{{ item.answer }}</p>
-            </details>
+      <section id="duvidas" class="pricing-faq" aria-labelledby="pricing-faq-titulo">
+        <div class="site-container pricing-faq__container">
+          <div class="pricing-faq__layout">
+            <div class="pricing-faq__intro">
+              <div data-pricing-reveal>
+                <p class="site-label">Antes de começar</p>
+                <h2 id="pricing-faq-titulo" class="pricing-faq__title">Perguntas frequentes.</h2>
+                <p class="pricing-faq__copy">Informações essenciais sobre valores, contratação e evolução dos planos.</p>
+              </div>
+            </div>
+
+            <div class="pricing-faq__list">
+              <article
+                v-for="item in faqs"
+                :key="item.id"
+                class="pricing-faq__item"
+                :class="{ 'is-open': openFaqId === item.id }"
+              >
+                <h3 class="pricing-faq__heading">
+                  <button
+                    :id="`pricing-faq-btn-${item.id}`"
+                    type="button"
+                    class="pricing-faq__trigger"
+                    :aria-expanded="openFaqId === item.id"
+                    :aria-controls="`pricing-faq-panel-${item.id}`"
+                    @click="toggleFaq(item.id)"
+                  >
+                    <span>{{ item.question }}</span>
+                    <span class="pricing-faq__icon" aria-hidden="true">
+                      <Plus :size="18" :stroke-width="2" />
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  :id="`pricing-faq-panel-${item.id}`"
+                  class="pricing-faq__panel"
+                  role="region"
+                  :aria-labelledby="`pricing-faq-btn-${item.id}`"
+                >
+                  <div class="pricing-faq__panel-inner">
+                    <p>{{ item.answer }}</p>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -263,7 +311,7 @@ onBeforeUnmount(() => destroyMotion?.())
   --page-type-heading: clamp(2rem, 3.65vw, 3.35rem);
   --page-type-body: 1.0625rem;
   --page-type-sm: 0.875rem;
-  overflow: clip;
+  overflow-x: clip;
 }
 
 .pricing-hero {
@@ -277,6 +325,7 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .pricing-hero__container,
 .pricing-comparison__container,
+.pricing-faq__container,
 .pricing-final__container {
   max-width: 1280px;
 }
@@ -552,90 +601,124 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 .pricing-faq {
-  background: #f3f7f4;
-  overflow: visible;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background: var(--warm-white);
 }
 
 .pricing-faq__layout {
   display: grid;
-  grid-template-columns: .75fr 1.25fr;
-  gap: clamp(4rem, 9vw, 9rem);
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
   align-items: start;
 }
 
-.pricing-faq__intro {
-  position: sticky;
-  top: 9rem;
+.pricing-faq__title {
+  max-width: 14ch;
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-size: var(--page-type-heading);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.pricing-faq__copy {
+  max-width: 40ch;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: var(--page-type-body);
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .pricing-faq__list {
-  border-top: 1px solid var(--line);
-}
-
-.pricing-faq details {
-  border-bottom: 1px solid var(--line);
-}
-
-.pricing-faq summary {
   display: grid;
-  min-height: 116px;
-  padding: 1.5rem 0;
-  grid-template-columns: 3rem 1fr 24px;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+
+.pricing-faq__item {
+  border-radius: 14px;
+  background: rgba(15, 31, 26, 0.032);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pricing-faq__item:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.pricing-faq__item.is-open {
+  background: #ffffff;
+  box-shadow: 0 12px 28px -22px rgba(10, 21, 18, 0.28);
+}
+
+.pricing-faq__heading {
+  margin: 0;
+}
+
+.pricing-faq__trigger {
+  display: flex;
   align-items: center;
-  cursor: pointer;
-  list-style: none;
-}
-
-.pricing-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.pricing-faq summary span {
-  color: #99a7a1;
-  font-size: .67rem;
-  font-weight: 500;
-}
-
-.pricing-faq summary strong {
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.35rem 1.5rem;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font: inherit;
+  font-size: var(--page-type-body);
   font-weight: 600;
-  letter-spacing: -.01em;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
 }
 
-.pricing-faq summary i {
-  position: relative;
-  width: 20px;
-  height: 20px;
+.pricing-faq__trigger:focus-visible {
+  outline: 2px solid #067e51;
+  outline-offset: 2px;
 }
 
-.pricing-faq summary i::before, .pricing-faq summary i::after {
-  position: absolute;
-  top: 9px;
-  left: 2px;
-  width: 16px;
-  height: 1px;
-  background: var(--green);
-  content: '';
-  transition: transform .25s;
+.pricing-faq__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: rgba(6, 126, 81, 0.09);
+  color: #067e51;
+  flex: none;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
 }
 
-.pricing-faq summary i::after {
-  transform: rotate(90deg);
+.pricing-faq__item.is-open .pricing-faq__icon {
+  background: #067e51;
+  color: #ffffff;
+  transform: rotate(45deg);
 }
 
-.pricing-faq details[open] summary i::after {
-  transform: rotate(0);
+.pricing-faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
 }
 
-.pricing-faq details > p {
-  max-width: 44rem;
-  padding: 0 3rem 2rem 4rem;
+.pricing-faq__item.is-open .pricing-faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.pricing-faq__panel-inner {
+  overflow: hidden;
+}
+
+.pricing-faq__panel-inner p {
+  padding: 0 1.5rem 1.45rem;
   color: var(--muted);
-  font-size: var(--description-size);
-  line-height: 1.72;
+  font-size: var(--page-type-sm);
+  line-height: 1.65;
+  max-width: 62ch;
 }
 
 .pricing-final {
@@ -691,6 +774,16 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 @media (min-width: 960px) {
+  .pricing-faq__layout {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .pricing-faq__intro {
+    position: sticky;
+    top: 7.5rem;
+  }
+
   .pricing-final__layout {
     grid-template-columns: minmax(0, 1.2fr) auto;
     gap: 2rem clamp(3rem, 6vw, 6rem);
@@ -715,11 +808,6 @@ onBeforeUnmount(() => destroyMotion?.())
     grid-template-columns: 1fr;
     gap: .8rem;
   }
-
-  .pricing-faq__layout {
-    grid-template-columns: .8fr 1.2fr;
-    gap: 4rem;
-  }
 }
 
 @media (max-width: 900px) {
@@ -727,20 +815,9 @@ onBeforeUnmount(() => destroyMotion?.())
     background: linear-gradient(180deg, #05462f 0%, #07945e 46%, #055c3c 100%);
   }
 
-  .pricing-faq__layout {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
   .pricing-value__layout {
     grid-template-columns: 1fr;
     gap: clamp(3.5rem, 8vw, 5rem);
-  }
-
-  .pricing-faq__intro {
-    position: static;
-    max-width: 720px;
-    margin-bottom: 3rem;
   }
 }
 
@@ -771,19 +848,12 @@ onBeforeUnmount(() => destroyMotion?.())
   .pricing-value__breakdown article {
     padding: 1.65rem 0;
   }
-
-  .pricing-faq summary {
-    min-height: 100px;
-    grid-template-columns: 2rem 1fr 20px;
-    gap: .65rem;
-  }
-
-  .pricing-faq details > p {
-    padding: 0 0 1.7rem 2.65rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pricing-faq__item,
+  .pricing-faq__icon,
+  .pricing-faq__panel,
   .pricing-final__link {
     transition: none;
   }

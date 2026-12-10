@@ -179,6 +179,24 @@ const storefrontPillars = [
 const activePillarId = ref<string>(storefrontPillars[0]!.id)
 const activePillar = computed(() => storefrontPillars.find(p => p.id === activePillarId.value) ?? storefrontPillars[0]!)
 
+const scalePillars = [
+  {
+    number: '01',
+    title: 'Planos para diferentes momentos',
+    text: 'Comece enxuto e amplie recursos no ritmo real das suas vendas, sem precisar migrar de plataforma.',
+  },
+  {
+    number: '02',
+    title: 'Processos conectados',
+    text: 'Catálogo, loja, pagamentos e atendimento continuam falando a mesma língua conforme a operação ganha volume.',
+  },
+  {
+    number: '03',
+    title: 'Suporte próximo',
+    text: 'Acompanhamento humano e direto para tirar dúvidas e manter a rotina andando sem travar no técnico.',
+  },
+]
+
 useSeoMeta({
   title: 'Plataforma | Elínea E-commerce',
   description: 'Conheça a plataforma Elínea para criar sua loja virtual e centralizar catálogo, pedidos, clientes, pagamentos e WhatsApp.',
@@ -508,36 +526,32 @@ onBeforeUnmount(() => {
         </section>
 
         <section class="platform-section platform-scale" aria-labelledby="platform-scale-title">
-          <div class="site-container platform-container platform-scale__layout">
-            <figure class="platform-scale__image" data-editorial-reveal>
-              <img :src="merchantUrl" alt="Comerciante conferindo pedidos em um tablet entre as embalagens da loja" loading="lazy" width="2400" height="1602">
-            </figure>
+          <div class="site-container platform-container">
+            <div class="platform-scale__lead">
+              <figure class="platform-scale__image" data-editorial-reveal>
+                <img :src="merchantUrl" alt="Comerciante conferindo pedidos em um tablet entre as embalagens da loja" loading="lazy" width="2400" height="1602">
+              </figure>
 
-            <div class="platform-scale__copy" data-editorial-reveal data-editorial-delay="0.06">
-              <h2 id="platform-scale-title" class="platform-heading">
-                Comece simples. Evolua com continuidade.
-              </h2>
-              <p class="platform-body">
-                Da primeira organização do catálogo a uma operação com loja, pagamentos, automações e atendimento, a Elínea cresce junto com a sua rotina.
-              </p>
-              <ul class="platform-scale__list" role="list">
-                <li>
-                  <Check :size="17" aria-hidden="true" />
-                  <span>Planos para diferentes momentos</span>
-                </li>
-                <li>
-                  <Check :size="17" aria-hidden="true" />
-                  <span>Processos conectados</span>
-                </li>
-                <li>
-                  <Check :size="17" aria-hidden="true" />
-                  <span>Suporte próximo</span>
-                </li>
-              </ul>
-              <MarketingTextButton class="platform-link" href="/e-commerce/precos#planos">
-                Conhecer os planos
-              </MarketingTextButton>
+              <div class="platform-scale__copy" data-editorial-reveal data-editorial-delay="0.06">
+                <h2 id="platform-scale-title" class="platform-heading platform-heading--light">
+                  Comece simples. Evolua com continuidade.
+                </h2>
+                <p class="platform-body platform-body--light">
+                  Da primeira organização do catálogo a uma operação com loja, pagamentos, automações e atendimento, a Elínea cresce junto com a sua rotina.
+                </p>
+                <MarketingTextButton class="platform-link" tone="light" href="/e-commerce/precos#planos">
+                  Conhecer os planos
+                </MarketingTextButton>
+              </div>
             </div>
+
+            <ol class="platform-scale__pillars" role="list" data-editorial-stagger>
+              <li v-for="pillar in scalePillars" :key="pillar.title" class="platform-scale__card">
+                <span class="platform-scale__num">{{ pillar.number }}</span>
+                <h3>{{ pillar.title }}</h3>
+                <p>{{ pillar.text }}</p>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -1260,21 +1274,22 @@ onBeforeUnmount(() => {
 }
 
 .platform-scale {
-  background: var(--paper);
-  border-top: 1px solid var(--line);
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.platform-scale__layout {
+.platform-scale__lead {
   display: grid;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
 }
 
 .platform-scale__image {
   margin: 0;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 22px;
   aspect-ratio: 4 / 3;
+  box-shadow: 0 28px 60px -34px rgba(0, 0, 0, 0.65);
 }
 
 .platform-scale__image img {
@@ -1288,27 +1303,49 @@ onBeforeUnmount(() => {
   margin-top: 1.25rem;
 }
 
-.platform-scale__list {
-  margin: 1.75rem 0 0;
+.platform-scale__pillars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: clamp(2.25rem, 4.5vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
-.platform-scale__list li {
+.platform-scale__card {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-block: 0.9rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  font-size: var(--page-type-sm);
-  font-weight: 500;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.038);
+  transition: background-color 0.24s ease;
 }
 
-.platform-scale__list svg {
-  color: #067e51;
-  flex: 0 0 auto;
+.platform-scale__card:hover {
+  background: rgba(255, 255, 255, 0.064);
+}
+
+.platform-scale__num {
+  color: var(--green-bright);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.platform-scale__card h3 {
+  margin-top: 0.9rem;
+  color: var(--paper);
+  font-size: var(--page-type-body);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.platform-scale__card p {
+  margin-top: 0.55rem;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: var(--page-type-sm);
+  line-height: 1.6;
 }
 
 .platform-final {
@@ -1399,9 +1436,13 @@ onBeforeUnmount(() => {
     box-shadow: 0 14px 28px -24px rgba(10, 21, 18, 0.16), 0 0 0 1px rgba(15, 31, 26, 0.04);
   }
 
-  .platform-scale__layout {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  .platform-scale__lead {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .platform-scale__pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .platform-final__layout {
@@ -1476,7 +1517,8 @@ onBeforeUnmount(() => {
   .platform-capabilities__nav-num,
   .platform-capabilities__card,
   .platform-capabilities__icon,
-  .platform-capabilities__num {
+  .platform-capabilities__num,
+  .platform-scale__card {
     transition: none;
   }
 
