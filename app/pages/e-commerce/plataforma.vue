@@ -49,21 +49,38 @@ const capabilities = [
 ]
 
 const workflow = [
-  { number: '01', icon: ShoppingBag, label: 'A venda entra', text: 'O pedido chega com os dados necessários para a operação começar.' },
+  {
+    number: '01',
+    icon: ShoppingBag,
+    label: 'A venda entra',
+    text: 'O pedido chega com os dados necessários para a operação começar.',
+    outcome: 'Pedido registrado',
+  },
   {
     number: '02',
     icon: PackageCheck,
     label: 'A rotina responde',
     text: 'Pagamento, estoque e status avançam em uma sequência organizada.',
+    outcome: 'Estoque e pagamento em dia',
   },
   {
     number: '03',
     icon: MessageCircle,
     label: 'O cliente acompanha',
     text: 'A comunicação mantém cada pessoa informada ao longo da jornada.',
+    outcome: 'Notificação enviada',
   },
-  { number: '04', icon: BarChart3, label: 'Você decide melhor', text: 'A operação reunida cria contexto para o próximo movimento.' },
+  {
+    number: '04',
+    icon: BarChart3,
+    label: 'Você decide melhor',
+    text: 'A operação reunida cria contexto para o próximo movimento.',
+    outcome: 'Leitura no painel',
+  },
 ]
+
+const activeWorkflowIndex = ref(0)
+const workflowProgress = computed(() => (activeWorkflowIndex.value + 1) / workflow.length)
 
 const storefrontPillars = [
   {
@@ -262,15 +279,37 @@ onBeforeUnmount(() => destroyMotion?.())
               </p>
             </header>
 
+            <div class="platform-workflow__rail" aria-hidden="true" data-editorial-reveal>
+              <span
+                class="platform-workflow__rail-fill"
+                :style="{ transform: `scaleX(${workflowProgress})` }"
+              />
+            </div>
+
             <ol class="platform-workflow__track" role="list" data-editorial-stagger>
-              <li v-for="item in workflow" :key="item.label" class="platform-workflow__step">
-                <span class="platform-workflow__rule" aria-hidden="true" data-editorial-rule />
-                <div class="platform-workflow__meta">
-                  <span class="platform-workflow__num">{{ item.number }}</span>
-                  <component :is="item.icon" :size="20" :stroke-width="1.8" aria-hidden="true" />
-                </div>
-                <h3>{{ item.label }}</h3>
-                <p>{{ item.text }}</p>
+              <li v-for="(item, index) in workflow" :key="item.label" class="platform-workflow__step">
+                <button
+                  type="button"
+                  class="platform-workflow__card"
+                  :class="{
+                    'is-active': activeWorkflowIndex === index,
+                    'is-passed': index < activeWorkflowIndex,
+                  }"
+                  :aria-pressed="activeWorkflowIndex === index"
+                  @mouseenter="activeWorkflowIndex = index"
+                  @focus="activeWorkflowIndex = index"
+                  @click="activeWorkflowIndex = index"
+                >
+                  <div class="platform-workflow__meta">
+                    <span class="platform-workflow__num">{{ item.number }}</span>
+                    <span class="platform-workflow__icon" aria-hidden="true">
+                      <component :is="item.icon" :size="19" :stroke-width="1.8" />
+                    </span>
+                  </div>
+                  <h3>{{ item.label }}</h3>
+                  <p>{{ item.text }}</p>
+                  <span class="platform-workflow__outcome">{{ item.outcome }}</span>
+                </button>
               </li>
             </ol>
           </div>
@@ -715,11 +754,30 @@ onBeforeUnmount(() => destroyMotion?.())
   color: rgba(255, 255, 255, 0.78);
 }
 
+.platform-workflow__rail {
+  width: 100%;
+  height: 2px;
+  margin-top: clamp(2.75rem, 5vw, 4.25rem);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.platform-workflow__rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--green-bright);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 .platform-workflow__track {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 3.5vw, 2.75rem);
-  margin: clamp(3rem, 5.5vw, 4.75rem) 0 0;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -728,29 +786,83 @@ onBeforeUnmount(() => destroyMotion?.())
   min-width: 0;
 }
 
-.platform-workflow__rule {
-  display: block;
+.platform-workflow__card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 1px;
-  margin-bottom: 1.35rem;
-  background: rgba(255, 255, 255, 0.16);
+  height: 100%;
+  padding: 1.65rem 1.6rem;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.032);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.24s ease;
+}
+
+.platform-workflow__card:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.platform-workflow__card.is-passed {
+  background: rgba(92, 221, 164, 0.065);
+}
+
+.platform-workflow__card.is-active {
+  background: #0d3a2c;
+}
+
+.platform-workflow__card:focus-visible {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 2px;
 }
 
 .platform-workflow__meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--green-bright);
+  gap: 1rem;
 }
 
 .platform-workflow__num {
+  color: rgba(255, 255, 255, 0.38);
   font-size: var(--page-type-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  transition: color 0.24s ease;
 }
 
-.platform-workflow__step h3 {
-  margin-top: 1.1rem;
+.platform-workflow__card.is-passed .platform-workflow__num,
+.platform-workflow__card.is-active .platform-workflow__num {
+  color: var(--green-bright);
+}
+
+.platform-workflow__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.65);
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.platform-workflow__card.is-passed .platform-workflow__icon {
+  background: rgba(92, 221, 164, 0.12);
+  color: var(--green-bright);
+}
+
+.platform-workflow__card.is-active .platform-workflow__icon {
+  background: #067e51;
+  color: #ffffff;
+}
+
+.platform-workflow__card h3 {
+  margin-top: 1.35rem;
   color: var(--paper);
   font-size: var(--page-type-body);
   font-weight: 600;
@@ -758,11 +870,30 @@ onBeforeUnmount(() => destroyMotion?.())
   letter-spacing: -0.015em;
 }
 
-.platform-workflow__step p {
-  margin-top: 0.55rem;
-  color: rgba(255, 255, 255, 0.68);
+.platform-workflow__card p {
+  margin-top: 0.5rem;
+  color: rgba(255, 255, 255, 0.66);
   font-size: var(--page-type-sm);
-  line-height: 1.6;
+  line-height: 1.58;
+  transition: color 0.24s ease;
+}
+
+.platform-workflow__card.is-active p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.platform-workflow__outcome {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: color 0.24s ease;
+}
+
+.platform-workflow__card.is-passed .platform-workflow__outcome,
+.platform-workflow__card.is-active .platform-workflow__outcome {
+  color: var(--green-bright);
 }
 
 .platform-capabilities {
@@ -1004,7 +1135,13 @@ onBeforeUnmount(() => destroyMotion?.())
   .platform-final__link,
   .platform-duality__tab,
   .duality-swap-enter-active,
-  .duality-swap-leave-active {
+  .duality-swap-leave-active,
+  .platform-workflow__rail-fill,
+  .platform-workflow__card,
+  .platform-workflow__num,
+  .platform-workflow__icon,
+  .platform-workflow__card p,
+  .platform-workflow__outcome {
     transition: none;
   }
 }
