@@ -66,10 +66,64 @@ const workflow = [
 ]
 
 const storefrontPillars = [
-  { label: 'Vitrine', text: 'Responsiva e com a identidade da sua marca, em qualquer tela.' },
-  { label: 'Catálogo e estoque', text: 'Produtos, variações e disponibilidade organizados no mesmo lugar.' },
-  { label: 'Pedidos', text: 'Cada venda acompanhada da entrada à conclusão.' },
+  {
+    id: 'vitrine',
+    label: 'Vitrine',
+    frontTitle: 'Identidade própria em qualquer tela.',
+    frontCopy: 'Seu cliente navega por uma loja limpa, rápida e alinhada à marca no celular ou no computador.',
+    frontPoints: [
+      'Visual com a cara da sua empresa',
+      'Navegação direta por categorias e busca',
+      'Experiência fluida no celular e no desktop',
+    ],
+    backTitle: 'Base leve e simples de manter.',
+    backCopy: 'Organize banners, páginas e estrutura comercial sem depender de ajustes técnicos a cada campanha.',
+    backPoints: [
+      'Domínio próprio e URLs organizadas',
+      'Estrutura preparada para SEO e performance',
+      'Atualizações rápidas diretamente pelo painel',
+    ],
+  },
+  {
+    id: 'catalogo',
+    label: 'Catálogo e estoque',
+    frontTitle: 'Disponibilidade real antes do clique.',
+    frontCopy: 'Fotos, opções, preços e informações aparecem com clareza para evitar dúvidas na hora da compra.',
+    frontPoints: [
+      'Variações de tamanho, cor e modelo sem ruído',
+      'Preços e condições exibidos com transparência',
+      'Produtos disponíveis refletidos em tempo real',
+    ],
+    backTitle: 'Catálogo e saldo em sincronia.',
+    backCopy: 'Cada venda ou ajuste mantém o estoque coerente sem planilhas paralelas ou retrabalho manual.',
+    backPoints: [
+      'Controle centralizado por produto e variação',
+      'Atualização automática conforme os pedidos entram',
+      'Organização pronta para crescer com o mix',
+    ],
+  },
+  {
+    id: 'pedidos',
+    label: 'Pedidos',
+    frontTitle: 'Compra simples, do carrinho à entrega.',
+    frontCopy: 'O cliente conclui o pagamento sem etapas confusas e acompanha o andamento da encomenda com clareza.',
+    frontPoints: [
+      'Checkout objetivo e sem distrações',
+      'Confirmação clara do pedido e do pagamento',
+      'Acompanhamento transparente até a entrega',
+    ],
+    backTitle: 'Operação organizada de ponta a ponta.',
+    backCopy: 'Pagamento, separação, envio e histórico permanecem conectados em uma única rotina de gestão.',
+    backPoints: [
+      'Status centralizados da entrada à expedição',
+      'Integração direta com meios de pagamento',
+      'Histórico vinculado ao cliente para pós-venda',
+    ],
+  },
 ]
+
+const activePillarId = ref<string>(storefrontPillars[0]!.id)
+const activePillar = computed(() => storefrontPillars.find(p => p.id === activePillarId.value) ?? storefrontPillars[0]!)
 
 useSeoMeta({
   title: 'Plataforma | Elínea E-commerce',
@@ -150,13 +204,50 @@ onBeforeUnmount(() => destroyMotion?.())
               </div>
             </header>
 
-            <ul class="platform-pillars" role="list" data-editorial-stagger>
-              <li v-for="pillar in storefrontPillars" :key="pillar.label" class="platform-pillar">
-                <span class="platform-rule" aria-hidden="true" data-editorial-rule />
-                <h3>{{ pillar.label }}</h3>
-                <p>{{ pillar.text }}</p>
-              </li>
-            </ul>
+            <div class="platform-duality" data-editorial-reveal data-editorial-delay="0.08">
+              <div class="platform-duality__tabs" role="tablist" aria-label="Pilares da loja">
+                <button
+                  v-for="pillar in storefrontPillars"
+                  :key="pillar.id"
+                  type="button"
+                  role="tab"
+                  class="platform-duality__tab"
+                  :class="{ 'is-active': activePillarId === pillar.id }"
+                  :aria-selected="activePillarId === pillar.id"
+                  @click="activePillarId = pillar.id"
+                >
+                  {{ pillar.label }}
+                </button>
+              </div>
+
+              <Transition name="duality-swap" mode="out-in">
+                <div :key="activePillar.id" class="platform-duality__stage" aria-live="polite">
+                  <article class="platform-duality__panel platform-duality__panel--front">
+                    <p class="platform-duality__tag">Na frente</p>
+                    <h3>{{ activePillar.frontTitle }}</h3>
+                    <p>{{ activePillar.frontCopy }}</p>
+                    <ul class="platform-duality__points" role="list">
+                      <li v-for="point in activePillar.frontPoints" :key="point">
+                        <Check :size="16" aria-hidden="true" />
+                        <span>{{ point }}</span>
+                      </li>
+                    </ul>
+                  </article>
+
+                  <article class="platform-duality__panel platform-duality__panel--back">
+                    <p class="platform-duality__tag platform-duality__tag--dark">Por trás</p>
+                    <h3>{{ activePillar.backTitle }}</h3>
+                    <p>{{ activePillar.backCopy }}</p>
+                    <ul class="platform-duality__points platform-duality__points--dark" role="list">
+                      <li v-for="point in activePillar.backPoints" :key="point">
+                        <Check :size="16" aria-hidden="true" />
+                        <span>{{ point }}</span>
+                      </li>
+                    </ul>
+                  </article>
+                </div>
+              </Transition>
+            </div>
           </div>
         </section>
 
@@ -461,45 +552,162 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 .platform-storefront {
-  background: var(--paper);
-  border-top: 1px solid var(--line);
+  background: var(--warm-white);
 }
 
-.platform-pillars {
+.platform-duality {
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.platform-duality__tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border-radius: 12px;
+  background: rgba(15, 31, 26, 0.05);
+}
+
+.platform-duality__tab {
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.platform-duality__tab:hover {
+  color: var(--ink);
+}
+
+.platform-duality__tab.is-active {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 4px 12px -6px rgba(10, 21, 18, 0.22);
+}
+
+.platform-duality__tab:focus-visible {
+  outline: 2px solid #067e51;
+  outline-offset: 2px;
+}
+
+.platform-duality__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 3rem);
-  margin: clamp(3rem, 5.5vw, 4.75rem) 0 0;
-  padding: 0;
+  margin-top: 1.5rem;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px -36px rgba(10, 21, 18, 0.26);
+}
+
+.platform-duality__panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2rem, 4.2vw, 3.5rem);
+}
+
+.platform-duality__panel--front {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.platform-duality__panel--back {
+  background: var(--ink);
+  color: #f4f7f5;
+}
+
+.platform-duality__tag {
+  color: #067e51;
+  font-size: var(--page-type-sm);
+  font-weight: 600;
+}
+
+.platform-duality__tag--dark {
+  color: var(--green-bright);
+}
+
+.platform-duality__panel h3 {
+  margin-top: 1.1rem;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.platform-duality__panel--front h3 {
+  color: var(--ink);
+}
+
+.platform-duality__panel--back h3 {
+  color: #ffffff;
+}
+
+.platform-duality__panel > p:not(.platform-duality__tag) {
+  max-width: 42ch;
+  margin-top: 0.8rem;
+  font-size: var(--page-type-body);
+  line-height: 1.6;
+}
+
+.platform-duality__panel--front > p:not(.platform-duality__tag) {
+  color: var(--muted);
+}
+
+.platform-duality__panel--back > p:not(.platform-duality__tag) {
+  color: rgba(244, 247, 245, 0.74);
+}
+
+.platform-duality__points {
+  display: grid;
+  gap: 0.85rem;
+  margin: auto 0 0;
+  padding: 2rem 0 0;
   list-style: none;
 }
 
-.platform-pillar {
-  min-width: 0;
-}
-
-.platform-rule {
-  display: block;
-  width: 100%;
-  height: 1px;
-  margin-bottom: 1.35rem;
-  background: var(--line);
-}
-
-.platform-pillar h3 {
+.platform-duality__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
   color: var(--ink);
-  font-size: var(--page-type-body);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+  font-size: var(--page-type-sm);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
-.platform-pillar p {
-  margin-top: 0.55rem;
-  max-width: 34ch;
-  color: var(--muted);
-  font-size: var(--page-type-sm);
-  line-height: 1.6;
+.platform-duality__points li svg {
+  flex: none;
+  margin-top: 0.16rem;
+  color: #067e51;
+}
+
+.platform-duality__points--dark li {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.platform-duality__points--dark li svg {
+  color: var(--green-bright);
+}
+
+.duality-swap-enter-active,
+.duality-swap-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.duality-swap-enter-from {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.duality-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-5px);
 }
 
 .platform-workflow {
@@ -712,8 +920,8 @@ onBeforeUnmount(() => destroyMotion?.())
     gap: 2rem clamp(3rem, 6vw, 6rem);
   }
 
-  .platform-pillars {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .platform-duality__stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .platform-workflow__track {
@@ -793,7 +1001,10 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .platform-final__link {
+  .platform-final__link,
+  .platform-duality__tab,
+  .duality-swap-enter-active,
+  .duality-swap-leave-active {
     transition: none;
   }
 }
