@@ -38,12 +38,12 @@ const pillars = [
         </div>
       </div>
 
-      <figure class="ecosystem-overview__stage" data-editorial-parallax>
+      <figure class="ecosystem-overview__stage" data-editorial-reveal>
         <img
           :src="ecosystemArchitecturePhoto"
-          alt="Corredor arquitetônico corporativo com salas modulares envidraçadas conectadas por uma circulação central"
+          alt="Pessoas reunidas ao redor de uma mesa de madeira conectando quatro peças verdes de quebra-cabeça"
           width="1600"
-          height="900"
+          height="1066"
           loading="lazy"
           decoding="async"
         >
@@ -91,15 +91,15 @@ const pillars = [
   margin: clamp(2.5rem, 4.5vw, 4rem) 0 0;
   overflow: hidden;
   background: var(--ink);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
 }
 
 .ecosystem-overview__stage img {
+  display: block;
   width: 100%;
-  height: 112%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 48%;
-  will-change: transform;
+  object-position: center 72%;
 }
 
 .ecosystem-overview__pillars {
@@ -149,7 +149,7 @@ const pillars = [
 
 @media (min-width: 768px) {
   .ecosystem-overview__stage {
-    aspect-ratio: 21 / 10;
+    aspect-ratio: 16 / 9;
   }
 
   .ecosystem-overview__pillars {
