@@ -1,84 +1,152 @@
 <script setup lang="ts">
-import logoWhiteUrl from '~/assets/images/logo-elinea-white.svg'
-import { BarChart3, CreditCard, MessageCircle, Radio, Share2 } from '@lucide/vue'
+import { ArrowRight, BarChart3, CreditCard, MessageCircle, Radio, Share2 } from '@lucide/vue'
+
+interface IntegrationItem {
+  id: string
+  icon: Component
+  name: string
+  category: string
+  summary: string
+  detail: string
+  status: string
+  available: boolean
+  flow: [string, string, string]
+}
 
 const sectionRoot = ref<HTMLElement | null>(null)
 useHomeEditorialMotion(sectionRoot)
 
-const integrations = [
+const integrations: IntegrationItem[] = [
   {
+    id: 'gateways',
     icon: Radio,
     name: 'Gateways',
-    summary: 'Conexão com meios de pagamento integrados ao checkout e aos pedidos.',
+    category: 'Checkout e pagamentos',
+    summary: 'Meios de pagamento integrados ao checkout e aos pedidos.',
+    detail: 'Receba via Pix, cartão e provedores homologados dentro do mesmo fluxo operacional, sem conciliação manual entre sistemas.',
     status: 'Disponível',
     available: true,
+    flow: ['Checkout da loja', 'Confirmação do pagamento', 'Pedido liberado'],
   },
   {
+    id: 'google-analytics',
     icon: BarChart3,
     name: 'Google Analytics',
-    summary: 'Acompanhamento de visitas, eventos e comportamento na loja virtual.',
+    category: 'Medição e dados',
+    summary: 'Visitas, eventos e comportamento de compra na loja.',
+    detail: 'Acompanhe a jornada de navegação e a conversão de cada etapa para orientar investimento em aquisição e ajustes de vitrine.',
     status: 'Disponível',
     available: true,
+    flow: ['Visita na vitrine', 'Eventos de compra', 'Leitura de conversão'],
   },
   {
+    id: 'meta',
     icon: Share2,
     name: 'Meta',
-    summary: 'Integração de catálogo e eventos para campanhas e medição de resultados.',
+    category: 'Catálogo e campanhas',
+    summary: 'Catálogo e eventos conectados para aquisição.',
+    detail: 'Mantenha produtos e sinais de conversão alinhados às campanhas para reduzir desperdício de mídia e medir o retorno real.',
     status: 'Disponível',
     available: true,
+    flow: ['Catálogo sincronizado', 'Eventos de campanha', 'Retorno mensurado'],
   },
   {
+    id: 'whatsapp',
     icon: MessageCircle,
     name: 'WhatsApp',
-    summary: 'Notificações e rotinas de atendimento conectadas ao histórico comercial.',
+    category: 'Atendimento e relacionamento',
+    summary: 'Notificações e rotinas conectadas ao histórico comercial.',
+    detail: 'Leve atualizações de pedidos e conversas comerciais para o canal que o cliente já usa, preservando contexto para toda a equipe.',
     status: 'Em breve',
     available: false,
+    flow: ['Evento do pedido', 'Mensagem no canal', 'Histórico unificado'],
   },
   {
+    id: 'fiserv',
     icon: CreditCard,
     name: 'Fiserv',
-    summary: 'Alternativa adicional de processamento financeiro para a operação.',
+    category: 'Processamento financeiro',
+    summary: 'Alternativa adicional de processamento para a operação.',
+    detail: 'Amplie as opções de captura e liquidação financeira conforme o volume e a estrutura contratual do negócio evoluem.',
     status: 'Em breve',
     available: false,
+    flow: ['Transação capturada', 'Validação financeira', 'Repasse organizado'],
   },
 ]
+
+const activeId = ref<string>(integrations[0]!.id)
+const activeIntegration = computed(() => integrations.find(item => item.id === activeId.value) ?? integrations[0]!)
 </script>
 
 <template>
   <section id="integracoes" ref="sectionRoot" class="ecom-integrations" aria-labelledby="integracoes-titulo">
     <div class="site-container ecom-integrations__container">
-      <div class="ecom-integrations__layout">
-        <div class="ecom-integrations__intro" data-editorial-reveal>
-          <h2 id="integracoes-titulo" class="ecom-integrations__title">
-            Feito para vender. Construído para evoluir.
-          </h2>
-          <p class="ecom-integrations__copy">
-            Uma base preparada para conectar canais, pagamentos e dados sem fragmentar a operação.
-          </p>
+      <header class="ecom-integrations__header">
+        <h2 id="integracoes-titulo" class="ecom-integrations__title" data-editorial-reveal>
+          Feito para vender. Construído para evoluir.
+        </h2>
+        <p class="ecom-integrations__copy" data-editorial-reveal data-editorial-delay="0.06">
+          Uma base preparada para conectar canais, pagamentos e dados sem fragmentar a operação. Selecione uma integração para ver como ela entra no fluxo da loja.
+        </p>
+      </header>
 
-          <div class="ecom-integrations__core">
-            <img :src="logoWhiteUrl" alt="Elínea" width="994" height="272">
-            <p>Núcleo preparado para expandir integrações conforme a maturidade da loja.</p>
-          </div>
-        </div>
+      <div class="ecom-integrations__deck" data-editorial-reveal data-editorial-delay="0.08">
+        <div
+          class="ecom-integrations__stage"
+          :class="{ 'is-upcoming': !activeIntegration.available }"
+          aria-live="polite"
+        >
+          <Transition name="stage-swap" mode="out-in">
+            <div :key="activeIntegration.id" class="ecom-integrations__stage-body">
+              <div class="ecom-integrations__stage-top">
+                <span class="ecom-integrations__stage-icon" aria-hidden="true">
+                  <component :is="activeIntegration.icon" :size="22" :stroke-width="1.8" />
+                </span>
+                <span class="ecom-integrations__stage-category">{{ activeIntegration.category }}</span>
+                <span class="ecom-integrations__stage-status" :class="{ 'is-live': activeIntegration.available }">
+                  {{ activeIntegration.status }}
+                </span>
+              </div>
 
-        <ul class="ecom-integrations__list" role="list" data-editorial-stagger aria-label="Mapa de integrações e seus estados">
-          <li
-            v-for="item in integrations"
-            :key="item.name"
-            class="ecom-integrations__row"
-            :class="{ 'is-available': item.available }"
-          >
-            <div class="ecom-integrations__identity">
-              <span class="ecom-integrations__icon" aria-hidden="true">
-                <component :is="item.icon" :size="20" :stroke-width="1.8" />
-              </span>
-              <div class="ecom-integrations__text">
-                <h3>{{ item.name }}</h3>
-                <p>{{ item.summary }}</p>
+              <h3 class="ecom-integrations__stage-title">{{ activeIntegration.name }}</h3>
+              <p class="ecom-integrations__stage-detail">{{ activeIntegration.detail }}</p>
+
+              <div class="ecom-integrations__flow" aria-label="Fluxo da integração na operação">
+                <ol class="ecom-integrations__flow-steps" role="list">
+                  <li v-for="(step, idx) in activeIntegration.flow" :key="step" class="ecom-integrations__flow-step">
+                    <span class="ecom-integrations__flow-num">0{{ idx + 1 }}</span>
+                    <span class="ecom-integrations__flow-label">{{ step }}</span>
+                    <ArrowRight v-if="idx < activeIntegration.flow.length - 1" :size="15" class="ecom-integrations__flow-arrow" aria-hidden="true" />
+                  </li>
+                </ol>
               </div>
             </div>
-            <span class="ecom-integrations__status">{{ item.status }}</span>
+          </Transition>
+        </div>
+
+        <ul class="ecom-integrations__selector" role="list" aria-label="Mapa de integrações e seus estados">
+          <li v-for="item in integrations" :key="item.id">
+            <button
+              type="button"
+              class="ecom-integrations__option"
+              :class="{
+                'is-active': activeId === item.id,
+                'is-available': item.available,
+              }"
+              :aria-pressed="activeId === item.id"
+              @mouseenter="activeId = item.id"
+              @focus="activeId = item.id"
+              @click="activeId = item.id"
+            >
+              <span class="ecom-integrations__option-icon" aria-hidden="true">
+                <component :is="item.icon" :size="19" :stroke-width="1.8" />
+              </span>
+              <span class="ecom-integrations__option-text">
+                <strong>{{ item.name }}</strong>
+                <small>{{ item.summary }}</small>
+              </span>
+              <span class="ecom-integrations__option-status">{{ item.status }}</span>
+            </button>
           </li>
         </ul>
       </div>
@@ -91,23 +159,22 @@ const integrations = [
   --int-heading: clamp(2rem, 3.65vw, 3.35rem);
   --int-body: 1.0625rem;
   --int-sm: 0.875rem;
-  padding-block: clamp(4.75rem, 8.5vw, 7.75rem);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
   background: var(--warm-white);
-  border-top: 1px solid var(--line);
 }
 
 .ecom-integrations__container {
   max-width: 1280px;
 }
 
-.ecom-integrations__layout {
+.ecom-integrations__header {
   display: grid;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
+  gap: 1.25rem 3.5rem;
+  align-items: end;
 }
 
 .ecom-integrations__title {
-  max-width: 14ch;
+  max-width: 15ch;
   color: var(--ink);
   font-size: var(--int-heading);
   font-weight: 700;
@@ -117,117 +184,294 @@ const integrations = [
 }
 
 .ecom-integrations__copy {
-  max-width: 42ch;
-  margin-top: 1.25rem;
+  max-width: 44ch;
   color: var(--muted);
   font-size: var(--int-body);
   line-height: 1.62;
   text-wrap: pretty;
 }
 
-.ecom-integrations__core {
+.ecom-integrations__deck {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2.75rem, 5vw, 4.25rem);
+  align-items: stretch;
+}
+
+.ecom-integrations__stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  border-radius: 20px;
+  background: var(--ink);
+  color: #f4f7f5;
+  min-height: 25rem;
+}
+
+.ecom-integrations__stage-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ecom-integrations__stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ecom-integrations__stage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 11px;
+  background: #067e51;
+  color: #ffffff;
+  transition: background-color 0.25s ease;
+}
+
+.ecom-integrations__stage.is-upcoming .ecom-integrations__stage-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ecom-integrations__stage-category {
+  color: rgba(244, 247, 245, 0.64);
+  font-size: var(--int-sm);
+  font-weight: 500;
+}
+
+.ecom-integrations__stage-status {
+  margin-left: auto;
+  color: rgba(244, 247, 245, 0.62);
+  font-size: var(--int-sm);
+  font-weight: 500;
+}
+
+.ecom-integrations__stage-status.is-live {
+  color: var(--green-bright);
+  font-weight: 600;
+}
+
+.ecom-integrations__stage-title {
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.ecom-integrations__stage-detail {
+  max-width: 44ch;
+  margin-top: 1rem;
+  color: rgba(244, 247, 245, 0.76);
+  font-size: var(--int-body);
+  line-height: 1.62;
+}
+
+.ecom-integrations__flow {
+  margin-top: auto;
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.ecom-integrations__flow-steps {
   display: grid;
   gap: 0.85rem;
-  max-width: 24rem;
-  margin-top: 2rem;
-  padding: 1.35rem 1.5rem;
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  list-style: none;
 }
 
-.ecom-integrations__core img {
-  width: 104px;
-  height: auto;
+.ecom-integrations__flow-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
-.ecom-integrations__core p {
+.ecom-integrations__flow-num {
+  color: var(--green-bright);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.ecom-integrations__stage.is-upcoming .ecom-integrations__flow-num {
+  color: rgba(244, 247, 245, 0.56);
+}
+
+.ecom-integrations__flow-label {
+  color: rgba(255, 255, 255, 0.9);
   font-size: var(--int-sm);
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.ecom-integrations__list {
+.ecom-integrations__flow-arrow {
+  display: none;
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.34);
+  flex: none;
+}
+
+.ecom-integrations__selector {
+  display: grid;
+  gap: 0.65rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
-.ecom-integrations__row {
+.ecom-integrations__option {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem 1.5rem;
-  align-items: baseline;
-  padding-block: clamp(1.3rem, 2.2vw, 1.7rem);
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  gap: 0.85rem 1rem;
+  align-items: center;
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(15, 31, 26, 0.03);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.ecom-integrations__identity {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  min-width: 0;
+.ecom-integrations__option:hover {
+  background: rgba(255, 255, 255, 0.85);
 }
 
-.ecom-integrations__icon {
+.ecom-integrations__option.is-active {
+  background: #ffffff;
+  box-shadow: 0 12px 28px -22px rgba(10, 21, 18, 0.32);
+}
+
+.ecom-integrations__option:focus-visible {
+  outline: 2px solid #067e51;
+  outline-offset: 2px;
+}
+
+.ecom-integrations__option-icon {
   display: inline-flex;
-  margin-top: 0.15rem;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 9px;
+  background: rgba(15, 31, 26, 0.05);
   color: var(--muted);
-  flex: 0 0 auto;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
-.ecom-integrations__row.is-available .ecom-integrations__icon {
+.ecom-integrations__option.is-available .ecom-integrations__option-icon {
   color: #067e51;
+  background: rgba(6, 126, 81, 0.09);
 }
 
-.ecom-integrations__text {
+.ecom-integrations__option.is-active .ecom-integrations__option-icon {
+  background: #067e51;
+  color: #ffffff;
+}
+
+.ecom-integrations__option-text {
+  display: grid;
+  gap: 0.2rem;
   min-width: 0;
 }
 
-.ecom-integrations__text h3 {
+.ecom-integrations__option-text strong {
   color: var(--ink);
   font-size: var(--int-body);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -0.015em;
 }
 
-.ecom-integrations__text p {
-  margin-top: 0.35rem;
-  max-width: 44ch;
+.ecom-integrations__option-text small {
   color: var(--muted);
   font-size: var(--int-sm);
-  line-height: 1.55;
+  line-height: 1.4;
 }
 
-.ecom-integrations__status {
-  padding-left: 2.15rem;
+.ecom-integrations__option-status {
   color: var(--muted);
-  font-size: var(--int-sm);
+  font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.ecom-integrations__row.is-available .ecom-integrations__status {
+.ecom-integrations__option.is-available .ecom-integrations__option-status {
   color: #067e51;
   font-weight: 600;
 }
 
-@media (min-width: 640px) {
-  .ecom-integrations__row {
-    grid-template-columns: minmax(0, 1fr) auto;
+.stage-swap-enter-active,
+.stage-swap-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.stage-swap-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.stage-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (min-width: 680px) {
+  .ecom-integrations__flow-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: center;
   }
 
-  .ecom-integrations__status {
-    padding-left: 0;
-    text-align: right;
+  .ecom-integrations__flow-arrow {
+    display: inline-block;
   }
 }
 
 @media (min-width: 960px) {
-  .ecom-integrations__layout {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(3rem, 6vw, 6.5rem);
+  .ecom-integrations__header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2rem clamp(3rem, 6vw, 6rem);
+  }
+
+  .ecom-integrations__deck {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .ecom-integrations__option {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.5rem 0.85rem;
+  }
+
+  .ecom-integrations__option-status {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecom-integrations__stage-icon,
+  .ecom-integrations__option,
+  .ecom-integrations__option-icon,
+  .stage-swap-enter-active,
+  .stage-swap-leave-active {
+    transition: none;
   }
 }
 </style>
