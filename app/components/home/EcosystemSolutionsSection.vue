@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import shopPhoto from '~/assets/images/elinea-inst-solucao-home.webp'
+import shopPhoto from '~/assets/images/elinea-hero-documental.webp'
 import { MarketingTextButton } from '@elinea/ui/marketing'
 
 const highlights = [
