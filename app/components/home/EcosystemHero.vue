@@ -20,7 +20,7 @@ import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
     <div class="ecosystem-hero__media">
       <img
         :src="heroPhoto"
-        alt="Duas pessoas analisando decisões de negócio com um notebook em um escritório contemporâneo iluminado por luz natural"
+        alt="Empreendedora segurando um notebook em um escritório contemporâneo iluminado por luz natural"
         width="1600"
         height="1200"
         fetchpriority="high"
@@ -83,7 +83,7 @@ import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 46%;
+  object-position: 14% 15%;
 }
 
 @media (min-width: 768px) {
