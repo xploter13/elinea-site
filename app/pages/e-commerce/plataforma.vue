@@ -63,8 +63,6 @@ const activeCapabilityIndex = ref(0)
 const capabilitiesProgress = ref(1 / capabilities.length)
 const activeCapabilityNumber = computed(() => capabilities[activeCapabilityIndex.value]?.number ?? '01')
 
-let destroyCapabilitiesScroll: (() => void) | undefined
-
 const scrollToCapability = (index: number) => {
   const stack = capabilitiesStack.value
   if (!stack) return
@@ -188,77 +186,87 @@ useSeoMeta({
   ogDescription: 'Sua operação digital conectada do catálogo ao relacionamento com o cliente.',
 })
 
-onMounted(async () => {
-  const stack = capabilitiesStack.value
-  if (stack) {
-    let rafId = 0
+const attachCapabilitiesScroll = (stack: HTMLElement) => {
+  let rafId = 0
 
-    const updateCapabilitiesScroll = () => {
-      rafId = 0
-      const cards = Array.from(stack.querySelectorAll<HTMLElement>('.platform-capabilities__card'))
-      if (!cards.length) return
+  const updateCapabilitiesScroll = () => {
+    rafId = 0
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>('.platform-capabilities__card'))
+    if (!cards.length) return
 
-      const isDesktop = window.innerWidth >= 960
-      const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-      const baseTop = 7.5 * rootFontSize
+    const isDesktop = window.innerWidth >= 960
+    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+    const baseTop = 7.5 * rootFontSize
 
-      if (!isDesktop) {
-        const viewportMark = window.innerHeight * 0.42
-        let nextActive = 0
-        cards.forEach((card, index) => {
-          if (card.getBoundingClientRect().top <= viewportMark) {
-            nextActive = index
-          }
-        })
-        activeCapabilityIndex.value = nextActive
-        capabilitiesProgress.value = (nextActive + 1) / cards.length
-        return
-      }
-
+    if (!isDesktop) {
+      const viewportMark = window.innerHeight * 0.42
       let nextActive = 0
       cards.forEach((card, index) => {
-        const stickyTop = baseTop + index * 14
-        if (card.getBoundingClientRect().top <= stickyTop + 160) {
+        if (card.getBoundingClientRect().top <= viewportMark) {
           nextActive = index
         }
       })
       activeCapabilityIndex.value = nextActive
-
-      const stackRect = stack.getBoundingClientRect()
-      const lastCardHeight = cards[cards.length - 1]?.offsetHeight ?? 300
-      const stackOffset = (cards.length - 1) * 14
-      const runway = Math.max(1, stackRect.height - lastCardHeight - stackOffset)
-      const traveled = Math.min(Math.max(baseTop - stackRect.top, 0), runway)
-      const minProgress = 1 / cards.length
-      capabilitiesProgress.value = minProgress + (traveled / runway) * (1 - minProgress)
+      capabilitiesProgress.value = (nextActive + 1) / cards.length
+      return
     }
 
-    const scheduleCapabilitiesUpdate = () => {
-      if (rafId) return
-      rafId = window.requestAnimationFrame(updateCapabilitiesScroll)
-    }
-
-    window.addEventListener('scroll', scheduleCapabilitiesUpdate, { passive: true })
-    window.addEventListener('resize', scheduleCapabilitiesUpdate, { passive: true })
-
-    let resizeObserver: ResizeObserver | undefined
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(scheduleCapabilitiesUpdate)
-      resizeObserver.observe(stack)
-    }
-
-    updateCapabilitiesScroll()
-
-    destroyCapabilitiesScroll = () => {
-      window.removeEventListener('scroll', scheduleCapabilitiesUpdate)
-      window.removeEventListener('resize', scheduleCapabilitiesUpdate)
-      resizeObserver?.disconnect()
-      if (rafId) {
-        window.cancelAnimationFrame(rafId)
+    let nextActive = 0
+    cards.forEach((card, index) => {
+      const stickyTop = baseTop + index * 14
+      const activationOffset = Math.min(220, Math.max(150, card.offsetHeight * 0.55))
+      if (card.getBoundingClientRect().top <= stickyTop + activationOffset) {
+        nextActive = index
       }
-    }
+    })
+    activeCapabilityIndex.value = nextActive
+
+    const stackRect = stack.getBoundingClientRect()
+    const lastCardHeight = cards[cards.length - 1]?.offsetHeight ?? 300
+    const stackOffset = (cards.length - 1) * 14
+    const runway = Math.max(1, stackRect.height - lastCardHeight - stackOffset)
+    const traveled = Math.min(Math.max(baseTop - stackRect.top, 0), runway)
+    const minProgress = 1 / cards.length
+    capabilitiesProgress.value = minProgress + (traveled / runway) * (1 - minProgress)
   }
 
+  const scheduleCapabilitiesUpdate = () => {
+    if (rafId) return
+    rafId = window.requestAnimationFrame(updateCapabilitiesScroll)
+  }
+
+  window.addEventListener('scroll', scheduleCapabilitiesUpdate, { passive: true, capture: true })
+  window.addEventListener('resize', scheduleCapabilitiesUpdate, { passive: true })
+
+  let resizeObserver: ResizeObserver | undefined
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(scheduleCapabilitiesUpdate)
+    resizeObserver.observe(stack)
+  }
+
+  updateCapabilitiesScroll()
+
+  return () => {
+    window.removeEventListener('scroll', scheduleCapabilitiesUpdate, { capture: true })
+    window.removeEventListener('resize', scheduleCapabilitiesUpdate)
+    resizeObserver?.disconnect()
+    if (rafId) {
+      window.cancelAnimationFrame(rafId)
+    }
+  }
+}
+
+watch(
+  capabilitiesStack,
+  (stack, _, onCleanup) => {
+    if (!import.meta.client || !stack) return
+    const stop = attachCapabilitiesScroll(stack)
+    onCleanup(stop)
+  },
+  { immediate: true, flush: 'post' },
+)
+
+onMounted(async () => {
   const [{default: gsap}] = await Promise.all([import('gsap')])
   if (!pageRoot.value) return
   const mm = gsap.matchMedia()
@@ -281,7 +289,6 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
-  destroyCapabilitiesScroll?.()
   destroyMotion?.()
 })
 </script>
