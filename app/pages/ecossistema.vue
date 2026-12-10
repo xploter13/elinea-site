@@ -138,12 +138,12 @@ const principles = [
 
       <section class="editorial-section eco-growth" aria-labelledby="cresca-por-etapas">
         <div class="site-container editorial-container eco-growth__layout">
-          <figure class="eco-growth__media" data-editorial-parallax>
+          <figure class="eco-growth__media" data-editorial-reveal>
             <img
               :src="ecosystemArchitecturePhoto"
-              alt="Corredor corporativo com divisórias modulares em vidro e aço preto em sequência organizada"
-              width="1440"
-              height="1080"
+              alt="Blocos de madeira empilhados em degraus com uma seta de crescimento sobre uma mesa de escritório"
+              width="608"
+              height="606"
               loading="lazy"
               decoding="async"
             >
@@ -424,15 +424,15 @@ const principles = [
   margin: 0;
   overflow: hidden;
   background: var(--ink);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1;
 }
 
 .eco-growth__media img {
+  display: block;
   width: 100%;
-  height: 112%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 50%;
-  will-change: transform;
+  object-position: center;
 }
 
 .eco-growth__copy .editorial-heading {
@@ -518,10 +518,6 @@ const principles = [
 
   .eco-growth__layout {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  }
-
-  .eco-growth__media {
-    aspect-ratio: 4 / 3;
   }
 
   .eco-closing__layout {
