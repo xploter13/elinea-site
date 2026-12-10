@@ -6,6 +6,7 @@ import OperationSection from '~/components/home/OperationSection.vue'
 import SegmentsSection from '~/components/home/SegmentsSection.vue'
 import IntegrationsSection from '~/components/site/IntegrationsSection.vue'
 import PricingSection from '~/components/home/PricingSection.vue'
+import CommerceCtaSection from '~/components/home/CommerceCtaSection.vue'
 import CommerceClosingFaqSection from '~/components/home/CommerceClosingFaqSection.vue'
 import type {BillingInterval, Plan} from '~/data/plans'
 import {MarketingButton} from '@elinea/ui/marketing'
@@ -227,22 +228,7 @@ onBeforeUnmount(() => {
       <OperationSection/>
       <SegmentsSection/>
       <IntegrationsSection/>
-      <section class="chapter final-cta">
-        <div class="site-container final-cta__inner reveal-copy">
-          <p class="site-label">
-            Pronto para o próximo movimento?
-          </p>
-          <h2 class="site-title">Seu negócio<br>pode vender<br>melhor.</h2>
-          <p>Comece com uma estrutura simples hoje e evolua sem trocar de plataforma amanhã.</p>
-          <div>
-            <MarketingButton variant="primary" href="/e-commerce/contratar-loja">Contratar loja
-              <template #icon>
-                <ArrowRight :size="18"/>
-              </template>
-            </MarketingButton>
-            <a href="mailto:contato@elinea.com.br">Falar com especialista</a></div>
-        </div>
-      </section>
+      <CommerceCtaSection/>
       <CommerceClosingFaqSection/>
     </main>
     <SiteFooter/>
