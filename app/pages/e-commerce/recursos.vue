@@ -66,6 +66,7 @@ const resourceCards = [
 
 const insightCards = [
   {
+    number: '01',
     icon: BarChart3,
     kind: 'measurement',
     title: 'Medição e campanhas',
@@ -74,6 +75,7 @@ const insightCards = [
     status: 'Em evolução',
   },
   {
+    number: '02',
     icon: Search,
     kind: 'seo',
     title: 'Base técnica para SEO',
@@ -82,6 +84,7 @@ const insightCards = [
     status: 'Estrutura da loja',
   },
   {
+    number: '03',
     icon: FileText,
     kind: 'reports',
     title: 'Relatórios para agir',
@@ -89,7 +92,7 @@ const insightCards = [
     tags: ['Vendas', 'Pedidos', 'Operação'],
     status: 'Conforme plano',
   },
-]
+] as const
 
 const migrationSteps = [
   {
@@ -361,56 +364,44 @@ onBeforeUnmount(() => destroyMotion?.())
         </div>
       </section>
 
-      <section id="dados" class="chapter resources-insights">
+      <section id="dados" class="resources-insights" aria-labelledby="insights-title">
         <div class="site-container">
-          <div class="resources-heading" data-resource-reveal>
-            <div><p class="site-label">Dados e crescimento</p>
-              <h2 class="site-title">Entenda o que acontece.<br>Melhore o que vem depois.</h2></div>
-            <p class="site-copy">Medição, presença orgânica e leitura operacional entram como camadas da mesma estrutura
-              — com disponibilidade definida por plano e implantação.</p>
-          </div>
+          <header class="resources-heading" data-resource-reveal>
+            <div>
+              <p class="site-label">Dados e crescimento</p>
+              <h2 id="insights-title" class="resources-insights__title">Entenda o que acontece.<br>Melhore o que vem depois.</h2>
+            </div>
+            <p class="resources-insights__copy">Medição, presença orgânica e leitura operacional entram como camadas da mesma estrutura, com disponibilidade definida por plano e implantação.</p>
+          </header>
 
-          <div class="insight-grid" data-resource-reveal>
-            <article v-for="item in insightCards" :key="item.title" class="insight-card"
-                     :class="`insight-card--${item.kind}`">
-              <header class="insight-card__top">
-                <span><component :is="item.icon" :size="22" aria-hidden="true"/></span>
-                <small><i aria-hidden="true"></i>{{ item.status }}</small>
-              </header>
+          <div class="insights-layers" data-resource-reveal>
+            <article
+              v-for="item in insightCards"
+              :key="item.kind"
+              class="insight-layer"
+              :class="`insight-layer--${item.kind}`"
+            >
+              <span class="insight-layer__index" aria-hidden="true">{{ item.number }}</span>
 
-              <div class="insight-card__visual" aria-hidden="true">
-                <div v-if="item.kind === 'measurement'" class="measurement-signal">
-                  <svg viewBox="0 0 520 240" preserveAspectRatio="none">
-                    <path
-                        d="M8 184 C72 184 96 112 160 104 C224 96 252 154 314 150 C378 146 390 70 444 58 C474 51 492 70 512 78"/>
-                    <path class="is-soft"
-                          d="M8 210 C74 210 104 166 168 164 C232 162 264 199 330 196 C398 193 426 132 512 130"/>
-                  </svg>
-                  <span class="signal-node signal-node--one"></span>
-                  <span class="signal-node signal-node--two"></span>
-                  <span class="signal-node signal-node--three"></span>
-                  <div class="signal-caption"><span>Visita</span><span>Evento</span><span>Conversão</span></div>
+              <div class="insight-layer__lead">
+                <div class="insight-layer__meta">
+                  <span class="insight-layer__icon" aria-hidden="true">
+                    <component :is="item.icon" :size="19" :stroke-width="1.85"/>
+                  </span>
+                  <span class="insight-layer__status">
+                    <i aria-hidden="true"></i>
+                    {{ item.status }}
+                  </span>
                 </div>
-
-                <div v-else-if="item.kind === 'seo'" class="seo-preview">
-                  <div class="seo-preview__bar"><i></i><i></i><i></i><span></span></div>
-                  <small>sua-loja.com/produto</small>
-                  <strong>Uma página clara para pessoas e buscas</strong>
-                  <p>Informação organizada desde o título até a descrição.</p>
-                </div>
-
-                <div v-else class="report-preview">
-                  <div><span>Vendas</span><i><b></b></i></div>
-                  <div><span>Pedidos</span><i><b></b></i></div>
-                  <div><span>Operação</span><i><b></b></i></div>
-                </div>
-              </div>
-
-              <div class="insight-card__body">
                 <h3>{{ item.title }}</h3>
-                <p>{{ item.text }}</p>
               </div>
-              <div class="insight-card__tags"><span v-for="tag in item.tags" :key="tag">{{ tag }}</span></div>
+
+              <div class="insight-layer__body">
+                <p>{{ item.text }}</p>
+                <ul class="insight-layer__tags" role="list">
+                  <li v-for="tag in item.tags" :key="tag">{{ tag }}</li>
+                </ul>
+              </div>
             </article>
           </div>
         </div>
@@ -1073,333 +1064,200 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 .resources-insights {
-  background: #f4f7f5;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background: var(--warm-white);
 }
 
-.insight-grid {
-  display: grid;
-  overflow: hidden;
-  margin-top: clamp(3.5rem, 6vw, 6rem);
-  padding: 1px;
-  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
-  grid-template-rows: repeat(2, minmax(280px, 1fr));
-  gap: 1px;
-  border-radius: 28px;
-  background: #cbd7d1;
-  box-shadow: 0 36px 80px -62px rgba(13, 35, 28, .55);
-}
-
-.insight-card {
-  display: grid;
-  min-width: 0;
-  padding: clamp(1.5rem, 2.8vw, 2.5rem);
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-  background: white;
+.resources-insights__title {
+  max-width: 15ch;
+  margin-top: 0.75rem;
   color: var(--ink);
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.insight-card--measurement {
-  grid-row: 1 / 3;
-  min-height: 620px;
-  background: #10251e;
-  color: white;
+.resources-insights__copy {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
-.insight-card:not(.insight-card--measurement) {
-  grid-template-columns: minmax(0, 1fr) minmax(150px, .72fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  column-gap: clamp(1rem, 2.5vw, 2rem);
+.insights-layers {
+  display: grid;
+  margin-top: clamp(3rem, 5.5vw, 4.75rem);
+  gap: clamp(1.1rem, 2vw, 1.5rem);
 }
 
-.insight-card:not(.insight-card--measurement) .insight-card__top {
-  grid-column: 1 / -1;
+.insight-layer {
+  display: grid;
+  width: min(100%, 88%);
+  grid-template-columns: minmax(4.2rem, auto) minmax(0, 0.92fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3.2vw, 3.25rem);
+  padding: clamp(1.85rem, 3.2vw, 2.65rem) clamp(1.85rem, 3.4vw, 2.85rem);
+  border-radius: 22px;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.insight-card:not(.insight-card--measurement) .insight-card__visual {
-  grid-row: 2 / 4;
-  grid-column: 2;
-  margin: 1.35rem 0 0;
+.insight-layer--measurement {
+  justify-self: start;
+  background: #edf3ef;
 }
 
-.insight-card:not(.insight-card--measurement) .insight-card__body {
-  grid-row: 2;
-  grid-column: 1;
-  align-self: start;
-  margin-top: 1.25rem;
+.insight-layer--seo {
+  justify-self: center;
+  background: #ffffff;
+  box-shadow: 0 22px 44px -34px rgba(10, 21, 18, 0.18);
 }
 
-.insight-card:not(.insight-card--measurement) .insight-card__tags {
-  grid-row: 3;
-  grid-column: 1;
+.insight-layer--reports {
+  justify-self: end;
+  background: #e2f2e9;
 }
 
-.insight-card__top {
+.insight-layer:hover {
+  box-shadow: 0 26px 50px -36px rgba(10, 21, 18, 0.22);
+}
+
+.insight-layer__index {
+  color: rgba(13, 23, 21, 0.16);
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 3.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
+}
+
+.insight-layer--seo .insight-layer__index {
+  color: rgba(6, 126, 81, 0.22);
+}
+
+.insight-layer--reports .insight-layer__index {
+  color: rgba(6, 126, 81, 0.36);
+}
+
+.insight-layer:hover .insight-layer__index {
+  color: #067e51;
+}
+
+.insight-layer__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.insight-layer__meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.8rem;
+  flex-wrap: wrap;
 }
 
-.insight-card__top > span {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 14px;
-  background: #e5eee9;
-  color: var(--green);
-}
-
-.insight-card__top small {
+.insight-layer__icon {
   display: inline-flex;
-  padding: .48rem .64rem;
   align-items: center;
-  gap: .45rem;
-  border: 1px solid #d8e1dd;
-  border-radius: 999px;
-  color: #607169;
-  font-size: .8rem;
-  font-weight: 500;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #067e51;
+  flex: none;
 }
 
-.insight-card__top small i {
+.insight-layer--seo .insight-layer__icon {
+  background: rgba(6, 126, 81, 0.09);
+}
+
+.insight-layer--reports .insight-layer__icon {
+  background: #067e51;
+  color: #ffffff;
+}
+
+.insight-layer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.insight-layer__status i {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: #8c9d95;
+  border-radius: 999px;
+  background: rgba(6, 126, 81, 0.48);
 }
 
-.insight-card--measurement .insight-card__top > span {
-  border: 1px solid rgba(92, 221, 164, .2);
-  background: rgba(92, 221, 164, .1);
-  color: var(--green-bright);
+.insight-layer--reports .insight-layer__status {
+  color: #075b3c;
 }
 
-.insight-card--measurement .insight-card__top small {
-  border-color: rgba(255, 255, 255, .18);
-  color: rgba(255, 255, 255, .82);
+.insight-layer--reports .insight-layer__status i {
+  background: #067e51;
 }
 
-.insight-card--measurement .insight-card__top small i {
-  background: var(--green-bright);
+.insight-layer__lead h3 {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.insight-card__visual {
-  position: relative;
-  min-height: 128px;
-  margin: 1.5rem 0;
-}
-
-.insight-card__body h3 {
-  font-size: clamp(1.55rem, 2.4vw, 2.45rem);
-  line-height: 1.03;
-  letter-spacing: -.025em;
-}
-
-.insight-card__body p {
-  max-width: 40rem;
-  margin-top: .85rem;
-  color: #61726a;
-  font-size: var(--description-size);
-  line-height: 1.65;
-}
-
-.insight-card--measurement .insight-card__body h3 {
-  color: white;
-}
-
-.insight-card--measurement .insight-card__body p {
-  max-width: 34rem;
-  color: rgba(255, 255, 255, .76);
-}
-
-.insight-card__tags {
+.insight-layer__body {
   display: flex;
-  margin-top: 1.35rem;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+.insight-layer__body p {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.975rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.insight-layer--reports .insight-layer__body p {
+  color: #2f463e;
+}
+
+.insight-layer__tags {
+  display: flex;
   flex-wrap: wrap;
-  gap: .42rem;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.insight-card__tags span {
-  padding: .42rem .58rem;
-  border: 1px solid #d9e2de;
+.insight-layer__tags li {
+  padding: 0.4rem 0.78rem;
   border-radius: 999px;
-  background: #f7faf8;
-  color: #52645c;
-  font-size: .8rem;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
-.insight-card--measurement .insight-card__tags span {
-  border-color: rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .065);
-  color: rgba(255, 255, 255, .82);
+.insight-layer--seo .insight-layer__tags li {
+  background: #f1f5f2;
 }
 
-.measurement-signal {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border: 1px solid rgba(92, 221, 164, .13);
-  border-radius: 19px;
-  background-image: linear-gradient(rgba(92, 221, 164, .065) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 221, 164, .065) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-.measurement-signal svg {
-  position: absolute;
-  inset: 8% 4% 16%;
-  width: 92%;
-  height: 76%;
-  overflow: visible;
-}
-
-.measurement-signal path {
-  fill: none;
-  stroke: var(--green-bright);
-  stroke-linecap: round;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.measurement-signal path.is-soft {
-  opacity: .32;
-  stroke-dasharray: 4 7;
-}
-
-.signal-node {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: 2px solid #15362b;
-  border-radius: 50%;
-  background: var(--green-bright);
-  box-shadow: 0 0 0 6px rgba(92, 221, 164, .09);
-  transform: translate(-50%, -50%);
-}
-
-.signal-node--one {
-  top: 59.93%;
-  left: 33.72%;
-}
-
-.signal-node--two {
-  top: 55.5%;
-  left: 59.55%;
-}
-
-.signal-node--three {
-  top: 26.37%;
-  left: 82.55%;
-}
-
-.signal-caption {
-  position: absolute;
-  right: 1rem;
-  bottom: .75rem;
-  left: 1rem;
-  display: flex;
-  justify-content: space-between;
-  color: rgba(255, 255, 255, .62);
-  font-size: .54rem;
-  font-weight: 500;
-}
-
-.seo-preview {
-  min-height: 100%;
-  padding: 1rem;
-  border: 1px solid #dce4e0;
-  border-radius: 15px;
-  background: #f8faf9;
-  box-shadow: 0 18px 35px -32px rgba(13, 35, 28, .4);
-}
-
-.seo-preview__bar {
-  display: flex;
-  padding-bottom: .65rem;
-  align-items: center;
-  gap: .28rem;
-  border-bottom: 1px solid #e1e8e4;
-}
-
-.seo-preview__bar i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #bcc9c3;
-}
-
-.seo-preview__bar span {
-  width: 42%;
-  height: 5px;
-  margin-left: .35rem;
-  border-radius: 999px;
-  background: #e0e7e3;
-}
-
-.seo-preview > small {
-  display: block;
-  margin-top: .8rem;
-  color: #4f7b67;
-  font-size: .6rem;
-}
-
-.seo-preview > strong {
-  display: block;
-  max-width: 18rem;
-  margin-top: .32rem;
-  color: #214f3a;
-  font-size: var(--aux-title-size);
-  line-height: 1.35;
-}
-
-.seo-preview > p {
-  max-width: 18rem;
-  margin-top: .35rem;
-  color: #7a8982;
-  font-size: var(--description-size);
-  line-height: 1.5;
-}
-
-.report-preview {
-  display: grid;
-  min-height: 100%;
-  padding: .9rem 1rem;
-  align-content: center;
-  gap: .9rem;
-  border-radius: 15px;
-  background: #e5f2eb;
-}
-
-.report-preview > div {
-  display: grid;
-  grid-template-columns: 4.6rem 1fr;
-  gap: .6rem;
-  align-items: center;
-}
-
-.report-preview span {
-  color: #557067;
-  font-size: .8rem;
-  font-weight: 500;
-}
-
-.report-preview i {
-  display: grid;
-  height: 8px;
-  grid-template-columns: 1fr .65fr .45fr;
-  gap: 3px;
-}
-
-.report-preview i::before, .report-preview i::after, .report-preview b {
-  display: block;
-  border-radius: 999px;
-  background: rgba(7, 148, 94, .22);
-  content: '';
-}
-
-.report-preview b {
-  background: var(--green);
+.insight-layer--reports .insight-layer__tags li {
+  color: #0c261d;
 }
 
 .resources-integrations {
@@ -1913,18 +1771,15 @@ onBeforeUnmount(() => destroyMotion?.())
     max-width: 34ch;
   }
 
-  .insight-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
+  .insight-layer {
+    width: 100%;
+    justify-self: stretch;
+    grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr);
+    gap: 1.25rem 2rem;
   }
 
-  .insight-card--measurement {
-    grid-row: auto;
-    min-height: 570px;
-  }
-
-  .insight-card {
-    min-height: 360px;
+  .insight-layer__body {
+    grid-column: 2;
   }
 
   .integrations-board {
@@ -2080,37 +1935,28 @@ onBeforeUnmount(() => destroyMotion?.())
     font-size: clamp(1.3rem, 5.4vw, 1.65rem);
   }
 
-  .insight-grid {
-    margin-inline: calc(var(--gutter) * -.35);
-    border-radius: 22px;
+  .resources-insights {
+    padding-block: 4.5rem;
   }
 
-  .insight-card {
-    min-height: 0;
-    padding: 1.25rem;
+  .insights-layers {
+    margin-top: 2.25rem;
+    gap: 1rem;
   }
 
-  .insight-card--measurement {
-    min-height: 520px;
-  }
-
-  .insight-card:not(.insight-card--measurement) {
+  .insight-layer {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto auto;
+    gap: 1.05rem;
+    padding: 1.5rem;
+    border-radius: 18px;
   }
 
-  .insight-card:not(.insight-card--measurement) .insight-card__top, .insight-card:not(.insight-card--measurement) .insight-card__visual, .insight-card:not(.insight-card--measurement) .insight-card__body, .insight-card:not(.insight-card--measurement) .insight-card__tags {
-    grid-row: auto;
+  .insight-layer__index {
+    font-size: 2.1rem;
+  }
+
+  .insight-layer__body {
     grid-column: 1;
-  }
-
-  .insight-card__visual, .insight-card:not(.insight-card--measurement) .insight-card__visual {
-    min-height: 170px;
-    margin-block: 1.35rem;
-  }
-
-  .insight-card__body h3 {
-    font-size: 1.65rem;
   }
 
   .resources-integrations {
