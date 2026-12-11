@@ -305,40 +305,57 @@ onBeforeUnmount(() => destroyMotion?.())
 
           <div class="agent-flow" role="group" aria-label="Exemplo ilustrativo de atendimento com o Agente de IA"
                data-resource-reveal>
-            <div class="agent-flow__question">
-              <span class="agent-flow__step">01 <span aria-hidden="true">/</span> A pergunta</span>
+            <article class="agent-flow__card agent-flow__question">
+              <header class="agent-flow__top">
+                <span class="agent-flow__icon" aria-hidden="true">
+                  <MessageCircle :size="20" :stroke-width="1.8"/>
+                </span>
+                <span class="agent-flow__step">01 · A pergunta</span>
+              </header>
               <div class="agent-flow__question-body">
-                <MessageCircle :size="28" :stroke-width="1.6" aria-hidden="true"/>
-                <blockquote>Quando meu pedido chega?</blockquote>
+                <blockquote>“Quando meu pedido chega?”</blockquote>
               </div>
-              <p>Uma dúvida simples, com uma resposta que depende do pedido certo.</p>
-            </div>
+              <p class="agent-flow__caption">Uma dúvida simples, com uma resposta que depende do pedido certo.</p>
+            </article>
 
-            <div class="agent-flow__context">
-              <span class="agent-flow__step">02 <span aria-hidden="true">/</span> O contexto</span>
+            <article class="agent-flow__card agent-flow__context">
+              <header class="agent-flow__top">
+                <span class="agent-flow__icon" aria-hidden="true">
+                  <Workflow :size="20" :stroke-width="1.8"/>
+                </span>
+                <span class="agent-flow__step">02 · O contexto</span>
+              </header>
               <p class="agent-flow__context-intro">A resposta considera informações ligadas à venda.</p>
-              <ul>
+              <ul class="agent-flow__signals" role="list">
                 <li>
-                  <PackageCheck :size="19" aria-hidden="true"/>
-                  <span>Pedido localizado</span></li>
+                  <PackageCheck :size="18" :stroke-width="1.8" aria-hidden="true"/>
+                  <span>Pedido localizado</span>
+                </li>
                 <li>
-                  <Truck :size="19" aria-hidden="true"/>
-                  <span>Entrega consultada</span></li>
+                  <Truck :size="18" :stroke-width="1.8" aria-hidden="true"/>
+                  <span>Entrega consultada</span>
+                </li>
                 <li>
-                  <MessageCircle :size="19" aria-hidden="true"/>
-                  <span>Conversa preservada</span></li>
+                  <MessageCircle :size="18" :stroke-width="1.8" aria-hidden="true"/>
+                  <span>Conversa preservada</span>
+                </li>
               </ul>
-            </div>
+            </article>
 
-            <div class="agent-flow__response">
-              <div class="agent-flow__response-top"><span class="agent-flow__step">03 <span aria-hidden="true">/</span> A sugestão</span>
-                <Bot :size="25" :stroke-width="1.6" aria-hidden="true"/>
-              </div>
-              <p>Seu pedido está em transporte. Quer receber o link de acompanhamento?</p>
+            <article class="agent-flow__card agent-flow__response">
+              <header class="agent-flow__top">
+                <span class="agent-flow__icon" aria-hidden="true">
+                  <Bot :size="20" :stroke-width="1.8"/>
+                </span>
+                <span class="agent-flow__step">03 · A sugestão</span>
+              </header>
+              <p class="agent-flow__reply">“Seu pedido está em transporte. Quer receber o link de acompanhamento?”</p>
               <div class="agent-flow__review">
-                <ShieldCheck :size="19" aria-hidden="true"/>
-                <span>Resposta preparada para revisão humana</span></div>
-            </div>
+                <ShieldCheck :size="18" :stroke-width="1.8" aria-hidden="true"/>
+                <span>Resposta preparada para revisão humana</span>
+              </div>
+            </article>
+
             <p class="agent-flow__disclaimer">Fluxo ilustrativo. O Agente de IA ainda está em evolução.</p>
           </div>
         </div>
@@ -861,43 +878,63 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .agent-flow {
   display: grid;
-  overflow: hidden;
-  margin-top: clamp(3.5rem, 6vw, 6rem);
-  grid-template-columns: minmax(0, .9fr) minmax(0, .7fr) minmax(0, 1.1fr);
-  border: 1px solid rgba(255, 255, 255, .28);
-  border-radius: 26px;
-  background: #f5faf5;
-  box-shadow: 0 42px 90px -62px rgba(0, 36, 23, .55);
-  color: #10291c;
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr) minmax(0, 1.12fr);
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
-.agent-flow__question, .agent-flow__context, .agent-flow__response {
+.agent-flow__card {
   display: flex;
   min-width: 0;
-  min-height: 400px;
-  padding: clamp(1.65rem, 3vw, 3.5rem);
+  min-height: 360px;
+  padding: clamp(1.75rem, 2.8vw, 2.5rem);
   flex-direction: column;
+  border-radius: 22px;
+  transition: background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.agent-flow__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.agent-flow__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  flex: none;
 }
 
 .agent-flow__step {
-  color: #467b5d;
-  font-size: var(--description-size);
-  font-weight: 500;
-}
-
-.agent-flow__step span {
-  margin-inline: .3rem;
-  opacity: .5;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .agent-flow__question {
-  justify-content: space-between;
-  background: #073e2e;
-  color: white;
+  background: #062119;
+  color: #ffffff;
+  box-shadow: 0 28px 54px -38px rgba(0, 18, 12, 0.72);
+}
+
+.agent-flow__question:hover {
+  background: #08291f;
+}
+
+.agent-flow__question .agent-flow__icon {
+  background: rgba(92, 221, 164, 0.14);
+  color: #6ee7b2;
 }
 
 .agent-flow__question .agent-flow__step {
-  color: #aee9c3;
+  color: #8ee8bf;
 }
 
 .agent-flow__question-body {
@@ -905,112 +942,133 @@ onBeforeUnmount(() => destroyMotion?.())
   padding-block: 2rem;
 }
 
-.agent-flow__question-body svg {
-  color: #aee9c3;
-}
-
 .agent-flow__question blockquote {
-  max-width: 10ch;
-  margin: 1.5rem 0 0;
+  max-width: 14ch;
+  margin: 0;
+  color: #ffffff;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3vw, 3.6rem);
+  font-size: clamp(1.75rem, 2.4vw, 2.45rem);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -.035em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-.agent-flow__question > p {
-  max-width: 21rem;
-  color: #b5d9c2;
-  font-size: var(--description-size);
-  line-height: 1.6;
+.agent-flow__caption {
+  max-width: 30ch;
+  color: rgba(232, 247, 239, 0.76);
+  font-size: 0.9375rem;
+  line-height: 1.58;
 }
 
 .agent-flow__context {
-  position: relative;
-  background: #e8f3e8;
+  background: rgba(4, 34, 25, 0.46);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -36px rgba(0, 20, 13, 0.5);
+}
+
+.agent-flow__context:hover {
+  background: rgba(4, 34, 25, 0.56);
+}
+
+.agent-flow__context .agent-flow__icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.agent-flow__context .agent-flow__step {
+  color: rgba(226, 252, 238, 0.88);
 }
 
 .agent-flow__context-intro {
-  max-width: 14rem;
-  margin-top: auto;
-  color: #345743;
-  font-size: 1.15rem;
+  max-width: 24ch;
+  margin-top: 2rem;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.35vw, 1.3rem);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
 }
 
-.agent-flow__context ul {
-  margin: 1.4rem 0 0;
-  padding: 0;
+.agent-flow__signals {
+  display: grid;
+  gap: 0.65rem;
+  margin: auto 0 0;
+  padding: 1.75rem 0 0;
   list-style: none;
 }
 
-.agent-flow__context li {
+.agent-flow__signals li {
   display: flex;
-  padding: .8rem 0;
   align-items: center;
-  gap: .7rem;
-  border-top: 1px solid #cbded0;
-  color: #2f5941;
-  font-size: .76rem;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4fcf7;
+  font-size: 0.9375rem;
   font-weight: 500;
+  line-height: 1.35;
 }
 
-.agent-flow__context li svg {
-  flex: 0 0 auto;
-  color: #168353;
+.agent-flow__signals li svg {
+  flex: none;
+  color: #7ee8b7;
 }
 
 .agent-flow__response {
-  background: #f7fbf7;
+  background: #ffffff;
+  color: #0e241c;
+  box-shadow: 0 32px 64px -38px rgba(0, 26, 17, 0.58);
 }
 
-.agent-flow__response-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.agent-flow__response .agent-flow__icon {
+  background: #067e51;
+  color: #ffffff;
 }
 
-.agent-flow__response-top svg {
-  color: #168353;
+.agent-flow__response .agent-flow__step {
+  color: #067e51;
 }
 
-.agent-flow__response > p {
-  max-width: 27ch;
+.agent-flow__reply {
+  max-width: 24ch;
   margin-block: auto;
   padding-block: 2rem;
-  color: #163725;
+  color: #0d241b;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.95vw, 2.25rem);
+  font-size: clamp(1.375rem, 1.8vw, 1.8rem);
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -.025em;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .agent-flow__review {
   display: flex;
-  padding-top: 1rem;
   align-items: center;
-  gap: .65rem;
-  border-top: 1px solid #d4e5d8;
-  color: #3e6950;
-  font-size: .78rem;
-  font-weight: 500;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: #edf6f1;
+  color: #094530;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .agent-flow__review svg {
-  flex: 0 0 auto;
-  color: #168353;
+  flex: none;
+  color: #067e51;
 }
 
 .agent-flow__disclaimer {
   grid-column: 1 / -1;
-  padding: .85rem clamp(1.65rem, 3vw, 3.5rem);
-  background: #f7fbf7;
-  color: #5d7666;
-  font-size: var(--description-size);
+  padding: 0.25rem 0 0;
+  color: rgba(240, 255, 245, 0.8);
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1839,19 +1897,19 @@ onBeforeUnmount(() => destroyMotion?.())
   }
 
   .agent-flow {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .agent-flow__question, .agent-flow__context {
-    min-height: 390px;
+  .agent-flow__card {
+    min-height: 330px;
   }
 
   .agent-flow__response {
     grid-column: 1 / -1;
-    min-height: 310px;
+    min-height: 270px;
   }
 
-  .agent-flow__response > p {
+  .agent-flow__reply {
     max-width: 34ch;
   }
 
@@ -1990,44 +2048,36 @@ onBeforeUnmount(() => destroyMotion?.())
   }
 
   .agent-flow {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
     grid-template-columns: 1fr;
-    border-radius: 19px;
+    gap: 1rem;
   }
 
-  .agent-flow__question, .agent-flow__context, .agent-flow__response {
+  .agent-flow__card {
     min-height: 0;
-    padding: 1.7rem;
+    padding: 1.5rem;
+    border-radius: 18px;
   }
 
-  .agent-flow__question-body {
-    padding-block: 2.5rem;
+  .agent-flow__question-body,
+  .agent-flow__reply {
+    padding-block: 1.75rem;
   }
 
   .agent-flow__question blockquote {
-    font-size: clamp(2.25rem, 8vw, 3.25rem);
-  }
-
-  .agent-flow__context {
-    min-height: 330px;
+    font-size: clamp(1.65rem, 7.2vw, 2.25rem);
   }
 
   .agent-flow__context-intro {
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
   }
 
   .agent-flow__response {
     grid-column: 1;
-    min-height: 330px;
   }
 
-  .agent-flow__response > p {
-    padding-block: 2.5rem;
-    font-size: clamp(1.7rem, 6.5vw, 2.35rem);
-  }
-
-  .agent-flow__disclaimer {
-    padding-inline: 1.7rem;
+  .agent-flow__reply {
+    font-size: clamp(1.3rem, 5.4vw, 1.65rem);
   }
 
   .insight-grid {
