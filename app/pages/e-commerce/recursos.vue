@@ -8,7 +8,6 @@ import {
   Bot,
   Boxes,
   CreditCard,
-  FileText,
   MessageCircle,
   PackageCheck,
   Search,
@@ -67,7 +66,6 @@ const resourceCards = [
 const insightCards = [
   {
     number: '01',
-    icon: BarChart3,
     kind: 'measurement',
     title: 'Medição e campanhas',
     text: 'Prepare eventos e conversões para ferramentas como Google Analytics e Meta Pixel, com implementação validada para cada operação.',
@@ -76,7 +74,6 @@ const insightCards = [
   },
   {
     number: '02',
-    icon: Search,
     kind: 'seo',
     title: 'Base técnica para SEO',
     text: 'Organize títulos, descrições, URLs e conteúdo com uma estrutura rastreável, responsiva e pronta para evoluir com o catálogo.',
@@ -85,7 +82,6 @@ const insightCards = [
   },
   {
     number: '03',
-    icon: FileText,
     kind: 'reports',
     title: 'Relatórios para agir',
     text: 'Acompanhe vendas, pedidos e operação com relatórios compatíveis com o plano e amplie a leitura em projetos personalizados.',
@@ -365,43 +361,30 @@ onBeforeUnmount(() => destroyMotion?.())
       </section>
 
       <section id="dados" class="resources-insights" aria-labelledby="insights-title">
-        <div class="site-container">
-          <header class="resources-heading" data-resource-reveal>
-            <div>
-              <p class="site-label">Dados e crescimento</p>
-              <h2 id="insights-title" class="resources-insights__title">Entenda o que acontece.<br>Melhore o que vem depois.</h2>
-            </div>
+        <div class="site-container insights-editorial">
+          <header class="insights-editorial__intro" data-resource-reveal>
+            <p class="site-label">Dados e crescimento</p>
+            <h2 id="insights-title" class="resources-insights__title">Entenda o que acontece.<br>Melhore o que vem depois.</h2>
             <p class="resources-insights__copy">Medição, presença orgânica e leitura operacional entram como camadas da mesma estrutura, com disponibilidade definida por plano e implantação.</p>
           </header>
 
-          <div class="insights-layers" data-resource-reveal>
+          <div class="insights-list" data-resource-reveal>
             <article
               v-for="item in insightCards"
               :key="item.kind"
-              class="insight-layer"
-              :class="`insight-layer--${item.kind}`"
+              class="insight-item"
             >
-              <span class="insight-layer__index" aria-hidden="true">{{ item.number }}</span>
+              <header class="insight-item__head">
+                <span class="insight-item__index">{{ item.number }}</span>
+                <span class="insight-item__status">{{ item.status }}</span>
+              </header>
 
-              <div class="insight-layer__lead">
-                <div class="insight-layer__meta">
-                  <span class="insight-layer__icon" aria-hidden="true">
-                    <component :is="item.icon" :size="19" :stroke-width="1.85"/>
-                  </span>
-                  <span class="insight-layer__status">
-                    <i aria-hidden="true"></i>
-                    {{ item.status }}
-                  </span>
-                </div>
-                <h3>{{ item.title }}</h3>
-              </div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
 
-              <div class="insight-layer__body">
-                <p>{{ item.text }}</p>
-                <ul class="insight-layer__tags" role="list">
-                  <li v-for="tag in item.tags" :key="tag">{{ tag }}</li>
-                </ul>
-              </div>
+              <ul class="insight-item__terms" role="list">
+                <li v-for="tag in item.tags" :key="tag">{{ tag }}</li>
+              </ul>
             </article>
           </div>
         </div>
@@ -496,7 +479,7 @@ onBeforeUnmount(() => destroyMotion?.())
 
 <style scoped>
 .resources-page {
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--paper);
 }
 
@@ -1065,199 +1048,122 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .resources-insights {
   padding-block: clamp(5rem, 9vw, 8.5rem);
-  background: var(--warm-white);
+  background: #f2f5f3;
+}
+
+.insights-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+.insights-editorial__intro {
+  position: sticky;
+  top: 7.5rem;
 }
 
 .resources-insights__title {
-  max-width: 15ch;
-  margin-top: 0.75rem;
+  margin-top: 0.9rem;
   color: var(--ink);
-  font-size: clamp(2.25rem, 4vw, 3.6rem);
+  font-size: clamp(2.15rem, 3.2vw, 3.1rem);
   font-weight: 700;
-  line-height: 1.03;
+  line-height: 1.06;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .resources-insights__copy {
-  max-width: 42ch;
+  max-width: 38ch;
+  margin-top: 1.25rem;
   color: var(--muted);
-  font-size: 1.0625rem;
+  font-size: 1.025rem;
   line-height: 1.62;
   text-wrap: pretty;
 }
 
-.insights-layers {
-  display: grid;
-  margin-top: clamp(3rem, 5.5vw, 4.75rem);
-  gap: clamp(1.1rem, 2vw, 1.5rem);
-}
-
-.insight-layer {
-  display: grid;
-  width: min(100%, 88%);
-  grid-template-columns: minmax(4.2rem, auto) minmax(0, 0.92fr) minmax(0, 1.28fr);
-  align-items: start;
-  gap: clamp(1.5rem, 3.2vw, 3.25rem);
-  padding: clamp(1.85rem, 3.2vw, 2.65rem) clamp(1.85rem, 3.4vw, 2.85rem);
-  border-radius: 22px;
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
-}
-
-.insight-layer--measurement {
-  justify-self: start;
-  background: #edf3ef;
-}
-
-.insight-layer--seo {
-  justify-self: center;
-  background: #ffffff;
-  box-shadow: 0 22px 44px -34px rgba(10, 21, 18, 0.18);
-}
-
-.insight-layer--reports {
-  justify-self: end;
-  background: #e2f2e9;
-}
-
-.insight-layer:hover {
-  box-shadow: 0 26px 50px -36px rgba(10, 21, 18, 0.22);
-}
-
-.insight-layer__index {
-  color: rgba(13, 23, 21, 0.16);
-  font-family: var(--font-display);
-  font-size: clamp(2.45rem, 3.6vw, 3.4rem);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-  transition: color 0.25s ease;
-}
-
-.insight-layer--seo .insight-layer__index {
-  color: rgba(6, 126, 81, 0.22);
-}
-
-.insight-layer--reports .insight-layer__index {
-  color: rgba(6, 126, 81, 0.36);
-}
-
-.insight-layer:hover .insight-layer__index {
-  color: #067e51;
-}
-
-.insight-layer__lead {
+.insights-list {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
-  min-width: 0;
+  gap: 1.1rem;
 }
 
-.insight-layer__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.insight-layer__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 11px;
+.insight-item {
+  padding: clamp(1.75rem, 2.8vw, 2.35rem) clamp(1.85rem, 3vw, 2.5rem);
+  border-radius: 16px;
   background: #ffffff;
+  transition: box-shadow 0.22s ease;
+}
+
+.insight-item:hover {
+  box-shadow: 0 18px 36px -30px rgba(10, 21, 18, 0.22);
+}
+
+.insight-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.insight-item__index {
   color: #067e51;
-  flex: none;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
 }
 
-.insight-layer--seo .insight-layer__icon {
-  background: rgba(6, 126, 81, 0.09);
-}
-
-.insight-layer--reports .insight-layer__icon {
-  background: #067e51;
-  color: #ffffff;
-}
-
-.insight-layer__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.insight-item__status {
   color: var(--muted);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
-.insight-layer__status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(6, 126, 81, 0.48);
-}
-
-.insight-layer--reports .insight-layer__status {
-  color: #075b3c;
-}
-
-.insight-layer--reports .insight-layer__status i {
-  background: #067e51;
-}
-
-.insight-layer__lead h3 {
+.insight-item h3 {
+  margin-top: 1rem;
   color: var(--ink);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: clamp(1.35rem, 1.85vw, 1.65rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.insight-layer__body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  min-width: 0;
-}
-
-.insight-layer__body p {
-  max-width: 44ch;
+.insight-item p {
+  max-width: 52ch;
+  margin-top: 0.7rem;
   color: var(--muted);
-  font-size: 0.975rem;
+  font-size: 0.9625rem;
   line-height: 1.62;
   text-wrap: pretty;
 }
 
-.insight-layer--reports .insight-layer__body p {
-  color: #2f463e;
-}
-
-.insight-layer__tags {
+.insight-item__terms {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
+  align-items: center;
+  gap: 0.45rem 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.insight-layer__tags li {
-  padding: 0.4rem 0.78rem;
-  border-radius: 999px;
-  background: #ffffff;
+.insight-item__terms li {
+  display: inline-flex;
+  align-items: center;
   color: var(--ink);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.insight-layer--seo .insight-layer__tags li {
-  background: #f1f5f2;
-}
-
-.insight-layer--reports .insight-layer__tags li {
-  color: #0c261d;
+.insight-item__terms li + li::before {
+  content: '/';
+  margin-inline: 0.65rem;
+  color: rgba(13, 23, 21, 0.24);
+  font-weight: 400;
 }
 
 .resources-integrations {
@@ -1771,15 +1677,13 @@ onBeforeUnmount(() => destroyMotion?.())
     max-width: 34ch;
   }
 
-  .insight-layer {
-    width: 100%;
-    justify-self: stretch;
-    grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr);
-    gap: 1.25rem 2rem;
+  .insights-editorial {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 
-  .insight-layer__body {
-    grid-column: 2;
+  .insights-editorial__intro {
+    position: static;
   }
 
   .integrations-board {
@@ -1939,24 +1843,17 @@ onBeforeUnmount(() => destroyMotion?.())
     padding-block: 4.5rem;
   }
 
-  .insights-layers {
-    margin-top: 2.25rem;
-    gap: 1rem;
+  .insights-editorial {
+    gap: 2rem;
   }
 
-  .insight-layer {
-    grid-template-columns: 1fr;
-    gap: 1.05rem;
-    padding: 1.5rem;
-    border-radius: 18px;
+  .insights-list {
+    gap: 0.9rem;
   }
 
-  .insight-layer__index {
-    font-size: 2.1rem;
-  }
-
-  .insight-layer__body {
-    grid-column: 1;
+  .insight-item {
+    padding: 1.45rem;
+    border-radius: 14px;
   }
 
   .resources-integrations {
