@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import resourcesHeroUrl from '~/assets/images/elinea-resources-hero-documental.webp'
 import operationMachineUrl from '~/assets/images/portrait-woman-arranging-flowers-shop.webp'
-import {MarketingButton} from '@elinea/ui/marketing'
+import {MarketingButton, MarketingTextButton} from '@elinea/ui/marketing'
 import {
   ArrowRight,
+  ArrowUpRight,
   BarChart3,
   Bot,
   Boxes,
+  Compass,
   CreditCard,
   MessageCircle,
   PackageCheck,
-  Search,
   ShieldCheck,
   Store,
   Truck,
@@ -92,18 +93,18 @@ const insightCards = [
 
 const migrationSteps = [
   {
-    icon: Search,
     title: 'Diagnóstico',
     text: 'Mapeamos catálogo, dados, integrações e regras que não podem se perder no caminho.'
   },
-  {icon: Boxes, title: 'Preparação', text: 'Organizamos produtos, clientes e pedidos para a estrutura de destino.'},
   {
-    icon: Workflow,
+    title: 'Preparação',
+    text: 'Organizamos produtos, clientes e pedidos para a estrutura de destino.'
+  },
+  {
     title: 'Conexões',
     text: 'Configuramos os serviços definidos no escopo e validamos os fluxos críticos.'
   },
   {
-    icon: Store,
     title: 'Entrada no ar',
     text: 'Revisamos domínio, redirecionamentos e jornada de compra antes da publicação.'
   },
@@ -144,6 +145,56 @@ const integrationCards = [
     description: 'Uma camada de medição planejada para acompanhar campanhas, eventos e conversões.',
     status: 'Em evolução',
     state: 'future',
+  },
+]
+
+const ctaPaths = [
+  {
+    icon: Store,
+    title: 'Comece com autonomia',
+    description: 'Escolha o plano online, ative sua loja e configure catálogo e pagamentos no seu ritmo.',
+    href: '/e-commerce/contratar-loja',
+    action: 'Contratar online',
+  },
+  {
+    icon: Compass,
+    title: 'Implantação acompanhada',
+    description: 'Alinhe migração, integrações e entrada no ar junto com nossa equipe.',
+    href: '/contato',
+    action: 'Conversar com a equipe',
+  },
+]
+
+const exploreLinks = [
+  {
+    title: 'Pagamentos',
+    description: 'Pix, cartão e gateways integrados ao fluxo de pedidos.',
+    href: '/e-commerce/operacao/pagamentos',
+  },
+  {
+    title: 'Frete e logística',
+    description: 'Regras de envio, etiquetas e acompanhamento de entregas.',
+    href: '/e-commerce/operacao/frete-e-logistica',
+  },
+  {
+    title: 'Gestão e ERP',
+    description: 'Integração de estoque, pedidos e emissão fiscal sob projeto.',
+    href: '/e-commerce/operacao/gestao-e-erp',
+  },
+  {
+    title: 'WhatsApp',
+    description: 'Atendimento, histórico e automações ligados à loja.',
+    href: '/e-commerce/operacao/whatsapp',
+  },
+  {
+    title: 'Dados e crescimento',
+    description: 'Medição, base técnica para SEO e leitura operacional.',
+    href: '/e-commerce/operacao/dados-e-crescimento',
+  },
+  {
+    title: 'Migração',
+    description: 'Diagnóstico, preparação e virada de plataforma sem improviso.',
+    href: '/e-commerce/ecossistema/migracao',
   },
 ]
 
@@ -404,14 +455,14 @@ onBeforeUnmount(() => destroyMotion?.())
           <div class="integrations-board" data-resource-reveal>
             <aside class="integrations-hub" aria-label="Núcleo da operação Elínea">
               <div class="integrations-hub__identity">
-                <span><Workflow :size="22" aria-hidden="true"/></span>
-                <div><small>Núcleo central</small><strong>Operação Elínea</strong></div>
+                <small>Núcleo central</small>
+                <strong>Operação Elínea</strong>
               </div>
 
               <div class="integrations-hub__network" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
                 <i>
-                  <Store :size="30"/>
+                  <Store :size="24" :stroke-width="1.8"/>
                 </i>
               </div>
 
@@ -422,9 +473,11 @@ onBeforeUnmount(() => destroyMotion?.())
             <div class="integration-cards" aria-label="Disponibilidade das integrações">
               <article v-for="item in integrationCards" :key="item.title" class="integration-card"
                        :class="`integration-card--${item.state}`">
-                <span class="integration-card__icon"><component :is="item.icon" :size="22" aria-hidden="true"/></span>
-                <div class="integration-card__content"><h3>{{ item.title }}</h3>
-                  <p>{{ item.description }}</p></div>
+                <span class="integration-card__icon"><component :is="item.icon" :size="20" :stroke-width="1.75" aria-hidden="true"/></span>
+                <div class="integration-card__content">
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.description }}</p>
+                </div>
                 <div class="integration-card__status"><i aria-hidden="true"></i><span>{{ item.status }}</span></div>
               </article>
             </div>
@@ -434,41 +487,113 @@ onBeforeUnmount(() => destroyMotion?.())
 
       <section id="migracao" class="chapter resources-migration">
         <div class="site-container">
-          <div class="migration-heading" data-resource-reveal>
-            <p class="site-label">Migração com método</p>
-            <h2 class="site-title">Mudar de plataforma<br>sem improvisar o caminho.</h2>
-            <p class="site-copy">Cada migração começa pelo que já existe. O escopo é validado antes da execução para
+          <header class="migration-heading" data-resource-reveal>
+            <div>
+              <p class="site-label">Migração com método</p>
+              <h2 class="migration-heading__title">Mudar de plataforma<br>sem improvisar o caminho.</h2>
+            </div>
+            <p class="migration-heading__copy">Cada migração começa pelo que já existe. O escopo é validado antes da execução para
               proteger dados, integrações e decisões de SEO.</p>
-          </div>
+          </header>
+
           <div class="migration-track">
+            <span class="migration-track__rail" aria-hidden="true"></span>
             <span class="migration-track__line" aria-hidden="true"></span>
             <article v-for="(step, index) in migrationSteps" :key="step.title" class="migration-step">
-              <span>0{{ index + 1 }}</span>
-              <component :is="step.icon" :size="28" aria-hidden="true"/>
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.text }}</p>
+              <span class="migration-step__dot" aria-hidden="true"></span>
+              <div class="migration-step__card">
+                <span class="migration-step__index">0{{ index + 1 }}</span>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.text }}</p>
+              </div>
             </article>
           </div>
-          <div class="migration-note">
-            <ShieldCheck :size="20"/>
-            <p><strong>Escopo antes da promessa.</strong> Volumes, formatos de dados, redirecionamentos e serviços
-              externos são analisados antes da definição de prazo e investimento.</p></div>
+
+          <aside class="migration-note" data-resource-reveal>
+            <strong>Escopo antes da promessa.</strong>
+            <p>Volumes, formatos de dados, redirecionamentos e serviços externos são analisados antes da definição de prazo e investimento.</p>
+          </aside>
         </div>
       </section>
 
-      <section class="chapter final-cta resources-final">
-        <div class="site-container final-cta__inner" data-resource-reveal>
-          <p class="site-label">A estrutura certa para o próximo movimento</p>
-          <h2 class="site-title">Sua loja.<br>Sua operação.<br>Mais conectadas.</h2>
-          <p>Escolha uma base pronta para vender agora e preparada para incorporar novos recursos conforme o negócio
-            evolui.</p>
-          <div>
-            <MarketingButton variant="primary" href="/e-commerce/precos#planos">Conhecer os planos
-              <template #icon>
-                <ArrowRight :size="18"/>
-              </template>
-            </MarketingButton>
-            <a href="mailto:contato@elinea.com.br">Falar sobre meu projeto</a></div>
+      <section class="resources-final" aria-labelledby="resources-final-title">
+        <div class="site-container resources-final__container">
+          <div class="resources-final__layout">
+            <div class="resources-final__lead" data-resource-reveal>
+              <p class="site-label">A estrutura certa para o próximo movimento</p>
+              <h2 id="resources-final-title" class="resources-final__title">
+                Sua loja. Sua operação. Mais conectadas.
+              </h2>
+              <p class="resources-final__copy">
+                Escolha uma base pronta para vender agora e preparada para incorporar novos recursos conforme o negócio evolui.
+              </p>
+
+              <div class="resources-final__actions">
+                <MarketingButton variant="primary" href="/e-commerce/precos#planos">
+                  Conhecer os planos
+                  <template #icon>
+                    <ArrowRight :size="17" aria-hidden="true"/>
+                  </template>
+                </MarketingButton>
+                <MarketingTextButton tone="light" href="mailto:contato@elinea.com.br">
+                  Falar sobre meu projeto
+                </MarketingTextButton>
+              </div>
+            </div>
+
+            <div class="resources-final__paths" data-resource-reveal>
+              <NuxtLink
+                v-for="item in ctaPaths"
+                :key="item.title"
+                :to="item.href"
+                class="resources-final__path"
+              >
+                <div class="resources-final__path-top">
+                  <span class="resources-final__path-icon" aria-hidden="true">
+                    <component :is="item.icon" :size="20" :stroke-width="1.8"/>
+                  </span>
+                  <ArrowUpRight :size="18" class="resources-final__path-arrow" aria-hidden="true"/>
+                </div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+                <span class="resources-final__path-action">{{ item.action }}</span>
+              </NuxtLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="resources-explore" aria-labelledby="resources-explore-title">
+        <div class="site-container resources-explore__layout">
+          <header class="resources-explore__intro" data-resource-reveal>
+            <p class="site-label">Explore por frente</p>
+            <h2 id="resources-explore-title" class="resources-explore__title">
+              Quer ver cada parte em detalhe?
+            </h2>
+            <p class="resources-explore__copy">
+              Acesse as páginas dedicadas de cada área da operação para entender o escopo, as integrações e como tudo se conecta no dia a dia.
+            </p>
+            <div class="resources-explore__cta">
+              <MarketingTextButton href="/e-commerce/plataforma">
+                Conhecer a plataforma
+              </MarketingTextButton>
+            </div>
+          </header>
+
+          <div class="resources-explore__grid" data-resource-reveal>
+            <NuxtLink
+              v-for="link in exploreLinks"
+              :key="link.href"
+              :to="link.href"
+              class="resources-explore__card"
+            >
+              <div class="resources-explore__card-head">
+                <h3>{{ link.title }}</h3>
+                <ArrowUpRight :size="17" class="resources-explore__card-arrow" aria-hidden="true"/>
+              </div>
+              <p>{{ link.description }}</p>
+            </NuxtLink>
+          </div>
         </div>
       </section>
     </main>
@@ -1202,93 +1327,67 @@ onBeforeUnmount(() => destroyMotion?.())
 
 .integrations-board {
   display: grid;
-  margin-top: clamp(3rem, 6vw, 5.5rem);
-  padding: .75rem;
-  grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr);
-  gap: .75rem;
-  border-radius: 32px;
-  background: #091713;
-  box-shadow: 0 42px 90px -62px rgba(3, 22, 15, .75);
+  margin-top: clamp(3rem, 5.5vw, 4.75rem);
+  grid-template-columns: minmax(300px, .76fr) minmax(0, 1.24fr);
+  gap: clamp(1.15rem, 2.2vw, 1.75rem);
+  align-items: stretch;
 }
 
 .integrations-hub {
   position: relative;
   display: flex;
   overflow: hidden;
-  min-height: 650px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  min-height: 580px;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
   flex-direction: column;
-  border-radius: 24px;
-  background: radial-gradient(circle at 50% 46%, rgba(92, 221, 164, .18), transparent 30%), #10271f;
+  border-radius: 20px;
+  background: #0e1e18;
   color: white;
-  isolation: isolate;
-}
-
-.integrations-hub::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
-  background-size: 42px 42px;
-  content: '';
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
 
 .integrations-hub__identity {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-}
-
-.integrations-hub__identity > span {
   display: grid;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(92, 221, 164, .25);
-  border-radius: 14px;
-  background: rgba(92, 221, 164, .1);
-  color: var(--green-bright);
-}
-
-.integrations-hub__identity div {
-  display: grid;
-  gap: .12rem;
+  gap: 0.25rem;
 }
 
 .integrations-hub__identity small {
-  color: rgba(255, 255, 255, .46);
-  font-size: .6rem;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .integrations-hub__identity strong {
-  font-size: var(--aux-title-size);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .integrations-hub__network {
   position: relative;
-  width: min(78%, 280px);
+  width: min(78%, 272px);
   margin: auto;
   aspect-ratio: 1;
-  border: 1px solid rgba(92, 221, 164, .18);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 50%;
 }
 
 .integrations-hub__network::before, .integrations-hub__network::after {
   position: absolute;
-  border: 1px solid rgba(92, 221, 164, .12);
   border-radius: 50%;
   content: '';
 }
 
 .integrations-hub__network::before {
-  inset: 14%;
+  inset: 16%;
+  border: 1px solid rgba(255, 255, 255, 0.075);
 }
 
 .integrations-hub__network::after {
-  inset: 29%;
+  inset: 32%;
+  border: 1px solid rgba(92, 221, 164, 0.16);
 }
 
 .integrations-hub__network > i {
@@ -1296,13 +1395,13 @@ onBeforeUnmount(() => destroyMotion?.())
   z-index: 2;
   inset: 50% auto auto 50%;
   display: grid;
-  width: 72px;
-  height: 72px;
+  width: 62px;
+  height: 62px;
   place-items: center;
-  border-radius: 22px;
+  border-radius: 50%;
   background: var(--green);
   color: white;
-  box-shadow: 0 18px 45px -20px rgba(92, 221, 164, .9);
+  box-shadow: 0 0 0 8px rgba(6, 126, 81, 0.14);
   transform: translate(-50%, -50%);
 }
 
@@ -1320,44 +1419,57 @@ onBeforeUnmount(() => destroyMotion?.())
   position: absolute;
   top: 0;
   left: 50%;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #17372c;
+  width: var(--dot-size, 7px);
+  height: var(--dot-size, 7px);
   border-radius: 50%;
-  background: var(--green-bright);
-  box-shadow: 0 0 0 5px rgba(92, 221, 164, .08);
+  background: var(--dot-color, rgba(255, 255, 255, 0.56));
   content: '';
   transform: translate(-50%, -50%);
 }
 
 .integrations-hub__network > span:nth-child(1) {
+  inset: 32%;
+  --dot-size: 8px;
+  --dot-color: var(--green-bright);
   --orbit-start: -30deg;
   --orbit-turn: 360deg;
-  --orbit-duration: 38s;
+  --orbit-duration: 30s;
 }
 
 .integrations-hub__network > span:nth-child(2) {
-  --orbit-start: 58deg;
+  inset: 16%;
+  --dot-size: 7px;
+  --dot-color: rgba(255, 255, 255, 0.72);
+  --orbit-start: 62deg;
   --orbit-turn: -360deg;
-  --orbit-duration: 49s;
+  --orbit-duration: 44s;
 }
 
 .integrations-hub__network > span:nth-child(3) {
-  --orbit-start: 135deg;
+  inset: 16%;
+  --dot-size: 7px;
+  --dot-color: rgba(255, 255, 255, 0.48);
+  --orbit-start: 225deg;
   --orbit-turn: 360deg;
-  --orbit-duration: 57s;
+  --orbit-duration: 54s;
 }
 
 .integrations-hub__network > span:nth-child(4) {
-  --orbit-start: 204deg;
+  inset: 0;
+  --dot-size: 6px;
+  --dot-color: rgba(255, 255, 255, 0.38);
+  --orbit-start: 145deg;
   --orbit-turn: -360deg;
-  --orbit-duration: 43s;
+  --orbit-duration: 62s;
 }
 
 .integrations-hub__network > span:nth-child(5) {
-  --orbit-start: -87deg;
+  inset: 0;
+  --dot-size: 6px;
+  --dot-color: rgba(255, 255, 255, 0.24);
+  --orbit-start: -84deg;
   --orbit-turn: 360deg;
-  --orbit-duration: 52s;
+  --orbit-duration: 72s;
 }
 
 .integrations-hub__network:hover > span {
@@ -1374,218 +1486,507 @@ onBeforeUnmount(() => destroyMotion?.())
 }
 
 .integrations-hub > p {
-  max-width: 26rem;
-  color: rgba(255, 255, 255, .58);
-  font-size: var(--description-size);
-  line-height: 1.7;
+  max-width: 30ch;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .integration-cards {
   display: grid;
-  gap: .5rem;
+  gap: 0.65rem;
 }
 
 .integration-card {
   position: relative;
   display: grid;
-  min-height: 124px;
-  padding: 1.25rem 1.4rem;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
+  padding: 1.35rem 1.6rem;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   gap: 1.15rem;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, .05);
-  border-radius: 19px;
-  background: #f7faf8;
-  color: var(--ink);
+  align-items: start;
+  border: 0;
+  border-radius: 16px;
+  background: #0e1e18;
+  color: #ffffff;
+  transition: background-color 0.22s ease;
+}
+
+.integration-card:hover {
+  background: #132720;
 }
 
 .integration-card__icon {
-  display: grid;
-  width: 52px;
-  height: 52px;
-  place-items: center;
-  border-radius: 16px;
-  background: #e7efeb;
-  color: #385248;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  margin-top: 0.1rem;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.56);
 }
 
 .integration-card__content h3 {
-  font-size: var(--aux-title-size);
-  letter-spacing: -.015em;
+  color: #ffffff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .integration-card__content p {
-  max-width: 39rem;
-  margin-top: .38rem;
-  color: #60726a;
-  font-size: var(--description-size);
-  line-height: 1.55;
+  max-width: 48ch;
+  margin-top: 0.35rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.925rem;
+  line-height: 1.56;
+  text-wrap: pretty;
 }
 
 .integration-card__status {
   display: inline-flex;
   min-width: max-content;
-  padding: .58rem .72rem;
+  margin-top: 0.18rem;
   align-items: center;
-  gap: .5rem;
-  border: 1px solid #d6e0db;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .72);
-  color: #53645d;
-  font-size: .8rem;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
 .integration-card__status i {
-  width: 7px;
-  height: 7px;
+  display: none;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #8a9b94;
+  background: var(--green-bright);
 }
 
 .integration-card--live {
-  border-color: rgba(7, 148, 94, .2);
-  background: #dcf6e9;
+  background: #112a20;
+}
+
+.integration-card--live:hover {
+  background: #153428;
 }
 
 .integration-card--live .integration-card__icon {
-  background: var(--green);
-  color: white;
+  color: var(--green-bright);
 }
 
 .integration-card--live .integration-card__status {
-  border-color: rgba(7, 148, 94, .18);
-  color: #066a46;
+  color: var(--green-bright);
+  font-weight: 600;
 }
 
 .integration-card--live .integration-card__status i {
-  background: var(--green);
-  box-shadow: 0 0 0 4px rgba(7, 148, 94, .1);
-}
-
-.integration-card--plan .integration-card__icon {
-  background: #e8efe9;
-  color: #41634f;
-}
-
-.integration-card--setup .integration-card__icon {
-  background: #e8edf2;
-  color: #456078;
-}
-
-.integration-card--custom .integration-card__icon {
-  background: #eeeae2;
-  color: #6e5d43;
+  display: block;
 }
 
 .integration-card--future {
-  background: #eef1ef;
+  background: rgba(14, 30, 24, 0.62);
+}
+
+.integration-card--future:hover {
+  background: rgba(19, 39, 32, 0.78);
 }
 
 .integration-card--future .integration-card__icon {
-  background: #e1e5e3;
-  color: #68756f;
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.integration-card--future .integration-card__content h3 {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.integration-card--future .integration-card__content p {
+  color: rgba(255, 255, 255, 0.48);
 }
 
 .integration-card--future .integration-card__status {
-  border-style: dashed;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .resources-migration {
-  background: #f9fbfa;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background: #f2f5f3;
 }
 
 .migration-heading {
-  max-width: 80rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.78fr);
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  align-items: end;
 }
 
-.migration-heading .site-title {
-  margin-top: 1.2rem;
+.migration-heading__title {
+  margin-top: 0.85rem;
+  color: var(--ink);
+  font-size: clamp(2.15rem, 3.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.migration-heading .site-copy {
-  max-width: 44rem;
+.migration-heading__copy {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 1.025rem;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .migration-track {
   position: relative;
   display: grid;
-  margin-top: clamp(3.5rem, 6vw, 6rem);
-  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(3rem, 5.5vw, 4.75rem);
+  padding-top: 2.15rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.migration-track__rail,
+.migration-track__line {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+}
+
+.migration-track__rail {
+  background: rgba(13, 23, 21, 0.09);
 }
 
 .migration-track__line {
+  background: var(--green);
+}
+
+.migration-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.migration-step__dot {
   position: absolute;
-  top: 25px;
-  right: calc(25% - 25px);
-  left: 25px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--green), var(--green-bright));
-}
-
-.migration-track article {
-  position: relative;
-  padding-right: clamp(1rem, 3vw, 3rem);
-}
-
-.migration-track article > span {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 50px;
-  height: 50px;
-  place-items: center;
-  border: 1px solid #bfd0c7;
+  top: -2.15rem;
+  left: 1.65rem;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #f9fbfa;
-  color: var(--green);
-  font-size: .67rem;
-  font-weight: 500;
+  background: var(--green);
+  box-shadow: 0 0 0 4px #f2f5f3;
 }
 
-.migration-track article > svg {
-  margin-top: 2rem;
-  color: var(--green);
+.migration-step__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.65rem 1.65rem 1.8rem;
+  border-radius: 16px;
+  background: #ffffff;
 }
 
-.migration-track h3 {
-  margin-top: 1rem;
-  font-size: var(--aux-title-size);
+.migration-step__index {
+  color: #067e51;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
-.migration-track p {
-  max-width: 15rem;
-  margin-top: .65rem;
+.migration-step__card h3 {
+  margin-top: 1.05rem;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.migration-step__card p {
+  margin-top: 0.65rem;
   color: var(--muted);
-  font-size: var(--description-size);
+  font-size: 0.9375rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .migration-note {
-  display: flex;
-  max-width: 820px;
-  margin-top: clamp(3rem, 5vw, 5rem);
-  padding: 1.2rem 1.4rem;
-  align-items: flex-start;
-  gap: .8rem;
-  border-left: 3px solid var(--green);
-  background: #edf5f1;
-  color: var(--muted);
-  font-size: var(--description-size);
-  line-height: 1.65;
-}
-
-.migration-note svg {
-  flex: 0 0 auto;
-  color: var(--green);
+  display: grid;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 1.45rem 1.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.65rem 2.25rem;
+  border-radius: 14px;
+  background: #e7eee9;
 }
 
 .migration-note strong {
   color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.9625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.migration-note p {
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  text-wrap: pretty;
 }
 
 .resources-final {
-  background: radial-gradient(circle at 68% 38%, rgba(92, 221, 164, .16), transparent 28%), #071713;
+  --cta-heading: clamp(2.4rem, 4.8vw, 4.25rem);
+  --cta-body: 1.0625rem;
+  --cta-sm: 0.875rem;
+  --elinea-marketing-button-primary: #067e51;
+  --elinea-marketing-button-primary-hover: #066a46;
+  padding-block: clamp(5rem, 9.5vw, 8.5rem);
+  background: var(--ink);
+  color: #f4f7f5;
+}
+
+.resources-final .site-label {
+  color: var(--green-bright);
+}
+
+.resources-final__container {
+  max-width: 1280px;
+}
+
+.resources-final__layout {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.resources-final__title {
+  max-width: 13ch;
+  margin-top: 0.9rem;
+  color: #ffffff;
+  font-size: var(--cta-heading);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.resources-final__copy {
+  max-width: 42ch;
+  margin-top: 1.4rem;
+  color: rgba(244, 247, 245, 0.74);
+  font-size: var(--cta-body);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.resources-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.resources-final__paths {
+  display: grid;
+  gap: 1rem;
+}
+
+.resources-final__path {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem 1.75rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.24s ease;
+}
+
+.resources-final__path:hover {
+  background: #0d3a2c;
+}
+
+.resources-final__path:focus-visible {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 2px;
+}
+
+.resources-final__path-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.resources-final__path-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: rgba(92, 221, 164, 0.12);
+  color: var(--green-bright);
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.resources-final__path:hover .resources-final__path-icon {
+  background: #067e51;
+  color: #ffffff;
+}
+
+.resources-final__path-arrow {
+  color: rgba(244, 247, 245, 0.45);
+  transition: color 0.24s ease, transform 0.24s ease;
+}
+
+.resources-final__path:hover .resources-final__path-arrow {
+  color: var(--green-bright);
+  transform: translate(2px, -2px);
+}
+
+.resources-final__path h3 {
+  margin-top: 1.25rem;
+  color: #ffffff;
+  font-size: var(--cta-body);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.resources-final__path p {
+  margin-top: 0.45rem;
+  color: rgba(244, 247, 245, 0.7);
+  font-size: var(--cta-sm);
+  line-height: 1.56;
+  max-width: 40ch;
+}
+
+.resources-final__path-action {
+  margin-top: 1.15rem;
+  color: var(--green-bright);
+  font-size: var(--cta-sm);
+  font-weight: 600;
+}
+
+@media (min-width: 960px) {
+  .resources-final__layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+}
+
+.resources-explore {
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background: var(--warm-white);
+}
+
+.resources-explore__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+  align-items: start;
+}
+
+.resources-explore__intro {
+  position: sticky;
+  top: 7.5rem;
+}
+
+.resources-explore__title {
+  margin-top: 0.85rem;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.3vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.resources-explore__copy {
+  max-width: 36ch;
+  margin-top: 1.15rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.resources-explore__cta {
+  margin-top: 1.75rem;
+}
+
+.resources-explore__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.resources-explore__card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.6rem;
+  border-radius: 16px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.resources-explore__card:hover {
+  background: #fbfdfb;
+  box-shadow: 0 18px 36px -28px rgba(10, 21, 18, 0.22);
+}
+
+.resources-explore__card:focus-visible {
+  outline: 2px solid #067e51;
+  outline-offset: 2px;
+}
+
+.resources-explore__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.resources-explore__card h3 {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.resources-explore__card-arrow {
+  flex: none;
+  color: rgba(13, 23, 21, 0.34);
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.resources-explore__card:hover .resources-explore__card-arrow {
+  color: #067e51;
+  transform: translate(2px, -2px);
+}
+
+.resources-explore__card p {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.56;
+  text-wrap: pretty;
 }
 
 @media (max-width: 1080px) {
@@ -1698,16 +2099,34 @@ onBeforeUnmount(() => destroyMotion?.())
     width: min(55%, 235px);
   }
 
-  .migration-track {
-    grid-template-columns: repeat(2, 1fr);
+  .migration-heading {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
-  .migration-track__line {
+  .migration-track {
+    padding-top: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .migration-track__rail,
+  .migration-track__line,
+  .migration-step__dot {
     display: none;
   }
 
-  .migration-track {
-    gap: 2.5rem 1rem;
+  .migration-note {
+    grid-template-columns: 1fr;
+  }
+
+  .resources-explore__layout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .resources-explore__intro {
+    position: static;
   }
 }
 
@@ -1865,15 +2284,14 @@ onBeforeUnmount(() => destroyMotion?.())
   }
 
   .integrations-board {
-    margin-inline: calc(var(--gutter) * -.35);
-    padding: .5rem;
-    border-radius: 25px;
+    margin-top: 2.25rem;
+    gap: 1rem;
   }
 
   .integrations-hub {
     min-height: 340px;
-    padding: 1.3rem;
-    border-radius: 19px;
+    padding: 1.45rem;
+    border-radius: 16px;
   }
 
   .integrations-hub__network {
@@ -1881,49 +2299,64 @@ onBeforeUnmount(() => destroyMotion?.())
   }
 
   .integrations-hub__network > i {
-    width: 62px;
-    height: 62px;
-    border-radius: 18px;
+    width: 54px;
+    height: 54px;
   }
 
   .integration-card {
-    min-height: 0;
-    padding: 1.15rem;
-    grid-template-columns: 46px minmax(0, 1fr);
-    gap: .8rem 1rem;
-    border-radius: 17px;
+    padding: 1.2rem 1.25rem;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: .55rem .9rem;
+    border-radius: 14px;
   }
 
   .integration-card__icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
+    width: 24px;
+    height: 24px;
   }
 
   .integration-card__status {
     grid-column: 2;
     justify-self: start;
+    margin-top: 0.35rem;
+  }
+
+  .resources-migration {
+    padding-block: 4.5rem;
   }
 
   .migration-track {
+    margin-top: 2.25rem;
     grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 
-  .migration-track article {
-    display: grid;
-    grid-template-columns: 50px 32px 1fr;
-    column-gap: .8rem;
-    align-items: center;
+  .migration-step__card {
+    padding: 1.4rem;
+    border-radius: 14px;
   }
 
-  .migration-track article > svg, .migration-track h3 {
-    margin-top: 0;
+  .migration-note {
+    padding: 1.25rem 1.35rem;
   }
 
-  .migration-track p {
-    max-width: none;
-    margin: .7rem 0 0 82px;
-    grid-column: 1 / -1;
+  .resources-final__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .resources-explore {
+    padding-block: 4.5rem;
+  }
+
+  .resources-explore__grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .resources-explore__card {
+    padding: 1.35rem 1.4rem;
+    border-radius: 14px;
   }
 }
 
