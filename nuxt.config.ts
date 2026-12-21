@@ -8,8 +8,8 @@ const coreApiBase = runtimeEnv?.NUXT_PUBLIC_CORE_API_BASE || ''
 const billingApiBase = runtimeEnv?.NUXT_PUBLIC_BILLING_API_BASE || ''
 const siteUrl = new URL(runtimeEnv?.NUXT_PUBLIC_SITE_URL || 'https://elinea.com.br').origin
 const hubUrl = runtimeEnv?.NUXT_PUBLIC_HUB_URL || ''
-const facebookUrl = runtimeEnv?.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/'
-const instagramUrl = runtimeEnv?.NUXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/'
+const facebookUrl = runtimeEnv?.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/genios.midia/'
+const instagramUrl = runtimeEnv?.NUXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/genios.midia/'
 const { resolve } = createResolver(import.meta.url)
 const localPackages = {
   '@elinea/ui/marketing': resolve('../elinea-ui/src/marketing.ts'),
