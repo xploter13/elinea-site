@@ -25,11 +25,6 @@ const tagline = computed(() => isInstitutional.value
           </NuxtLink>
           <p class="footer-brand__tagline">{{ tagline }}</p>
           <a class="footer-contact" href="mailto:contato@elinea.com.br">contato@elinea.com.br</a>
-          <div class="footer-company">
-            <p v-if="config.public.privacy.cnpj">CNPJ: {{ config.public.privacy.cnpj }}</p>
-            <p v-else>CNPJ: 00.000.000/0000-00 <span class="footer-company__placeholder">(provisório)</span></p>
-            <address>{{ config.public.privacy.address || 'Endereço a informar' }}</address>
-          </div>
           <div class="footer-social" role="group" aria-label="Redes sociais da Elínea">
             <h2>Redes Sociais</h2>
             <div>
