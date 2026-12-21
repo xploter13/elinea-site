@@ -1,24 +1,29 @@
 <script setup lang="ts">
+import { termsAcceptancePayload } from '~/data/serviceTerms'
+import { isValidCpf, normalizeCpf } from '~/utils/cpf'
 import { ArrowLeft, ArrowRight, Check, LockKeyhole } from '@lucide/vue'
 import { formatPlanMoney, type BillingInterval, type Plan } from '~/data/plans'
 
-type Field = 'owner_name' | 'owner_email' | 'phone' | 'store_name' | 'segment'
-type CheckoutResponse = { checkout_url: string }
+type DataField = 'owner_cpf' | 'owner_name' | 'owner_email' | 'phone' | 'store_name' | 'segment'
+type Field = DataField | 'terms_accepted'
 
 const route = useRoute()
-const config = useRuntimeConfig()
+const api = usePublicCommerceApi()
 const { data: plans, pending: plansPending, error: plansError, refresh: refreshPlans } = usePublicPlans()
+const { document: serviceTerms, refresh: refreshTerms, error: termsLoadingError } = useServiceTerms()
 const selectedSlug = ref('')
 const selectedInterval = ref<BillingInterval>('monthly')
 const selectedPlan = computed<Plan | undefined>(() => plans.value.find(plan => plan.slug === selectedSlug.value))
 const canCheckout = computed(() => !!selectedPlan.value && (selectedInterval.value === 'yearly' ? selectedPlan.value.can_checkout_yearly : selectedPlan.value.can_checkout_monthly))
 const recurringAmount = computed(() => selectedInterval.value === 'yearly' ? selectedPlan.value?.yearly_amount : selectedPlan.value?.monthly_amount)
 const firstPayment = computed(() => (recurringAmount.value ?? 0) + (selectedPlan.value?.implementation_amount ?? 0))
-const form = reactive({ owner_name: '', owner_email: '', phone: '', store_name: '', segment: '' })
+const form = reactive({ owner_name: '', owner_email: '', owner_cpf: '', phone: '', store_name: '', segment: '' })
 const errors = reactive<Partial<Record<Field, string>>>({})
+const termsAccepted = ref(false)
 const submitting = ref(false)
 const submitError = ref('')
-const errorSummary = ref<HTMLElement | null>(null)
+const checkoutForm = ref<HTMLFormElement | null>(null)
+const coreCompany = useTemplateRef('coreCompany')
 
 watch(() => route.query.plano, value => {
   selectedSlug.value = typeof value === 'string' ? value : ''
@@ -30,13 +35,14 @@ watch(() => route.query.periodo, value => {
 const money = (value: number, currency = 'brl') => formatPlanMoney(value, currency)
 
 const requiredMessages: Partial<Record<Field, string>> = {
-  owner_name: 'Informe seu nome.', owner_email: 'Informe o e-mail.', store_name: 'Informe o nome da loja.', segment: 'Informe o segmento.',
+  owner_cpf: 'Informe o CPF do responsável.', owner_name: 'Informe seu nome.', owner_email: 'Informe o e-mail.', store_name: 'Informe o nome da loja.', segment: 'Informe o segmento.',
 }
 
-function validateField(field: Field) {
+function validateField(field: DataField) {
   const value = form[field].trim()
   delete errors[field]
   if (field !== 'phone' && !value) errors[field] = requiredMessages[field]
+  else if (field === 'owner_cpf' && !isValidCpf(value)) errors[field] = 'Informe um CPF válido.'
   else if (field === 'owner_email' && !/^\S+@\S+\.\S+$/.test(value)) errors[field] = 'Informe um e-mail válido.'
   else if (value.length > (field === 'segment' ? 100 : field === 'phone' ? 30 : 255)) errors[field] = 'O texto é longo demais.'
   return !errors[field]
@@ -45,17 +51,21 @@ function validateField(field: Field) {
 async function submitCheckout() {
   submitError.value = ''
   const plan = selectedPlan.value
+  const acceptedDocument = serviceTerms.value
+  const companyChoice = coreCompany.value
   if (!plan || !canCheckout.value) return
-  const valid = (Object.keys(form) as Field[]).map(validateField).every(Boolean)
-  if (!valid) {
+  const valid = (Object.keys(form) as DataField[]).map(validateField).every(Boolean)
+  if (!acceptedDocument || termsLoadingError.value || !termsAccepted.value) errors.terms_accepted = 'Para continuar, leia e aceite os Termos de Uso e Contratação.'
+  else delete errors.terms_accepted
+  if (!valid || !termsAccepted.value || !acceptedDocument || termsLoadingError.value) {
     await nextTick()
-    errorSummary.value?.focus()
+    checkoutForm.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     return
   }
 
   submitting.value = true
   try {
-    await refreshPlans()
+    await Promise.all([refreshPlans(), refreshTerms()])
     if (plansError.value) {
       submitError.value = 'Não foi possível confirmar os valores agora. Tente novamente.'
       return
@@ -68,32 +78,59 @@ async function submitCheckout() {
       return
     }
 
+    if (termsLoadingError.value || !serviceTerms.value || serviceTerms.value.sha256 !== acceptedDocument.sha256 || !termsAccepted.value) {
+      errors.terms_accepted = 'Confira as condições do plano e aceite os termos para continuar.'
+      return
+    }
     const origin = window.location.origin
-    const checkout = await $fetch<CheckoutResponse>(`${config.public.apiBase}/implementation-checkouts`, {
-      method: 'POST',
-      body: {
-        plan_id: currentPlan.id,
-        interval: selectedInterval.value,
-        owner_name: form.owner_name.trim(),
-        owner_email: form.owner_email.trim(),
-        phone: form.phone.trim() || null,
-        store_name: form.store_name.trim(),
-        segment: form.segment.trim(),
-        success_url: `${origin}/compra-concluida`,
-        cancel_url: `${origin}/criar-loja?plano=${encodeURIComponent(plan.slug)}&periodo=${selectedInterval.value}`,
-      },
+    const provisioningToken = await companyChoice?.issueToken()
+    const checkout = await api.implementationCheckouts.create({
+      ...(provisioningToken ? { core_provisioning_token: provisioningToken } : {}),
+      ...termsAcceptancePayload(termsAccepted.value, acceptedDocument),
+      plan_id: currentPlan.id,
+      interval: selectedInterval.value,
+      owner_name: form.owner_name.trim(),
+      owner_email: form.owner_email.trim(),
+      owner_cpf: normalizeCpf(form.owner_cpf),
+      phone: form.phone.trim() || null,
+      store_name: form.store_name.trim(),
+      segment: form.segment.trim(),
+      success_url: `${origin}/compra-concluida`,
+      cancel_url: `${origin}/e-commerce/contratar-loja?plano=${encodeURIComponent(plan.slug)}&periodo=${selectedInterval.value}`,
     })
     window.location.assign(checkout.checkout_url)
   } catch (error) {
     const data = typeof error === 'object' && error && 'data' in error ? (error as { data?: { message?: string, errors?: Record<string, string[]> } }).data : undefined
-    submitError.value = data?.errors ? Object.values(data.errors).flat()[0] || 'Não foi possível iniciar o pagamento.' : data?.message || 'Não foi possível iniciar o pagamento. Tente novamente.'
+    const generalErrors: string[] = []
+    let hasFieldErrors = false
+    if (data?.errors) {
+      for (const [field, messages] of Object.entries(data.errors)) {
+        if (field in form) {
+          errors[field as Field] = messages[0] ?? 'Revise este campo.'
+          hasFieldErrors = true
+        } else if (field.startsWith('terms_')) {
+          termsAccepted.value = false
+          errors.terms_accepted = messages[0] ?? 'Revise os termos e confirme o aceite.'
+          hasFieldErrors = true
+        } else generalErrors.push(...messages)
+      }
+      if (Object.keys(data.errors).some(field => field.startsWith('terms_'))) await refreshTerms()
+      await nextTick()
+      checkoutForm.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    }
+    submitError.value = generalErrors[0] || (hasFieldErrors ? '' : data?.message || 'Não foi possível iniciar o pagamento. Tente novamente.')
   } finally {
     submitting.value = false
   }
 }
 
+watch([selectedSlug, selectedInterval, () => selectedPlan.value?.monthly_amount, () => selectedPlan.value?.yearly_amount, () => selectedPlan.value?.implementation_amount], () => {
+  termsAccepted.value = false
+  delete errors.terms_accepted
+})
+
 useSeoMeta({
-  title: 'Criar minha loja — Elínea',
+  title: 'Contratar loja | Elínea E-commerce',
   description: 'Escolha seu plano e informe os dados da sua loja para iniciar a implantação com a Elínea.',
   robots: 'noindex, nofollow',
 })
@@ -106,7 +143,7 @@ useSeoMeta({
     <main id="conteudo" class="create-store-main">
       <div class="site-container create-store-layout">
         <div class="create-store-intro">
-          <NuxtLink to="/precos#planos" class="create-store-back"><ArrowLeft :size="17" aria-hidden="true" /> Voltar aos planos</NuxtLink>
+          <NuxtLink to="/e-commerce/precos#planos" class="create-store-back"><ArrowLeft :size="17" aria-hidden="true" /> Voltar aos planos</NuxtLink>
           <p class="create-store-kicker">Comece sua loja</p>
           <h1>Vamos criar sua loja.</h1>
           <p>Escolha o plano, confira os valores e conte um pouco sobre o seu negócio antes de continuar.</p>
@@ -130,13 +167,13 @@ useSeoMeta({
               <div><dt>{{ selectedInterval === 'yearly' ? 'Anualidade' : 'Mensalidade' }}</dt><dd>{{ recurringAmount == null ? 'Sob consulta' : `${money(recurringAmount, selectedPlan.currency)} / ${selectedInterval === 'yearly' ? 'ano' : 'mês'}` }}</dd></div>
               <div><dt>Implantação</dt><dd>{{ selectedPlan.implementation_amount === null ? 'Sob consulta' : selectedPlan.implementation_amount === 0 ? 'Grátis' : money(selectedPlan.implementation_amount, selectedPlan.currency) }}</dd></div>
             </dl>
-            <p class="create-store-summary__includes">Módulos e recursos cadastrados</p>
+            <p class="create-store-summary__includes">{{ selectedPlan.feature_label ?? 'Inclui' }}</p>
             <ul>
               <li v-for="feature in selectedPlan.features.slice(0, 4)" :key="feature"><Check :size="16" aria-hidden="true" />{{ feature }}</li>
             </ul>
           </template>
           <p v-else-if="!plansPending && !plansError" class="create-store-summary__empty">Os valores e recursos do plano escolhido aparecem aqui.</p>
-          <NuxtLink to="/precos#planos" class="create-store-compare">Comparar planos <ArrowRight :size="16" aria-hidden="true" /></NuxtLink>
+          <NuxtLink to="/e-commerce/precos#planos" class="create-store-compare">Comparar planos <ArrowRight :size="16" aria-hidden="true" /></NuxtLink>
         </aside>
 
         <section class="create-store-form-area" aria-labelledby="create-store-form-title">
@@ -147,7 +184,7 @@ useSeoMeta({
             <p v-else>Escolha um plano para ver como dar o próximo passo.</p>
           </div>
 
-          <div v-if="plansPending" class="create-store-notice" role="status">Carregando os planos disponíveis...</div>
+          <div v-if="plansPending && !plans.length" class="create-store-notice" role="status">Carregando os planos disponíveis...</div>
           <div v-else-if="plansError" class="create-store-notice" role="alert">Não foi possível consultar os planos. <button type="button" @click="() => refreshPlans()">Tentar novamente</button></div>
           <div v-else-if="!selectedPlan" class="create-store-notice">Selecione um plano no resumo para continuar.</div>
           <div v-else-if="!canCheckout" class="create-store-notice">
@@ -155,19 +192,19 @@ useSeoMeta({
             <p>Este plano não possui contratação online para o período escolhido. Entre em contato para conhecer o próximo passo.</p>
             <a :href="`mailto:contato@elinea.com.br?subject=${encodeURIComponent(`Interesse no plano ${selectedPlan.name}`)}`" class="create-store-contact">Falar com a equipe <ArrowRight :size="17" aria-hidden="true" /></a>
           </div>
-          <form v-else class="create-store-form" novalidate @submit.prevent="submitCheckout">
-            <div v-if="Object.keys(errors).length" ref="errorSummary" class="create-store-error-summary" role="alert" tabindex="-1">
-              <strong>Confira os campos indicados.</strong>
-              <a v-for="field in (Object.keys(errors) as Field[])" :key="field" :href="`#create-store-${field}`">{{ errors[field] }}</a>
-            </div>
+          <form v-else ref="checkoutForm" class="create-store-form" novalidate @submit.prevent="submitCheckout">
             <div class="create-store-fields">
               <label for="create-store-owner_name"><span>Seu nome <b>*</b></span><input id="create-store-owner_name" v-model="form.owner_name" autocomplete="name" required :aria-invalid="!!errors.owner_name" :aria-describedby="errors.owner_name ? 'error-owner_name' : undefined" @blur="validateField('owner_name')" @input="delete errors.owner_name"><small v-if="errors.owner_name" id="error-owner_name">{{ errors.owner_name }}</small></label>
               <label for="create-store-owner_email"><span>E-mail <b>*</b></span><input id="create-store-owner_email" v-model="form.owner_email" type="email" autocomplete="email" required :aria-invalid="!!errors.owner_email" :aria-describedby="errors.owner_email ? 'error-owner_email' : undefined" @blur="validateField('owner_email')" @input="delete errors.owner_email"><small v-if="errors.owner_email" id="error-owner_email">{{ errors.owner_email }}</small></label>
+              <label for="create-store-owner_cpf"><span>CPF do responsável <b>*</b></span><input id="create-store-owner_cpf" v-model="form.owner_cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required :aria-invalid="!!errors.owner_cpf" :aria-describedby="errors.owner_cpf ? 'error-owner_cpf' : undefined" @blur="validateField('owner_cpf')" @input="delete errors.owner_cpf"><small v-if="errors.owner_cpf" id="error-owner_cpf">{{ errors.owner_cpf }}</small></label>
               <label for="create-store-phone"><span>Telefone <em>opcional</em></span><input id="create-store-phone" v-model="form.phone" type="tel" autocomplete="tel" :aria-invalid="!!errors.phone" :aria-describedby="errors.phone ? 'error-phone' : undefined" @blur="validateField('phone')" @input="delete errors.phone"><small v-if="errors.phone" id="error-phone">{{ errors.phone }}</small></label>
               <label for="create-store-segment"><span>Segmento <b>*</b></span><input id="create-store-segment" v-model="form.segment" required placeholder="Ex.: moda, farmácia, papelaria" :aria-invalid="!!errors.segment" :aria-describedby="errors.segment ? 'error-segment' : undefined" @blur="validateField('segment')" @input="delete errors.segment"><small v-if="errors.segment" id="error-segment">{{ errors.segment }}</small></label>
               <label class="create-store-field-wide" for="create-store-store_name"><span>Nome da loja <b>*</b></span><input id="create-store-store_name" v-model="form.store_name" autocomplete="organization" required :aria-invalid="!!errors.store_name" :aria-describedby="errors.store_name ? 'error-store_name' : undefined" @blur="validateField('store_name')" @input="delete errors.store_name"><small v-if="errors.store_name" id="error-store_name">{{ errors.store_name }}</small></label>
             </div>
             <p v-if="submitError" class="create-store-submit-error" role="alert">{{ submitError }} <a href="mailto:contato@elinea.com.br">Falar com a equipe</a></p>
+            <SitePrivacyNotice />
+            <PricingCoreCompanyChoice ref="coreCompany" :disabled="submitting" />
+            <SiteTermsAcceptance id="create-store-terms_accepted" v-model="termsAccepted" :error="errors.terms_accepted" @update:model-value="delete errors.terms_accepted" />
             <div class="create-store-submit">
               <button type="submit" :disabled="submitting" :aria-busy="submitting">
                 {{ submitting ? 'Preparando pagamento...' : `Continuar para pagamento · ${money(firstPayment, selectedPlan.currency)}` }}
@@ -228,13 +265,12 @@ useSeoMeta({
 .create-store-fields input[aria-invalid="true"] { border-color: #b83c36; }
 .create-store-fields small { color: #a02e29; font-size: .78rem; font-weight: 400; }
 .create-store-field-wide { grid-column: 1 / -1; }
-.create-store-error-summary, .create-store-submit-error { margin-bottom: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid #b83c36; background: #fff1ef; color: #762824; font-size: .9rem; line-height: 1.5; }
-.create-store-error-summary { display: grid; gap: .35rem; }
-.create-store-error-summary a, .create-store-submit-error a { color: inherit; text-decoration: underline; }
+.create-store-submit-error { margin-bottom: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid #b83c36; background: #fff1ef; color: #762824; font-size: .9rem; line-height: 1.5; }
+.create-store-submit-error a { color: inherit; text-decoration: underline; }
 .create-store-submit { margin-top: 2rem; }
-.create-store-submit button, .create-store-contact { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 54px; padding: .9rem 1.4rem; border: 0; border-radius: 9px; background: var(--green); color: white; cursor: pointer; font: inherit; font-weight: 600; text-decoration: none; transition: background .2s; }
-.create-store-submit button:hover, .create-store-contact:hover { background: #067a4e; }
-.create-store-submit button:focus-visible, .create-store-contact:focus-visible, .create-store-back:focus-visible, .create-store-compare:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.create-store-submit button, .create-store-contact { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 54px; padding: .9rem 1.4rem; border: 0; border-radius: 9px; background: #067e51; color: white; cursor: pointer; font: inherit; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
+.create-store-submit button:hover, .create-store-contact:hover { background: #066a46; }
+.create-store-submit button:focus-visible, .create-store-contact:focus-visible, .create-store-back:focus-visible, .create-store-compare:focus-visible { outline: 3px solid #067e51; outline-offset: 3px; }
 .create-store-submit button:disabled { cursor: wait; opacity: .72; }
 .create-store-submit p { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; color: var(--muted); font-size: .8rem; }
 .create-store-notice { margin-top: 2.5rem; padding: 1.5rem; border: 1px solid #d3dfd8; border-radius: 14px; background: white; color: var(--muted); line-height: 1.6; }

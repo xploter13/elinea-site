@@ -2,40 +2,57 @@
 import { ArrowRight, CircleCheckBig } from '@lucide/vue'
 import { MarketingButton } from '@elinea/ui/marketing'
 
-type ApplicationStatus = 'pending_payment' | 'paid' | 'provisioned' | 'canceled'
-type ApplicationResponse = { data: { status: ApplicationStatus, store_name: string } }
+import type { PublicMerchantApplication } from '@elinea/sdk/ecommerce/contracts/public-commerce'
+type ApplicationStatus = PublicMerchantApplication['status']
 
-const route = useRoute()
-const config = useRuntimeConfig()
+const router = useRouter()
+const api = usePublicCommerceApi()
 const status = ref<ApplicationStatus | 'checking' | 'unknown'>('checking')
 const storeName = ref('')
-let pollTimer: ReturnType<typeof setTimeout> | undefined
-let attempts = 0
+const ready = ref(false)
 
-async function checkStatus() {
-  const publicId = typeof route.query.solicitacao === 'string' ? route.query.solicitacao : ''
-  if (!/^[0-9a-f-]{36}$/i.test(publicId)) {
+// Nuxt restores the checkout query after hydration of the static route.
+onNuxtReady(() => { ready.value = true })
+watch([ready, () => router.currentRoute.value.query.solicitacao], ([isReady, publicId], _, onCleanup) => {
+  if (!isReady) return
+
+  storeName.value = ''
+  if (typeof publicId !== 'string' || !/^[0-9a-f-]{36}$/i.test(publicId)) {
     status.value = 'unknown'
     return
   }
 
-  try {
-    const response = await $fetch<ApplicationResponse>(`${config.public.apiBase}/implementation-checkouts/${encodeURIComponent(publicId)}`)
-    status.value = response.data.status
-    storeName.value = response.data.store_name
-  } catch {
-    status.value = 'unknown'
+  let current = true
+  let attempts = 0
+  let pollTimer: ReturnType<typeof setTimeout> | undefined
+  onCleanup(() => {
+    current = false
+    clearTimeout(pollTimer)
+  })
+  status.value = 'checking'
+
+  const checkStatus = async () => {
+    try {
+      const { data } = await api.implementationCheckouts.get(publicId)
+      if (!current) return
+      status.value = data.status
+      storeName.value = data.store_name
+    } catch {
+      if (!current) return
+      status.value = 'unknown'
+    }
+
+    if (status.value !== 'provisioned' && status.value !== 'canceled' && attempts++ < 24) {
+      pollTimer = setTimeout(checkStatus, 5000)
+    }
   }
 
-  if (status.value !== 'provisioned' && status.value !== 'canceled' && attempts++ < 24) {
-    pollTimer = setTimeout(checkStatus, 5000)
-  }
-}
+  void checkStatus()
+})
 
-onMounted(checkStatus)
-onBeforeUnmount(() => clearTimeout(pollTimer))
+useHead({ meta: [{ name: 'referrer', content: 'no-referrer' }] })
 
-useSeoMeta({ title: 'Acompanhe sua contratação — Elínea', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Acompanhe sua contratação | Elínea', robots: 'noindex, nofollow' })
 </script>
 
 <template>

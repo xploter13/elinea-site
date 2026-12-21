@@ -1,6 +1,6 @@
 # Contexto visual e técnico do `elinea-site`
 
-Atualizado em 20 de outubro de 2026. Este documento registra decisões aprovadas
+Atualizado em 21 de outubro de 2026. Este documento registra decisões aprovadas
 para o site institucional da Elínea e serve de referência para futuras alterações.
 Novas instruções explícitas do usuário prevalecem. Registre aqui somente decisões
 confirmadas, não propostas ainda em avaliação.
@@ -57,12 +57,15 @@ Os tokens locais ficam em `app/assets/css/main.css`. Valores de referência atua
 | Verde luminoso | `--green-bright` | `#5cdda4` |
 | Texto secundário | `--muted` | `#62716b` |
 
+- O painel de texto do hero institucional usa o verde `#073D2A`. Os próximos
+  refinamentos visuais devem seguir a paleta da Elínea.
 - Tipografia da aplicação: Inter. Regular 400 para textos, Medium 500 para elementos
   de interface, SemiBold 600 para subtítulos e Bold 700 para títulos e destaques.
 - Títulos auxiliares em cards e módulos usam `1rem`; descrições curtas usam `.9rem`.
   Textos de abertura dos capítulos podem ser maiores. Rótulos, estados e valores
   compactos seguem a escala própria da interface.
-- As fontes são carregadas pelo `head` do Nuxt via Google Fonts.
+- As fontes Inter são servidas localmente em `public/fonts`, com `@font-face`,
+  sem conexões ao Google Fonts. A família e os pesos aprovados são preservados.
 - Grandes títulos usam `clamp()`, line-height compacto próximo de `0.9–1.05` e
   tracking negativo suave, em geral entre `-0.04em` e `-0.02em`, para preservar
   legibilidade e respiro entre as letras.
@@ -86,7 +89,41 @@ Os tokens locais ficam em `app/assets/css/main.css`. Valores de referência atua
   contra o fim da seção. O ajuste é só de espaçamento; hierarquia e alinhamento
   permanecem os mesmos do desktop padrão.
 
-## Estrutura narrativa da Home
+## Site institucional
+
+A Home apresenta a visão da Elínea como ecossistema e leva a páginas próprias
+para Ecossistema (`/ecossistema`), Soluções (`/solucoes`), Sobre a Elínea
+(`/sobre`) e Contato (`/contato`). Essas páginas compõem o menu institucional,
+com um acesso direto a `/e-commerce`. Elínea AI e Documentação ficam fora do menu
+principal institucional.
+
+A Home segue a ordem aprovada: hero, Nosso ecossistema, Nossos produtos,
+Para sua empresa, Segurança e confiabilidade, Nossa visão e CTA para explorar
+os produtos. O E-commerce é o produto disponível para contratação e a AI
+aparece na visão como frente em desenvolvimento.
+
+Em 8 de dezembro de 2026, foi aprovada a refatoração editorial das seções da Home
+entre o hero e o rodapé, preservando `EcosystemHero.vue`, `SiteHeader.vue`,
+`SiteFooter.vue` e o modo `aboutPage` de `EcosystemVisionSection.vue`:
+- Escala tipográfica enxuta em 3 níveis abaixo do hero (`--home-type-heading`,
+  `--home-type-body` e `--home-type-sm`), mantendo Inter como família única e abrindo
+  cada seção diretamente no `<h2>`, sem kickers/eyebrows, texto vazado
+  (`-webkit-text-stroke`), linhas-guia de fundo ou badges decorativos.
+- Alternância deliberada de superfícies dentro da paleta Elínea: `--paper`
+  (Nosso ecossistema, com fotografia documental em parallax óptico e índice em 3
+  passos), `--ink` (Elínea E-commerce em díptico assimétrico), `--warm-white`
+  (Para sua empresa, com coluna fixa e fotografia documental acompanhada de trilho
+  vertical verde no scroll), `#073D2A` (Segurança e confiabilidade, sem fio visível
+  acima dos princípios após remoção do `background` em `.trust-chapter__rule`),
+  `--paper` (Nossa visão, em duas colunas proporcionais comparando E-commerce e
+  Elínea AI) e `--warm-white` no encerramento assimétrico reunindo o CTA único
+  “Explorar produtos” e a assinatura da Gênios Mídia antes do rodapé escuro.
+- Movimento narrativo centralizado em `app/composables/useHomeEditorialMotion.ts`
+  com GSAP e ScrollTrigger (reveals curtos, desenho de fios, parallax óptico e
+  progresso da narrativa), respeitando `prefers-reduced-motion` e com cleanup no
+  unmount.
+
+## Estrutura narrativa da Home do E-commerce
 
 1. Header fixo/transparente no hero e claro/translúcido após o scroll.
 2. Hero fotográfico escuro com a mensagem “Ecommerce simples para negócios reais.”
@@ -95,7 +132,7 @@ Os tokens locais ficam em `app/assets/css/main.css`. Valores de referência atua
 5. Operação: seção “Tecnologia a favor de quem faz acontecer” com abertura tipográfica
    “Seu negócio em primeiro lugar.” sobre fundo verde claro e um painel verde escuro
    que apresenta loja, rotina conectada e suporte. A composição aprovada não usa
-   fotografia nem indicadores numéricos ilustrativos. O CTA “Criar minha loja” aponta
+   fotografia nem indicadores numéricos ilustrativos. O CTA “Contratar loja” aponta
    para os planos.
 6. Central de controle ampla: painel editorial, imagem conceitual da operação e cards
    narrativos para Pedidos, Catálogo, Clientes e WhatsApp. A imagem comunica controle
@@ -109,9 +146,25 @@ Os tokens locais ficam em `app/assets/css/main.css`. Valores de referência atua
 9. Planos e valores reais da aplicação.
 10. CTA final e footer institucional.
 
-O rodapé compartilhado usa fundo verde escuro (`#07110f`), logotipo no topo,
-quatro colunas de navegação e uma faixa inferior com contato, redes sociais e
-direitos reservados. A navegação aponta apenas para páginas e seções existentes.
+O rodapé compartilhado usa fundo verde escuro (`#07110f`), logotipo oficial e
+quatro grupos de navegação, com links apenas para páginas e seções existentes.
+Em 11 de novembro de 2026, o usuário solicitou uma rediagramação do rodapé,
+a inclusão de CNPJ e endereço e a assinatura “Powered by Gênios Mídia - Soluções
+Digitais”, substituindo o crédito anterior “Um produto da”. Preservar o tratamento
+discreto, a adaptação para telas menores e os acessos às políticas e preferências
+de cookies. CNPJ e endereço reais ainda não foram fornecidos; os campos provisórios
+não representam dados empresariais confirmados. Reutilizar os valores públicos de
+`privacy.cnpj` e `privacy.address` quando configurados.
+O usuário solicitou a remoção da primeira linha divisória, acima dos dados
+empresariais; manter apenas a divisória da área de políticas.
+A composição final do rodapé foi aprovada pelo usuário em 11 de novembro de
+2026: marca, slogan, contato, CNPJ, endereço e ícones sociais juntos na coluna
+esquerda; quatro grupos de navegação à direita no desktop; políticas e preferências
+de cookies na base, seguidas dos direitos reservados e do crédito “Powered by
+Gênios Mídia - Soluções Digitais”. Não repetir o nome “Elínea” acima do CNPJ nem
+incluir o título “Siga-nos”. Em seguida, o usuário solicitou o título “Redes Sociais”
+acima dos ícones e o slogan mais próximo do logotipo. Preservar essa composição
+e sua adaptação responsiva.
 
 ## Página Plataforma
 
@@ -144,6 +197,12 @@ nos componentes compartilhados `app/components/site/SiteHeader.vue` e
 
 O carrossel de planos permanece rolável por gesto, teclado e controles visuais, mas a
 barra de rolagem nativa não deve ficar visível.
+Os controles de anterior/próximo só aparecem quando há mais de três planos.
+Nos botões dos cards de planos, manter a seta alinhada à borda direita do botão,
+respeitando o padding de cada variante, com o texto centralizado no espaço restante.
+Aplicar no carrossel compartilhado, preservando o estilo dos demais CTAs do site.
+Na Home e em Preços, todas as variantes desses botões usam altura mínima de 60px,
+mantendo a mesma altura entre o plano em destaque e os demais cards.
 
 O hero, o header e o footer preservam sua direção atual. Mudanças futuras devem ser
 refinamentos, salvo nova orientação explícita.
@@ -166,17 +225,35 @@ copiar texto, promessas ou identidade de concorrentes:
 5. Perguntas frequentes baseadas somente nas condições comerciais já cadastradas.
 6. CTA final para conhecer os planos e footer institucional.
 
-Os planos ativos, preços, períodos de cobrança e módulos exibidos na Home e em Preços
-vêm de `GET /api/v1/plans`. `app/data/plans.ts` mantém apenas tipos, formatação e
-tratamento visual. Preços anuais aparecem somente quando cadastrados na API. Os botões
-de escolha levam a `/criar-loja?plano=<slug>&periodo=<intervalo>`. Alterações
-comerciais são feitas na Gestão e validadas na API antes de publicação.
+Os planos, preços, períodos de cobrança, descrições e recursos exibidos na Home,
+em Preços e na contratação vêm exclusivamente de `GET /api/v1/plans`.
+`app/data/plans.ts` mantém tipos, formatação e apresentação; não duplica preços nem
+substitui condições cadastradas na API. Recursos herdados por “Tudo do plano” são
+resolvidos a partir das listas retornadas pela API para montar a comparação.
+O FAQ e os resumos de mensalidade e implantação também derivam desses dados;
+a descrição de SEO não deve fixar preços que possam ficar desatualizados.
 
-## Página Criar loja
+As condições comerciais fornecidas em 8 de novembro de 2026 são: Catálogo
+(R$ 99,90/mês, implantação grátis), E-commerce (R$ 249,90/mês, implantação grátis)
+e Personalizado (mensalidade e implantação sob consulta). O cadastro e a atualização
+dessas ofertas pertencem à API/Gestão. O Personalizado usa “Pode incluir” e
+“Conforme escopo”, sem prometer todas as personalizações como inclusões automáticas.
+Parágrafos adicionais da descrição retornada pela API aparecem como observações.
 
-A rota `/criar-loja` concentra o início da contratação. Mostra o plano escolhido, a
+Os botões preservam o fluxo `/contratar-loja?plano=<slug>&periodo=<intervalo>`.
+A disponibilidade de checkout é informada pela API; planos sem preços de cobrança
+configurados seguem o contato com a equipe já existente nessa página. Preços anuais
+só aparecem quando cadastrados. A contratação continua validando os valores na API
+antes de iniciar o pagamento.
+
+## Página Contratar loja
+
+A nomenclatura comercial aprovada é “Contratar loja” nos CTAs e no título da página.
+A rota aprovada é `/contratar-loja`, incluindo links de planos e retorno do checkout.
+
+A rota `/contratar-loja` concentra o início da contratação. Mostra o plano escolhido, a
 mensalidade, a implantação e os dados necessários para criar a solicitação. Os CTAs
-“Criar minha loja” apontam para essa página; os links “Conhecer os planos” continuam
+“Contratar loja” apontam para essa página; os links “Conhecer os planos” continuam
 na comparação de preços. A composição usa resumo escuro do plano e formulário claro,
 em colunas no desktop e em fluxo vertical no mobile.
 
@@ -219,6 +296,10 @@ de IA, Google Analytics e Meta permanecem identificados como recursos em evoluç
 
 Nos blocos “Base técnica para SEO” e “Relatórios para agir”, manter espaçamento
 uniforme entre ícones e títulos, com os textos alinhados pelo topo.
+
+Em 11 de novembro de 2026, o usuário solicitou um botão flutuante de WhatsApp
+no site. O contato comercial já informado é (24) 99253-2511. O atalho deve respeitar
+a área do aviso de cookies, o foco por teclado e as margens seguras do mobile.
 
 ## Movimento e interação
 
@@ -379,6 +460,95 @@ Antes de gerar ou adicionar uma nova imagem, verifique se um asset existente ate
 necessidade. Sempre inclua `alt` útil quando a imagem comunica conteúdo; imagens
 puramente decorativas devem ter `alt=""`.
 
+## Apresentação comercial
+
+A apresentação comercial em `app/pages/apresentacao.vue` é uma página Nuxt
+voltada à exportação em PDF, sem navegação entre páginas. O botão de exportação
+gera no navegador um novo PDF de 12 páginas em 16:9, com uma página de planos por modalidade. Os convites de demonstração e
+os contatos usam links reais, também incorporados como áreas clicáveis no PDF. A apresentação é
+servida exclusivamente na rota local `/apresentacao`; o middleware da página e o
+handler dos assets recusam hosts não locais. O controle é ocultado automaticamente
+durante a captura. Cada seção corresponde a
+uma página independente em formato 16:9, com dimensões físicas definidas na impressão
+para impedir cortes ou redimensionamentos inesperados. A fonte Inter é servida localmente
+na apresentação para manter métricas consistentes durante a geração do PDF. Sua direção visual traduz as
+referências editoriais de `docs/ref` para a identidade Elínea: tipografia em grande
+escala, composições assimétricas, arcos geométricos, fotografias documentais e uso
+contido de verde, tinta e papel. As fotografias da capa, encerramento, segmentos e
+suporte são exclusivas da apresentação e não devem reutilizar as imagens institucionais
+do site. O antigo monograma estrutural “E” foi descartado. Em seu lugar, a apresentação
+usa um campo gráfico de alcance: círculos concêntricos finos, eixos discretos e um único
+ponto verde, sugerindo conexão, presença digital e encontro com novos clientes sem
+competir com a hierarquia tipográfica.
+
+O redesign das páginas 02 a 10 foi aprovado em 8 de novembro de 2026. A capa deve
+preservar a composição anterior: título “Novas oportunidades.”, fotografia com
+recorte elíptico, arcos verdes e faixa de apoio em duas colunas, sem cabeçalho ou
+rodapé adicional.
+
+Em 17 de novembro de 2026, o usuário solicitou uma página sobre a Gênios Mídia,
+gestora do Elínea, imediatamente antes do encerramento da apresentação. Preservar
+o texto fornecido, com o título “Quem está por trás do Elínea”, a mensagem
+“Tecnologia feita por quem entende de negócios.”, os três parágrafos institucionais,
+a assinatura “Experiência em desenvolvimento. Compromisso com seu crescimento.”
+e o link `https://www.geniosmidia.com.br`, também clicável no PDF. O logotipo
+oficial fornecido está em `docs/assets/apresentacao/logo-genios-midia-white.svg`.
+A seção institucional é a página 11; o encerramento passa à página 12.
+O usuário forneceu o logotipo em SVG para substituir o PNG e, em seguida,
+solicitou uma rediagramação mais criativa dessa página, preservando seu conteúdo.
+O usuário aprovou a nova composição com abertura escura, título amplo e faixa clara
+em três colunas; pediu apenas o refinamento do círculo junto às marcas, cuja
+borda espessa e deslocada interferia na leitura do logotipo. Após gostar do
+refinamento, solicitou explorar outro tipo de representação para a relação entre
+as marcas, preservando o restante da composição.
+A representação de origem com Gênios Mídia acima e Elínea em uma moldura abaixo
+foi aprovada. O usuário pediu que a ligação passasse a ser curva e que os textos
+fossem redistribuídos com mais respiro, por considerar a faixa de três colunas
+muito compacta. Preservar o conteúdo completo nessa redistribuição.
+Em seguida, esclareceu que a ligação deve manter o percurso ortogonal anterior,
+com apenas os cantos levemente arredondados, em vez de uma curva contínua.
+
+Na exportação, os textos são desenhados em vetor com os quatro pesos da Inter
+incorporados ao PDF. Fotografias e efeitos permanecem na camada visual. Preservar
+essa separação: rasterizar as letras junto das fotos prejudica a nitidez em zoom de 100%.
+
+Os convites de demonstração abrem o WhatsApp comercial (24) 99253-2511, informado
+pelo usuário, com uma mensagem pronta. O e-mail comercial permanece clicável no
+encerramento. Os destinos ficam centralizados em `presentationContact` na página.
+
+A página de planos da apresentação reutiliza `PlansCarousel.vue`, o mesmo carrossel
+da Home e de Preços, com os dados de `GET /api/v1/plans`. Não manter uma lista de
+preços separada na apresentação. Na exportação, cada página mostra até três planos,
+com os controles ocultados e links clicáveis para contato.
+Na apresentação, todos os recursos de cada plano ficam visíveis desde a abertura,
+sem “Ver todos”. As listas usam duas colunas no desktop para caber no formato 16:9;
+o PDF preserva a lista completa, sem ocultar itens durante a captura. A leitura
+segue de cima para baixo em cada coluna. A área das listas respeita a altura
+do conteúdo, e os botões devem manter espaço após o último item, sem sobrepor
+“Suporte” ou qualquer outra funcionalidade.
+
+No slide de planos, os cards ficam centralizados verticalmente na área disponível
+abaixo do cabeçalho, sem o link de comparação. Os botões de contato ficam alinhados
+na base dos cards, depois dos recursos. As orientações gerais de implantação e
+escopo ficam em uma nota compartilhada abaixo da grade.
+No encerramento, manter apenas o
+e-mail com ícone de envelope abaixo do CTA de demonstração; o link com o número
+do WhatsApp foi removido, mas o CTA continua apontando para o WhatsApp comercial.
+Em “O mercado mudou”, o campo gráfico mantém apenas os dois arcos concêntricos
+maiores, sem círculo interno, eixo ou ponto.
+
+O usuário solicitou seções separadas para Com autonomia e Com especialista na
+apresentação, substituindo a proposta anterior de abas. Ambas ficam visíveis
+e usam os mesmos dados e condições de Preços. A ordem solicitada pelo usuário
+é Com autonomia (08), “Você não precisa fazer tudo sozinho.” / suporte (09),
+Com especialista (10) e encerramento (11), tanto na página quanto no PDF.
+Os cards mantêm todas as funcionalidades visíveis e os limites fora das listas.
+A implantação aparece com um resumo para caber no formato 16:9; a página de
+Preços preserva a lista detalhada dos serviços. Em notebooks, o slide de planos
+pode crescer em altura para preservar a leitura; a exportação continua em 16:9.
+Os CTAs da modalidade Com autonomia dos planos de assinatura abrem a contratação no site oficial;
+especialista e Personalizado mantêm o contato comercial pelo WhatsApp.
+
 ## Checklist para futuras alterações
 
 1. Ler este documento e o contexto do `@elinea/ui` quando houver componente
@@ -389,3 +559,107 @@ puramente decorativas devem ter `alt=""`.
 5. Testar desktop, tablet e mobile, incluindo foco por teclado e redução de movimento.
 6. Verificar console, warnings relevantes e overflow horizontal.
 7. Atualizar este arquivo apenas quando uma nova decisão for aprovada.
+
+## Privacidade e cookies
+
+Em 10 de novembro de 2026, o usuário autorizou a implementação das correções da
+auditoria, incluindo política de privacidade e controle de cookies, mantendo o visual.
+As rotas `/privacidade` e `/cookies` usam Inter, tokens e header/footer compartilhados.
+O rodapé dá acesso às políticas e à revisão das preferências de cookies.
+Não registrar dados empresariais, prazos ou fornecedores como aprovados antes de
+confirmação explícita do responsável.
+
+O usuário solicitou os links das políticas no rodapé e a remoção da faixa branca
+após ele. As políticas e “Gerenciar cookies” ficam em uma faixa inferior própria.
+O espaço de proteção do banner é absorvido pelo fundo escuro do rodapé, sem
+acrescentar padding ao body; ao dispensar o banner, volta o espaçamento normal.
+
+## Termos de contratação e gestão de versões
+
+Em 10 de novembro de 2026, o usuário forneceu os termos versão 1.1 e solicitou
+aceite obrigatório no formulário, registro na API e edição pelo `elinea-gestao`.
+Diante da divergência sobre o início da cobrança, escolheu manter o fluxo atual:
+a primeira mensalidade ou anuidade é paga na contratação, junto da implantação
+quando aplicável, antes da preparação da loja. As cláusulas 4 e 5 e a declaração
+de aceite foram alinhadas a essa escolha, sem alterar o processamento Stripe.
+
+A rota `/termos` mantém o visual das políticas. O formulário consulta a versão
+publicada em `GET /service-terms`, abre o texto da versão específica em outra aba
+e exige novo aceite quando seu conteúdo ou as condições do plano mudarem.
+O aceite contratual é independente do controle de cookies e de marketing.
+Todos os formulários do site, incluindo `/contratar-loja` e o modal de contratação,
+mostram erros de validação junto aos respectivos campos, sem resumos ou repetição
+em mensagens gerais. Aplicar esse padrão também às respostas de validação da API,
+incluindo telefone e aceite dos termos. Ao enviar dados inválidos, focar o primeiro
+campo com erro. Manter feedback separado para falhas gerais de pagamento ou erros
+que não correspondam a campos disponíveis no formulário.
+A Gestão oferece rascunhos e publicação de novas versões; o histórico publicado
+e os registros de aceite não são substituídos por edições posteriores.
+Dados empresariais ainda ausentes permanecem identificados como pendentes.
+
+## Documentação de domínios e DNS
+
+A rota `/documentacao` reúne o guia de apontamento, acessível pelo rodapé em
+Atendimento. Preservar Inter, tokens e header/footer do site. O usuário solicitou
+um menu de âncoras fixo à esquerda: o índice acompanha a rolagem no desktop e
+vira um menu compacto no mobile, com indicação da seção atual.
+
+O público da documentação é o cliente que contratou uma loja, não o gestor da
+infraestrutura. O roteiro parte da contratação: a plataforma recebe os dados e o nome da loja e
+cria um endereço padrão, por exemplo `exemplo.elinea.com.br`. Depois o cliente
+aponta seu domínio próprio com A/CNAME e informa os dois endereços à Elínea para
+vinculação e ativação. Usar o mesmo exemplo em todo o guia. Manter os
+nameservers atuais; não publicar os pares de DNS do projeto como instrução para
+clientes. Cloudflare aparece apenas como opção para quem já a usa no próprio domínio.
+
+O IP informado é `193.160.119.94`; `exemplo.elinea.com.br` é um exemplo que deve ser
+substituído pelo endereço recebido na implantação. O servidor multitenant identifica
+a loja pelo domínio associado; o CNAME não faz essa associação automaticamente nem
+altera o hostname que o visitante usa. A Elínea cuida da vinculação e do HTTPS,
+incluindo a validação dos endereços com e sem www. Não prometer cadastro de aliases,
+redirecionamentos ou certificados automáticos sem uma implementação verificada.
+
+Não incluir comandos de terminal, configuração de VPS, Cloudflare for SaaS, modos
+de SSL ou instalação de certificados no passo a passo do cliente. Essas tarefas
+pertencem à operação da Elínea. A página é orientação e não altera infraestrutura.
+
+Na documentação, o usuário pediu a remoção do bloco de três passos numerados
+e do sublinhado no hover do CTA “Falar com a Elínea”. Aplicar essa exceção apenas
+a esse CTA, preservando o foco por teclado e o padrão dos demais links e botões.
+
+## Modalidades de contratação em Preços — 16 de novembro de 2026
+
+O usuário solicitou duas abas em `/precos`: Com autonomia (padrão) e Com especialista.
+Preservar hero, estrutura da página, tokens e destaque do E-commerce. O parâmetro
+`modalidade=autonomia|especialista` deve acompanhar a seleção e o histórico do navegador.
+Os cards compartilham mensalidades, funcionalidades e limites vindos da API:
+500 produtos ativos no Catálogo, 2.000 no E-commerce e limite personalizado no
+Personalizado. A modalidade Com autonomia mantém implantação grátis nos dois primeiros planos;
+o serviço opcional com especialista custa R$ 299,00 e R$ 599,00, respectivamente,
+em pagamento único, sem alterar a mensalidade. O Personalizado segue sob consulta.
+A API expõe o serviço em `specialist_implementation`, separado de
+`implementation_amount`, que continua representando a condição do checkout direto.
+Os CTAs da modalidade Com autonomia preservam `/contratar-loja?plano=<slug>&periodo=<intervalo>`;
+os de especialista e orçamento usam o WhatsApp comercial existente com mensagem
+identificando plano e modalidade. O escopo do serviço deve ser informado e trabalhos
+adicionais podem exigir orçamento separado. Não há obrigação de contratar especialista.
+
+O usuário solicitou remover as quantidades de produtos das listas de inclusão.
+Manter os limites no campo próprio do card e na comparação. A lista do Catálogo
+usa “Catálogo de produtos”; E-commerce e Personalizado não repetem os limites
+nas funcionalidades. Os valores de `product_limit` permanecem inalterados.
+
+O conteúdo sobre a implantação deve aparecer diretamente nos cards de Preços,
+sem o controle expansível “Sobre a implantação”, conforme solicitado pelo usuário.
+O usuário aprovou essa exibição direta e solicitou manter “Sobre a implantação”
+apenas como título, sem interação de expandir ou recolher.
+
+A nomenclatura solicitada pelo usuário para a modalidade é “Com autonomia”,
+na página de Preços, na apresentação e nas mensagens de contato. O identificador
+`autonomia` e os parâmetros de URL permanecem os mesmos.
+
+Em 17 de novembro de 2026, o usuário solicitou replicar na Home os cards de
+Preços. Ambas as páginas reutilizam `PricingSection.vue` com as abas “Com autonomia”
+e “Com especialista”, os mesmos limites, condições de implantação e CTAs.
+O controle de modalidade e URL é compartilhado em `useContractingMode`, mantendo
+`modalidade=autonomia|especialista`, Com autonomia como padrão e voltar/avançar.
