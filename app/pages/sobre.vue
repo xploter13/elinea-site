@@ -54,9 +54,9 @@ const commitments = [
           <figure class="about-opening__stage" data-editorial-parallax>
             <img
               :src="aboutOpeningPhoto"
-              alt="Sala de diretoria arquitetônica em concreto, aço preto e madeira sob luz natural"
-              width="1600"
-              height="900"
+              alt="Peças brancas de quebra-cabeça sobre superfície escura com uma peça pronta para o encaixe, representando a arquitetura modular da Elínea"
+              width="1920"
+              height="1277"
               decoding="async"
               fetchpriority="high"
             >
