@@ -13,6 +13,19 @@ const isInstitutional = computed(() => !isEcommerce.value)
 const tagline = computed(() => isInstitutional.value
   ? 'Ecossistema de módulos digitais para empresas.'
   : 'Plataforma de e-commerce para vender com estrutura.')
+
+const defaultInstagramUrl = 'https://www.instagram.com/genios.midia/'
+const defaultFacebookUrl = 'https://www.facebook.com/genios.midia/'
+
+const instagramUrl = computed(() => {
+  const url = config.public.instagramUrl?.trim()
+  return !url || /^https?:\/\/(www\.)?instagram\.com\/?$/i.test(url) ? defaultInstagramUrl : url
+})
+
+const facebookUrl = computed(() => {
+  const url = config.public.facebookUrl?.trim()
+  return !url || /^https?:\/\/(www\.)?facebook\.com\/?$/i.test(url) ? defaultFacebookUrl : url
+})
 </script>
 
 <template>
@@ -28,14 +41,14 @@ const tagline = computed(() => isInstitutional.value
           <div class="footer-social" role="group" aria-label="Redes sociais da Elínea">
             <h2>Redes Sociais</h2>
             <div>
-              <a :href="config.public.instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Elínea">
+              <a :href="instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Elínea">
                 <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
                 </svg>
               </a>
-              <a :href="config.public.facebookUrl" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Elínea">
+              <a :href="facebookUrl" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Elínea">
                 <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
                   <path d="M14.2 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2v2.2H8.5V13H11v8h3.2Z" />
                 </svg>
