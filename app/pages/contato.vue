@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
             <div class="contact-whatsapp" data-editorial-reveal>
               <div class="contact-whatsapp__top">
                 <h2 class="contact-channel-title">WhatsApp comercial</h2>
-                <p class="contact-phone">(24) 99816-4753</p>
+                <p class="contact-phone">(24) 99253-2511</p>
               </div>
               <p class="editorial-body">
                 Selecione o tema da conversa para abrir o atendimento já direcionado ao assunto.

@@ -298,7 +298,7 @@ Nos blocos “Base técnica para SEO” e “Relatórios para agir”, manter es
 uniforme entre ícones e títulos, com os textos alinhados pelo topo.
 
 Em 11 de novembro de 2026, o usuário solicitou um botão flutuante de WhatsApp
-no site. O contato comercial já informado é (24) 99816-4753. O atalho deve respeitar
+no site. O contato comercial já informado é (24) 99253-2511. O atalho deve respeitar
 a área do aviso de cookies, o foco por teclado e as margens seguras do mobile.
 
 ## Movimento e interação
@@ -512,7 +512,7 @@ Na exportação, os textos são desenhados em vetor com os quatro pesos da Inter
 incorporados ao PDF. Fotografias e efeitos permanecem na camada visual. Preservar
 essa separação: rasterizar as letras junto das fotos prejudica a nitidez em zoom de 100%.
 
-Os convites de demonstração abrem o WhatsApp comercial (24) 99816-4753, informado
+Os convites de demonstração abrem o WhatsApp comercial (24) 99253-2511, informado
 pelo usuário, com uma mensagem pronta. O e-mail comercial permanece clicável no
 encerramento. Os destinos ficam centralizados em `presentationContact` na página.
 

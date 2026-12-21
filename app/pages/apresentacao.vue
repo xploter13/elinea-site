@@ -38,7 +38,7 @@ const assetUrl = (path: string) => `/apresentacao-assets/${path}`
 const { data: plans, pending: plansPending, error: plansError, refresh: refreshPlans } = usePublicPlans()
 const presentationContact = {
   email: 'comercial@elinea.com.br',
-  whatsapp: '5524998164753',
+  whatsapp: '5524992532511',
   message: 'Olá! Gostaria de agendar uma demonstração do Elínea.',
 }
 const demonstrationUrl = `https://wa.me/${presentationContact.whatsapp}?text=${encodeURIComponent(presentationContact.message)}`
