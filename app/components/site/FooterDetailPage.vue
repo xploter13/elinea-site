@@ -9,7 +9,7 @@ useHomeEditorialMotion(contentRoot)
 const sectionLabel = computed(() => props.page.section === 'operacao' ? 'Operação' : 'Ecossistema')
 const related = computed(() => footerPages.filter(item => item.section === props.page.section && item.slug !== props.page.slug))
 useSeoMeta({
-  title: () => `${props.page.label} | ${sectionLabel.value} Elínea`,
+  title: () => `${props.page.label} | Elínea E-commerce`,
   description: () => props.page.intro,
   ogTitle: () => `${props.page.label} | Elínea`,
   ogDescription: () => props.page.intro,

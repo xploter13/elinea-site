@@ -12,7 +12,7 @@ import { MarketingButton } from '@elinea/ui/marketing'
 import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl } } = useRuntimeConfig()
-const title = 'Elínea | Ecossistema de módulos digitais para empresas'
+const title = 'Elínea | Plataforma digital para o seu negócio'
 const description = 'Conheça o ecossistema Elínea: módulos digitais independentes sobre uma base estruturada para acompanhar o crescimento da sua empresa.'
 
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogImage: sitePageUrl(siteUrl, heroPhoto) })

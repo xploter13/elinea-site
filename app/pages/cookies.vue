@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CONSENT_KEY } from '~/utils/cookieConsent'
 const { openPreferences } = useCookieConsent()
-useSeoMeta({ title: 'Política de cookies — Elínea', description: 'Saiba como o site Elínea armazena suas preferências e gerencie suas escolhas de privacidade.' })
+useSeoMeta({ title: 'Política de cookies | Elínea', description: 'Saiba como o site Elínea armazena suas preferências e gerencie suas escolhas de privacidade.' })
 </script>
 
 <template>

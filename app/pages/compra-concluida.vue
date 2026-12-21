@@ -52,7 +52,7 @@ watch([ready, () => router.currentRoute.value.query.solicitacao], ([isReady, pub
 
 useHead({ meta: [{ name: 'referrer', content: 'no-referrer' }] })
 
-useSeoMeta({ title: 'Acompanhe sua contratação — Elínea', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Acompanhe sua contratação | Elínea', robots: 'noindex, nofollow' })
 </script>
 
 <template>

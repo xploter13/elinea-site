@@ -7,7 +7,7 @@ import { MarketingButton } from '@elinea/ui/marketing'
 import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl } } = useRuntimeConfig()
-const title = 'Sobre a Elínea | Elínea'
+const title = 'Sobre | Elínea'
 const description = 'A Elínea é um ecossistema modular desenvolvido pela Gênios Mídia para sustentar a evolução digital de empresas por etapas.'
 
 useSeoMeta({
@@ -44,7 +44,7 @@ const commitments = [
         <div class="site-container editorial-container">
           <div class="about-opening__head">
             <h1 class="about-opening__title" data-editorial-reveal>
-              Arquitetura digital para operações reais.
+              Uma plataforma construída para operações reais.
             </h1>
             <p class="about-opening__lead" data-editorial-reveal data-editorial-delay="0.06">
               A Elínea é um ecossistema modular desenvolvido pela Gênios Mídia para sustentar a evolução digital de empresas por etapas.
@@ -113,9 +113,9 @@ const commitments = [
           <figure class="about-vision__media" data-editorial-parallax>
             <img
               :src="aboutVisionPhoto"
-              alt="Ambientes corporativos integrados por divisórias de vidro e aço com estações de trabalho organizadas"
-              width="1440"
-              height="1080"
+              alt="Mão empilhando blocos de madeira em forma de escada crescente, simbolizando evolução por etapas"
+              width="1600"
+              height="1065"
               loading="lazy"
               decoding="async"
             >

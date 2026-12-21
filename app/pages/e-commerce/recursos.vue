@@ -199,7 +199,7 @@ const exploreLinks = [
 ]
 
 useSeoMeta({
-  title: 'Recursos Elínea — Pagamentos, logística, WhatsApp e integrações',
+  title: 'Recursos | Elínea E-commerce',
   description: 'Conheça os recursos da Elínea para pagamentos, frete, ERP, emissão fiscal, WhatsApp, automações, dados, SEO e migração de loja virtual.',
   ogTitle: 'Recursos da plataforma Elínea',
   ogDescription: 'Uma operação de ecommerce conectada do checkout ao relacionamento com o cliente.',

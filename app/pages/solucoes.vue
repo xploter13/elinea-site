@@ -46,7 +46,7 @@ const ecommercePillars = [
       <header class="editorial-hero editorial-hero--light">
         <div class="site-container editorial-container editorial-hero__grid">
           <h1 class="editorial-display" data-editorial-reveal>
-            Módulos para a estrutura da sua empresa.
+            Soluções para impulsionar a sua operação.
           </h1>
           <p class="editorial-hero__lead" data-editorial-reveal data-editorial-delay="0.06">
             A Elínea organiza suas soluções em módulos independentes. Hoje, o Elínea E-commerce é o módulo ativo para contratação, sustentado pela base comum do ecossistema.
@@ -97,7 +97,7 @@ const ecommercePillars = [
         <div class="site-container editorial-container">
           <div class="solutions-ecosystem__header">
             <h2 id="base-e-evolucao" class="editorial-heading" data-editorial-reveal>
-              Estrutura compartilhada e evolução modular.
+              Uma base única para evoluir com segurança.
             </h2>
             <p class="editorial-body" data-editorial-reveal data-editorial-delay="0.06">
               Cada módulo mantém sua operação independente, apoiado por uma fundação comum que centraliza acessos e prepara novas frentes da empresa.
@@ -148,7 +148,7 @@ const ecommercePillars = [
         <div class="site-container editorial-container solutions-closing__layout">
           <div data-editorial-reveal>
             <h2 id="duvidas-solucoes" class="editorial-heading">
-              Quer avaliar como o ecossistema atende à sua empresa?
+              Quer avaliar como a Elínea atende à sua empresa?
             </h2>
             <p class="solutions-closing__text">
               Nossa equipe conversa diretamente sobre o momento da sua operação, o módulo disponível hoje e o formato de implantação mais adequado.

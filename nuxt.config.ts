@@ -69,7 +69,7 @@ export default defineNuxtConfig({
     '/apresentacao': { prerender: false },
     '/apresentacao-assets/**': { prerender: false },
   },
-  app: { head: { htmlAttrs: { lang: 'pt-BR' }, title: 'Elínea | Soluções digitais para o seu negócio', meta: [
+  app: { head: { htmlAttrs: { lang: 'pt-BR' }, title: 'Elínea | Plataforma digital para o seu negócio', meta: [
     { name: 'description', content: 'Conheça a Elínea E-commerce e a Elínea AI, soluções da Gênios Mídia.' },
     { name: 'theme-color', content: '#079455' },
     { name: 'referrer', content: 'strict-origin-when-cross-origin' },

@@ -25,7 +25,7 @@ const stages = [
     <div class="site-container home-section__container company-benefits__layout">
       <div class="company-benefits__sticky">
         <h2 id="empresa-titulo" class="home-section__title" data-editorial-reveal>
-          Da ativação do primeiro módulo à operação em equipe.
+          Do primeiro passo à operação em equipe.
         </h2>
         <p class="company-benefits__intro" data-editorial-reveal data-editorial-delay="0.06">
           A arquitetura da Elínea acompanha o amadurecimento da empresa sem impor migrações ou estruturas ociosas.

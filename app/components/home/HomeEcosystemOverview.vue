@@ -26,7 +26,7 @@ const pillars = [
     <div class="site-container home-section__container">
       <div class="ecosystem-overview__header">
         <h2 id="ecossistema-titulo" class="home-section__title" data-editorial-reveal>
-          Módulos independentes, uma estrutura em comum.
+          Uma plataforma completa, no ritmo da sua empresa.
         </h2>
         <div class="ecosystem-overview__aside" data-editorial-reveal data-editorial-delay="0.08">
           <p class="home-section__body">

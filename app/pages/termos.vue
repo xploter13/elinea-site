@@ -8,7 +8,7 @@ const { document, pending, error, refresh } = useServiceTerms(requestedVersion)
 const sections = computed(() => parseLegalDocument(document.value?.content ?? TERMS_CONTENT))
 const hasPlaceholders = computed(() => /\[(RAZÃO SOCIAL|CNPJ|ENDEREÇO|E-MAIL OFICIAL DE ATENDIMENTO)\]/u.test(document.value?.content ?? TERMS_CONTENT))
 const updatedAt = computed(() => document.value ? new Date(document.value.published_at).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long', year: 'numeric' }) : '10 de novembro de 2026')
-useSeoMeta({ title: 'Termos de Uso e Contratação — Elínea',
+useSeoMeta({ title: 'Termos de Uso e Contratação | Elínea',
   description: 'Condições de contratação, pagamentos, suporte, cancelamento e uso da plataforma Elínea.',
   robots: () => hasPlaceholders.value || !document.value ? 'noindex, follow' : 'index, follow' })
 </script>

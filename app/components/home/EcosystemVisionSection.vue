@@ -21,7 +21,7 @@ defineProps<{ aboutPage?: boolean }>()
     <div class="site-container home-section__container">
       <div class="vision-chapter__header">
         <h2 id="visao-titulo" class="home-section__title" data-editorial-reveal>
-          Uma base preparada para novos módulos.
+          Uma plataforma preparada para o futuro.
         </h2>
         <p class="vision-chapter__intro" data-editorial-reveal data-editorial-delay="0.06">
           O ecossistema começou pelo módulo de vendas online e avança para atender novas etapas da operação empresarial sobre a mesma estrutura.

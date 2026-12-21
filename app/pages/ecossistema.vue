@@ -6,7 +6,7 @@ import { MarketingButton, MarketingTextButton } from '@elinea/ui/marketing'
 import { ArrowRight } from '@lucide/vue'
 
 const { public: { siteUrl, hubUrl } } = useRuntimeConfig()
-const title = 'Nosso ecossistema | Elínea'
+const title = 'A Plataforma | Elínea'
 const description = 'A Elínea é um ecossistema modular desenvolvido para que empresas adotem cada frente digital no seu ritmo, sobre uma base compartilhada.'
 
 useSeoMeta({
@@ -63,7 +63,7 @@ const principles = [
         <div class="site-container editorial-container">
           <div class="eco-opening__head">
             <h1 class="eco-opening__title" data-editorial-reveal>
-              Módulos independentes. Uma base estruturada.
+              Uma plataforma feita para acompanhar o seu negócio.
             </h1>
             <p class="eco-opening__lead" data-editorial-reveal data-editorial-delay="0.06">
               A Elínea é um ecossistema modular desenvolvido para que empresas adotem cada frente digital no seu ritmo e conectem módulos apenas quando a operação pedir.
@@ -87,7 +87,7 @@ const principles = [
       <section class="editorial-section eco-how" aria-labelledby="como-funciona">
         <div class="site-container editorial-container eco-how__layout">
           <div class="eco-how__sticky" data-editorial-reveal>
-            <h2 id="como-funciona" class="editorial-heading">Como a estrutura funciona.</h2>
+            <h2 id="como-funciona" class="editorial-heading">Como a plataforma funciona.</h2>
             <p class="editorial-body eco-how__intro">
               Cada empresa define por qual etapa iniciar. Os módulos operam de forma independente e compartilham a governança do ecossistema.
             </p>
@@ -171,7 +171,7 @@ const principles = [
         <div class="site-container editorial-container eco-closing__layout">
           <div data-editorial-reveal>
             <h2 id="comecar-ecossistema" class="editorial-heading">
-              Conheça o primeiro módulo ativo do ecossistema.
+              Conheça o Elínea E-commerce.
             </h2>
             <p class="editorial-body eco-closing__text">
               O Elínea E-commerce já está disponível para estruturar a operação de vendas online da sua empresa com autonomia ou apoio de especialista.

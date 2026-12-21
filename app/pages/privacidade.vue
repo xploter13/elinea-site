@@ -3,7 +3,7 @@ const privacy = useRuntimeConfig().public.privacy
 const complete = computed(() => [privacy.companyName, privacy.cnpj, privacy.address, privacy.cpfPurpose,
   privacy.providers, privacy.retention, privacy.internationalTransfers].every(value => value.trim()))
 const contactUrl = computed(() => `mailto:${privacy.contactEmail}?subject=${encodeURIComponent('Privacidade e dados pessoais')}`)
-useSeoMeta({ title: 'Política de privacidade — Elínea',
+useSeoMeta({ title: 'Política de privacidade | Elínea',
   description: 'Conheça os dados utilizados pelo site Elínea e os canais para exercer seus direitos.',
   robots: () => complete.value ? 'index, follow' : 'noindex, follow' })
 </script>

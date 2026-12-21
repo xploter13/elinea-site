@@ -61,7 +61,7 @@ onBeforeUnmount(() => {
   clearTimeout(copyTimer)
 })
 useSeoMeta({
-  title: 'Documentação de domínios e DNS — Elínea',
+  title: 'Documentação de domínios e DNS | Elínea',
   description: 'Sua loja já tem um endereço como exemplo.elinea.com.br. Saiba como apontar seu domínio próprio para a mesma loja com registros A e CNAME.',
 })
 </script>
