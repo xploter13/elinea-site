@@ -12,6 +12,7 @@ const canonical = computed(() => {
 useHead(() => ({
   link: [
     { rel: 'icon', type: 'image/png', href: faviconUrl },
+    { rel: 'apple-touch-icon', href: faviconUrl },
     ...(canonical.value ? [{ rel: 'canonical' as const, href: canonical.value }] : []),
   ],
 }))
